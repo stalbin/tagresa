@@ -65,7 +65,7 @@ cmpTitle:"Bera saman við Interrail", regTix:"Venjulegir miðar", irCls:"Interra
 yourPrices:{one:"{n} kaup, þín verð", other:"{n} kaup, þín verð"}, pricesFilled:"{a} af {b} verðum skráð",
 passFor:"passi fyrir {p} ferðadaga, ferðin notar {n}", resFee:{one:"+ sætisbókunargjald fyrir {n} lest", other:"+ sætisbókunargjöld fyrir {n} lestir"},
 howCalc:"Svona reiknum við", free:"ókeypis", travelDays:"Ferðadagar", nightRule:"Næturlest sem fer eftir kl. 19:00 telst aðeins á komudegi.",
-leftover:{one:"{n} ferðadagur verður eftir í passanum.", other:"{n} ferðadagar verða eftir í passanum."},
+leftUse:"Passinn gildir í einn mánuð frá fyrsta ferðadegi, svo afganginn má til dæmis nota í heimferðina. Þá greiðir þú aðeins fyrir sætispantanir ef þær þarf. Ef þú ferð heim innan þess tíma skaltu líka bera saman við verð heimferðarinnar með venjulegum miðum.", leftover:{one:"{n} ferðadagur verður eftir í passanum.", other:"{n} ferðadagar verða eftir í passanum."},
 resTitle:"Sætisbókun", resFeeTxt:"Gjaldið fer eftir lest og leið og birtist við bókun. Ef þú bókar í gegnum Interrail bætast við {fee} € á hverja lest og mann. Athugaðu alltaf í tímatöflu Interrail hvaða lestir krefjast sætisbókunar.",
 noRes:"Samkvæmt reglum appsins krefst engin lest í ferðinni sætisbókunar (næturlestir og flestar hraðlestir gera það).",
 childPasses:"Hver fullorðinn, eldri borgari eða ungmenni 18 ára eða eldra má taka með sér allt að tvö börn 4–11 ára ókeypis, svo {n} börn þurfa eigin passa (ungmennaverð).",

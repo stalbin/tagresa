@@ -65,7 +65,7 @@ cmpTitle:"Összevetés az Interraillel", regTix:"Normál jegyek", irCls:"Interra
 yourPrices:{one:"{n} vásárlás, a te áraid", other:"{n} vásárlás, a te áraid"}, pricesFilled:"{a}/{b} ár kitöltve",
 passFor:"bérlet {p} utazási napra, az út {n} napot vesz igénybe", resFee:{one:"+ helyjegydíj {n} vonatra", other:"+ helyjegydíjak {n} vonatra"},
 howCalc:"Így számolunk", free:"ingyenes", travelDays:"Utazási napok", nightRule:"A 19:00 után induló éjszakai vonat csak az érkezés napjának számít.",
-leftover:{one:"{n} utazási nap marad a bérleten.", other:"{n} utazási nap marad a bérleten."},
+leftUse:"A bérlet az első utazási naptól számítva egy hónapig érvényes, így a maradékot felhasználhatod például a hazaútra. Ilyenkor csak az esetleges helyjegyeket kell kifizetned. Ha ezen belül utazol vissza, vesd össze azzal is, mennyibe kerül a hazaút normál jegyekkel.", leftover:{one:"{n} utazási nap marad a bérleten.", other:"{n} utazási nap marad a bérleten."},
 resTitle:"Helyjegy", resFeeTxt:"A díj a vonattól és az útvonaltól függ, és foglaláskor látszik. Ha az Interrailen keresztül foglalsz, vonatonként és személyenként további {fee} € jön hozzá. Mindig ellenőrizd az Interrail menetrendjében, mely vonatokhoz kell helyjegy.",
 noRes:"Az alkalmazás szabályai szerint ezen az úton egyik vonathoz sem kell helyjegy (éjszakai vonatokhoz és a legtöbb nagysebességű vonathoz kell).",
 childPasses:"Minden felnőtt, idős vagy legalább 18 éves fiatal ingyen vihet magával legfeljebb két 4–11 éves gyermeket, így {n} gyermeknek saját bérlet kell (ifjúsági ár).",

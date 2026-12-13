@@ -65,7 +65,7 @@ cmpTitle:"Compare with Interrail", regTix:"Regular tickets", irCls:"Interrail, {
 yourPrices:{one:"{n} purchase, your prices", other:"{n} purchases, your prices"}, pricesFilled:"{a} of {b} prices entered",
 passFor:"pass for {p} travel days, the trip uses {n}", resFee:{one:"+ reservation fee for {n} train", other:"+ reservation fees for {n} trains"},
 howCalc:"How we calculate", free:"free", travelDays:"Travel days", nightRule:"A night train departing after 19:00 only counts on the day of arrival.",
-leftover:{one:"{n} travel day is left over in the pass.", other:"{n} travel days are left over in the pass."},
+leftUse:"The pass is valid for one month from the first travel day, so the rest can be used for the journey home, for example. You then only pay for any seat reservations. If you are coming back within that time, also compare with what the journey home costs with regular tickets.", leftover:{one:"{n} travel day is left over in the pass.", other:"{n} travel days are left over in the pass."},
 resTitle:"Reservations", resFeeTxt:"The fee depends on the train and route and is shown when you book. If you book through Interrail, there is an extra fee of {fee} € per train and person. Always check Interrail's timetable to see which trains require a reservation.",
 noRes:"No train on this trip requires a reservation according to the app's rules (night trains and most high-speed trains do).",
 childPasses:"Each adult, senior or youth aged 18 or over may bring up to two children aged 4–11 for free, so {n} children need their own pass (youth fare).",

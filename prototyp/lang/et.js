@@ -65,7 +65,7 @@ cmpTitle:"Võrdle Interrailiga", regTix:"Tavalised piletid", irCls:"Interrail, {
 yourPrices:{one:"{n} ost, sinu hinnad", other:"{n} ostu, sinu hinnad"}, pricesFilled:"{a}/{b} hinda täidetud",
 passFor:"pass {p} reisipäevaks, reis kasutab {n}", resFee:{one:"+ kohatasu {n} rongile", other:"+ kohatasud {n} rongile"},
 howCalc:"Kuidas arvutame", free:"tasuta", travelDays:"Reisipäevad", nightRule:"Pärast kella 19:00 väljuv öörong loetakse ainult saabumispäevaks.",
-leftover:{one:"Passi jääb üle {n} reisipäev.", other:"Passi jääb üle {n} reisipäeva."},
+leftUse:"Pass kehtib ühe kuu esimesest reisipäevast, nii et ülejäänud päevi saab kasutada näiteks kojusõiduks. Siis maksad ainult võimalike kohareserveeringute eest. Kui sõidad selle aja jooksul tagasi, võrdle ka sellega, mis maksab kojusõit tavapiletitega.", leftover:{one:"Passi jääb üle {n} reisipäev.", other:"Passi jääb üle {n} reisipäeva."},
 resTitle:"Kohatasu", resFeeTxt:"Tasu sõltub rongist ja liinist ning kuvatakse broneerimisel. Interraili kaudu broneerides lisandub {fee} € rongi ja inimese kohta. Kontrolli alati Interraili sõiduplaanist, millised rongid kohatasu nõuavad.",
 noRes:"Rakenduse reeglite järgi ei nõua ükski selle reisi rong kohatasu (öörongid ja enamik kiirronge nõuavad).",
 childPasses:"Iga täiskasvanu, eakas või vähemalt 18-aastane noor võib tasuta kaasa võtta kuni kaks 4–11-aastast last, seega vajab {n} last oma passi (noortehind).",

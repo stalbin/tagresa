@@ -65,7 +65,7 @@ cmpTitle:"Vertaa Interrailiin", regTix:"Tavalliset liput", irCls:"Interrail, {cl
 yourPrices:{one:"{n} osto, sinun hintasi", other:"{n} ostoa, sinun hintasi"}, pricesFilled:"{a}/{b} hintaa täytetty",
 passFor:"passi {p} matkapäivälle, matka vie {n}", resFee:{one:"+ varausmaksu {n} junasta", other:"+ varausmaksut {n} junasta"},
 howCalc:"Näin laskemme", free:"maksuton", travelDays:"Matkapäivät", nightRule:"Klo 19:00 jälkeen lähtevä yöjuna lasketaan vain saapumispäivälle.",
-leftover:{one:"Passiin jää {n} matkapäivä.", other:"Passiin jää {n} matkapäivää."},
+leftUse:"Passi on voimassa kuukauden ensimmäisestä matkapäivästä, joten loput voi käyttää esimerkiksi paluumatkaan. Silloin maksat vain mahdolliset paikkavaraukset. Jos palaat sen ajan sisällä, vertaa myös siihen, mitä paluumatka maksaa tavallisilla lipuilla.", leftover:{one:"Passiin jää {n} matkapäivä.", other:"Passiin jää {n} matkapäivää."},
 resTitle:"Paikkavaraus", resFeeTxt:"Maksu riippuu junasta ja reitistä, ja se näkyy varatessa. Jos varaat Interrailin kautta, lisäksi tulee {fee} € junaa ja henkilöä kohden. Tarkista aina Interrailin aikataulusta, mitkä junat vaativat paikkavarauksen.",
 noRes:"Sovelluksen sääntöjen mukaan mikään matkan juna ei vaadi paikkavarausta (yöjunat ja useimmat suurnopeusjunat vaativat).",
 childPasses:"Jokainen aikuinen, seniori tai vähintään 18-vuotias nuori saa ottaa mukaan maksutta enintään kaksi 4–11-vuotiasta lasta, joten {n} lasta tarvitsee oman passin (nuorten hinta).",

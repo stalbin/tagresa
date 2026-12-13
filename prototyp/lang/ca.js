@@ -65,7 +65,7 @@ cmpTitle:"Compara amb Interrail", regTix:"Bitllets normals", irCls:"Interrail, {
 yourPrices:{one:"{n} compra, els teus preus", other:"{n} compres, els teus preus"}, pricesFilled:"{a} de {b} preus omplerts",
 passFor:"passi de {p} dies de viatge, el viatge en fa servir {n}", resFee:{one:"+ reserva per a {n} tren", other:"+ reserves per a {n} trens"},
 howCalc:"Com ho calculem", free:"gratuït", travelDays:"Dies de viatge", nightRule:"Un tren nocturn que surt després de les 19:00 només compta el dia d’arribada.",
-leftover:{one:"Et sobra {n} dia de viatge al passi.", other:"Et sobren {n} dies de viatge al passi."},
+leftUse:"El passi és vàlid un mes des del primer dia de viatge, així que pots fer servir la resta per a la tornada, per exemple. Aleshores només pagues les possibles reserves de seient. Si tornes dins d'aquest termini, compara també amb el que costa la tornada amb bitllets normals.", leftover:{one:"Et sobra {n} dia de viatge al passi.", other:"Et sobren {n} dies de viatge al passi."},
 resTitle:"Reserva", resFeeTxt:"El preu depèn del tren i del trajecte i es mostra en reservar. Si reserves a través d’Interrail, s’hi afegeixen {fee} € per tren i persona. Comprova sempre a l’horari d’Interrail quins trens requereixen reserva.",
 noRes:"Segons les regles de l’app, cap tren del viatge requereix reserva (els nocturns i la majoria dels d’alta velocitat sí que en requereixen).",
 childPasses:"Cada adult, sènior o jove de 18 anys o més pot portar gratis fins a dos infants de 4 a 11 anys, així que {n} infants necessiten passi propi (tarifa jove).",

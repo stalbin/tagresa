@@ -65,7 +65,7 @@ cmpTitle:"Confronta con Interrail", regTix:"Biglietti normali", irCls:"Interrail
 yourPrices:{one:"{n} acquisto, i tuoi prezzi", other:"{n} acquisti, i tuoi prezzi"}, pricesFilled:"{a} prezzi su {b} inseriti",
 passFor:"pass da {p} giorni di viaggio, il viaggio ne usa {n}", resFee:{one:"+ prenotazione per {n} treno", other:"+ prenotazioni per {n} treni"},
 howCalc:"Come calcoliamo", free:"gratis", travelDays:"Giorni di viaggio", nightRule:"Un treno notturno che parte dopo le 19:00 conta solo nel giorno di arrivo.",
-leftover:{one:"Avanza {n} giorno di viaggio nel pass.", other:"Avanzano {n} giorni di viaggio nel pass."},
+leftUse:"Il pass è valido un mese dal primo giorno di viaggio, quindi puoi usare il resto per il ritorno, per esempio. In quel caso paghi solo le eventuali prenotazioni. Se torni entro quel periodo, confronta anche con il costo del ritorno con biglietti normali.", leftover:{one:"Avanza {n} giorno di viaggio nel pass.", other:"Avanzano {n} giorni di viaggio nel pass."},
 resTitle:"Prenotazione", resFeeTxt:"Il costo dipende dal treno e dalla tratta e viene mostrato alla prenotazione. Se prenoti tramite Interrail, si aggiungono {fee} € per treno e persona. Controlla sempre nell’orario di Interrail quali treni richiedono la prenotazione.",
 noRes:"Secondo le regole dell’app nessun treno del viaggio richiede prenotazione (i treni notturni e la maggior parte di quelli ad alta velocità la richiedono).",
 childPasses:"Ogni adulto, senior o giovane di almeno 18 anni può portare gratis fino a due bambini di 4–11 anni, quindi {n} bambini hanno bisogno di un pass proprio (tariffa giovani).",

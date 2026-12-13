@@ -65,7 +65,7 @@ cmpTitle:"Sammenlign med Interrail", regTix:"Almindelige billetter", irCls:"Inte
 yourPrices:{one:"{n} køb, dine priser", other:"{n} køb, dine priser"}, pricesFilled:"{a} af {b} priser udfyldt",
 passFor:"pas til {p} rejsedage, rejsen bruger {n}", resFee:{one:"+ pladsgebyr for {n} tog", other:"+ pladsgebyr for {n} tog"},
 howCalc:"Sådan regner vi", free:"gratis", travelDays:"Rejsedage", nightRule:"Et nattog, der afgår efter kl. 19:00, tæller kun på ankomstdagen.",
-leftover:{one:"{n} rejsedag bliver tilovers i passet.", other:"{n} rejsedage bliver tilovers i passet."},
+leftUse:"Passet gælder en måned fra første rejsedag, så resten kan for eksempel bruges til hjemrejsen. Så betaler du kun eventuelle pladsbilletter. Skal du hjem inden for den tid, så sammenlign også med, hvad hjemrejsen koster med almindelige billetter.", leftover:{one:"{n} rejsedag bliver tilovers i passet.", other:"{n} rejsedage bliver tilovers i passet."},
 resTitle:"Pladsbillet", resFeeTxt:"Gebyret afhænger af tog og strækning og vises ved booking. Booker du via Interrail, kommer der {fee} € oveni pr. tog og person. Tjek altid i Interrails køreplan, hvilke tog der kræver pladsbillet.",
 noRes:"Ifølge appens regler kræver ingen tog på rejsen pladsbillet (nattog og de fleste højhastighedstog gør).",
 childPasses:"Hver voksen, senior eller ung over 18 år må tage op til to børn på 4–11 år gratis med, så {n} børn skal have eget pas (ungdomspris).",

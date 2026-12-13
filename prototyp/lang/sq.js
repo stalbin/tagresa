@@ -65,7 +65,7 @@ cmpTitle:"Krahaso me Interrail", regTix:"Bileta të zakonshme", irCls:"Interrail
 yourPrices:{one:"{n} blerje, çmimet e tua", other:"{n} blerje, çmimet e tua"}, pricesFilled:"{a} nga {b} çmime të plotësuara",
 passFor:"pas për {p} ditë udhëtimi, udhëtimi përdor {n}", resFee:{one:"+ tarifë rezervimi për {n} tren", other:"+ tarifa rezervimi për {n} trena"},
 howCalc:"Si llogaritim", free:"falas", travelDays:"Ditë udhëtimi", nightRule:"Një tren nate që niset pas orës 19:00 llogaritet vetëm për ditën e mbërritjes.",
-leftover:{one:"Në pas mbetet {n} ditë udhëtimi.", other:"Në pas mbeten {n} ditë udhëtimi."},
+leftUse:"Pasi është i vlefshëm për një muaj nga dita e parë e udhëtimit, kështu që pjesën tjetër mund ta përdorni, për shembull, për kthimin. Atëherë paguani vetëm rezervimet e mundshme të vendeve. Nëse ktheheni brenda kësaj kohe, krahasoni edhe me sa kushton kthimi me bileta të zakonshme.", leftover:{one:"Në pas mbetet {n} ditë udhëtimi.", other:"Në pas mbeten {n} ditë udhëtimi."},
 resTitle:"Rezervim vendi", resFeeTxt:"Tarifa varet nga treni dhe linja dhe shfaqet gjatë rezervimit. Nëse rezervon përmes Interrail, shtohen {fee} € për tren dhe person. Kontrollo gjithmonë në oraret e Interrail cilët trena kërkojnë rezervim.",
 noRes:"Sipas rregullave të aplikacionit asnjë tren i udhëtimit nuk kërkon rezervim (trenat e natës dhe shumica e trenave të shpejtë kërkojnë).",
 childPasses:"Çdo i rritur, i moshuar ose i ri të paktën 18 vjeç mund të marrë falas deri në dy fëmijë 4–11 vjeç, ndaj {n} fëmijë kanë nevojë për pasin e tyre (çmim për të rinj).",

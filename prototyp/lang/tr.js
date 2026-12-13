@@ -65,7 +65,7 @@ cmpTitle:"Interrail ile karşılaştır", regTix:"Normal biletler", irCls:"Inter
 yourPrices:{one:"{n} satın alma, sizin fiyatlarınız", other:"{n} satın alma, sizin fiyatlarınız"}, pricesFilled:"{a}/{b} fiyat girildi",
 passFor:"{p} seyahat günlük paso, yolculuk {n} gün sürüyor", resFee:{one:"+ {n} tren için rezervasyon ücreti", other:"+ {n} tren için rezervasyon ücretleri"},
 howCalc:"Nasıl hesaplıyoruz", free:"ücretsiz", travelDays:"Seyahat günleri", nightRule:"19:00’dan sonra kalkan bir gece treni yalnızca varış günü olarak sayılır.",
-leftover:{one:"Pasoda {n} seyahat günü kalıyor.", other:"Pasoda {n} seyahat günü kalıyor."},
+leftUse:"Paso ilk yolculuk gününden itibaren bir ay geçerlidir, bu yüzden kalanı örneğin dönüş için kullanabilirsiniz. Bu durumda yalnızca gerekirse koltuk rezervasyonu ödersiniz. Bu süre içinde dönecekseniz, dönüşün normal biletlerle ne kadar tuttuğuyla da karşılaştırın.", leftover:{one:"Pasoda {n} seyahat günü kalıyor.", other:"Pasoda {n} seyahat günü kalıyor."},
 resTitle:"Koltuk rezervasyonu", resFeeTxt:"Ücret trene ve hatta bağlıdır ve rezervasyon sırasında gösterilir. Interrail üzerinden rezervasyon yaparsanız tren ve kişi başına {fee} € eklenir. Hangi trenlerin rezervasyon gerektirdiğini her zaman Interrail tarifesinden kontrol edin.",
 noRes:"Uygulamanın kurallarına göre bu yolculuktaki hiçbir tren rezervasyon gerektirmiyor (gece trenleri ve çoğu yüksek hızlı tren gerektirir).",
 childPasses:"Her yetişkin, yaşlı veya en az 18 yaşındaki genç, 4–11 yaş arası en fazla iki çocuğu ücretsiz yanında götürebilir; bu yüzden {n} çocuğun kendi pasosu gerekir (genç fiyatı).",

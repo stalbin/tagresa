@@ -65,7 +65,7 @@ cmpTitle:"Comparar com o Interrail", regTix:"Bilhetes normais", irCls:"Interrail
 yourPrices:{one:"{n} compra, os seus preços", other:"{n} compras, os seus preços"}, pricesFilled:"{a} de {b} preços preenchidos",
 passFor:"passe de {p} dias de viagem, a viagem usa {n}", resFee:{one:"+ reserva para {n} comboio", other:"+ reservas para {n} comboios"},
 howCalc:"Como calculamos", free:"grátis", travelDays:"Dias de viagem", nightRule:"Um comboio noturno que parte depois das 19:00 só conta no dia de chegada.",
-leftover:{one:"Sobra {n} dia de viagem no passe.", other:"Sobram {n} dias de viagem no passe."},
+leftUse:"O passe é válido durante um mês a partir do primeiro dia de viagem, por isso pode usar o resto para o regresso, por exemplo. Nesse caso paga apenas as eventuais reservas de lugar. Se regressar dentro desse prazo, compare também com o preço do regresso com bilhetes normais.", leftover:{one:"Sobra {n} dia de viagem no passe.", other:"Sobram {n} dias de viagem no passe."},
 resTitle:"Reserva", resFeeTxt:"O preço depende do comboio e do percurso e aparece ao reservar. Se reservar através do Interrail, acrescem {fee} € por comboio e pessoa. Confirme sempre no horário do Interrail quais os comboios que exigem reserva.",
 noRes:"Segundo as regras da app, nenhum comboio da viagem exige reserva (os noturnos e a maioria dos de alta velocidade exigem).",
 childPasses:"Cada adulto, sénior ou jovem com 18 anos ou mais pode levar grátis até duas crianças dos 4 aos 11 anos, por isso {n} crianças precisam de passe próprio (tarifa jovem).",

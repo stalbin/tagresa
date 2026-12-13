@@ -65,7 +65,7 @@ cmpTitle:"Mit Interrail vergleichen", regTix:"Normale Fahrkarten", irCls:"Interr
 yourPrices:{one:"{n} Kauf, deine Preise", other:"{n} Käufe, deine Preise"}, pricesFilled:"{a} von {b} Preisen eingetragen",
 passFor:"Pass für {p} Reisetage, die Reise braucht {n}", resFee:{one:"+ Reservierungsgebühr für {n} Zug", other:"+ Reservierungsgebühren für {n} Züge"},
 howCalc:"So rechnen wir", free:"kostenlos", travelDays:"Reisetage", nightRule:"Ein Nachtzug, der nach 19:00 abfährt, zählt nur am Ankunftstag.",
-leftover:{one:"{n} Reisetag bleibt im Pass übrig.", other:"{n} Reisetage bleiben im Pass übrig."},
+leftUse:"Der Pass gilt einen Monat ab dem ersten Reisetag, die übrigen Tage kannst du also zum Beispiel für die Rückreise nutzen. Dann zahlst du nur eventuelle Reservierungen. Fährst du in dieser Zeit zurück, vergleiche auch damit, was die Rückreise mit normalen Fahrkarten kostet.", leftover:{one:"{n} Reisetag bleibt im Pass übrig.", other:"{n} Reisetage bleiben im Pass übrig."},
 resTitle:"Reservierung", resFeeTxt:"Die Gebühr hängt von Zug und Strecke ab und wird bei der Buchung angezeigt. Buchst du über Interrail, kommen {fee} € pro Zug und Person hinzu. Prüfe immer im Interrail-Fahrplan, welche Züge eine Reservierung brauchen.",
 noRes:"Laut den Regeln der App braucht kein Zug dieser Reise eine Reservierung (Nachtzüge und die meisten Hochgeschwindigkeitszüge brauchen eine).",
 childPasses:"Jede erwachsene Person, jede Seniorin oder jeder Senior und Jugendliche ab 18 Jahren darf bis zu zwei Kinder von 4–11 Jahren kostenlos mitnehmen, daher brauchen {n} Kinder einen eigenen Pass (Jugendpreis).",

@@ -65,7 +65,7 @@ cmpTitle:"Porovnat s Interrailem", regTix:"Běžné jízdenky", irCls:"Interrail
 yourPrices:{one:"{n} nákup, vaše ceny", few:"{n} nákupy, vaše ceny", many:"{n} nákupu, vaše ceny", other:"{n} nákupů, vaše ceny"}, pricesFilled:"{a} z {b} cen vyplněno",
 passFor:"pas na {p} cestovních dní, cesta zabere {n}", resFee:{one:"+ poplatek za místenku v {n} vlaku", few:"+ poplatky za místenky ve {n} vlacích", many:"+ poplatky za místenky v {n} vlaku", other:"+ poplatky za místenky v {n} vlacích"},
 howCalc:"Jak počítáme", free:"zdarma", travelDays:"Cestovní dny", nightRule:"Noční vlak odjíždějící po 19:00 se počítá jen jako den příjezdu.",
-leftover:{one:"Na pasu zbývá {n} cestovní den.", few:"Na pasu zbývají {n} cestovní dny.", many:"Na pasu zbývá {n} cestovního dne.", other:"Na pasu zbývá {n} cestovních dní."},
+leftUse:"Pas platí měsíc od prvního dne cesty, zbytek tedy můžete využít třeba na cestu zpět. Pak platíte jen případné místenky. Pokud se vracíte v této době, porovnejte také, kolik stojí cesta zpět s běžnými jízdenkami.", leftover:{one:"Na pasu zbývá {n} cestovní den.", few:"Na pasu zbývají {n} cestovní dny.", many:"Na pasu zbývá {n} cestovního dne.", other:"Na pasu zbývá {n} cestovních dní."},
 resTitle:"Místenka", resFeeTxt:"Poplatek závisí na vlaku a trase a zobrazí se při rezervaci. Při rezervaci přes Interrail se přičítá {fee} € za vlak a osobu. Vždy si v jízdním řádu Interrailu ověřte, které vlaky místenku vyžadují.",
 noRes:"Podle pravidel aplikace žádný vlak na této cestě nevyžaduje místenku (noční vlaky a většina vysokorychlostních vlaků ji vyžaduje).",
 childPasses:"Každý dospělý, senior nebo mladý cestující starší 18 let může vzít zdarma až dvě děti ve věku 4–11 let, takže {n} dětí potřebuje vlastní pas (mládežnická cena).",

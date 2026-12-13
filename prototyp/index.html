@@ -1419,11 +1419,11 @@ function irBoxHTML(a, parts){
       <div class="${win==='tix'?'win':''}"><small>${t("regTix")}</small><div class="price">${ps.conv.length?`≈ ${fmt(fromEUR(ticketsEUR,cur),cur)}`:'–'}</div><small>${all?t("yourPrices",{n:buy.length}):t("pricesFilled",{a:filled.length, b:buy.length})}</small></div>
       <div class="${win==='ir'?'win':''}"><small>${t("irCls",{cls:clsTxt()})}</small><div class="price">${c?`≈ ${fmt(fromEUR(passEUR,cur),cur)}`:'–'}</div><small>${ir.pass&&ir.pass.days>ir.n?t("passFor",{p:ir.pass.days, n:ir.n}):t("travelDaysN",{n:ir.n})}${ir.res.length?` ${t("resFee",{n:ir.res.length})}`:''}</small></div>
     </div>
-    <div class="verdict">${verdict}</div>
+    <div class="verdict">${verdict}${c&&c.leftover>0?`<p style="margin:8px 0 0">${t("leftover",{n:c.leftover})} ${t("leftUse")}</p>`:''}</div>
     <details style="background:var(--phone)" ${state.openIR?'open':''} id="irDetails"><summary>${t("howCalc")}</summary>
       ${c?`<ul class="irlist"><li><span><strong>${ir.pass.label}</strong></span><span></span></li>
         ${Object.entries(c.lines).map(([k,l])=>`<li><span>${l.n} × ${IR_NAMES[k]}${l.eur===0?` <span class="orig">(${t("free")})</span>`:''}</span><span>${l.eur?priceHTML({amount:l.eur,cur:"EUR"}):'0'}</span></li>`).join("")}</ul>`:''}
-      <p><strong>${t("travelDays")}:</strong> ${ir.days.map(d=>dayLabel(d+"T12:00:00Z")).join(", ")}. ${t("nightRule")}${c&&c.leftover>0?` ${t("leftover",{n:c.leftover})}`:''}</p>
+      <p><strong>${t("travelDays")}:</strong> ${ir.days.map(d=>dayLabel(d+"T12:00:00Z")).join(", ")}. ${t("nightRule")}</p>
       ${ir.res.length?`<p><strong>${t("resTitle")}:</strong></p><ul class="irlist">${ir.res.map(r=>`<li><span>${r.name}</span><span class="orig">${t(r.need==="req"?"required":"mayRequired")} (${r.why})</span></li>`).join("")}</ul>
         <p>${t("resFeeTxt",{fee:IR_BOOKING_FEE})}</p>`:`<p>${t("noRes")}</p>`}
       ${c&&c.extraChildPasses?`<p>${t("childPasses",{n:c.extraChildPasses})}</p>`:''}

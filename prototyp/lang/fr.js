@@ -65,7 +65,7 @@ cmpTitle:"Comparer avec Interrail", regTix:"Billets ordinaires", irCls:"Interrai
 yourPrices:{one:"{n} achat, vos prix", other:"{n} achats, vos prix"}, pricesFilled:"{a} prix sur {b} saisis",
 passFor:"pass de {p} jours de voyage, le trajet en utilise {n}", resFee:{one:"+ frais de réservation pour {n} train", other:"+ frais de réservation pour {n} trains"},
 howCalc:"Notre calcul", free:"gratuit", travelDays:"Jours de voyage", nightRule:"Un train de nuit partant après 19 h ne compte que le jour d’arrivée.",
-leftover:{one:"{n} jour de voyage reste sur le pass.", other:"{n} jours de voyage restent sur le pass."},
+leftUse:"Le pass est valable un mois à partir du premier jour de voyage, vous pouvez donc utiliser le reste pour le retour, par exemple. Vous ne payez alors que les éventuelles réservations. Si vous rentrez dans ce délai, comparez aussi avec le prix du retour en billets ordinaires.", leftover:{one:"{n} jour de voyage reste sur le pass.", other:"{n} jours de voyage restent sur le pass."},
 resTitle:"Réservation", resFeeTxt:"Les frais dépendent du train et du trajet et s’affichent à la réservation. Si vous réservez via Interrail, comptez {fee} € de plus par train et par personne. Vérifiez toujours dans l’horaire d’Interrail quels trains exigent une réservation.",
 noRes:"Aucun train du trajet n’exige de réservation selon les règles de l’application (les trains de nuit et la plupart des trains à grande vitesse en exigent une).",
 childPasses:"Chaque adulte, senior ou jeune de 18 ans ou plus peut emmener gratuitement jusqu’à deux enfants de 4 à 11 ans, donc {n} enfants ont besoin de leur propre pass (tarif jeune).",

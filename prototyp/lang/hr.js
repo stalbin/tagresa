@@ -65,7 +65,7 @@ cmpTitle:"Usporedi s Interrailom", regTix:"Obične karte", irCls:"Interrail, {cl
 yourPrices:{one:"{n} kupnja, vaše cijene", few:"{n} kupnje, vaše cijene", other:"{n} kupnji, vaše cijene"}, pricesFilled:"{a} od {b} cijena upisano",
 passFor:"propusnica za {p} dana putovanja, putovanje traje {n}", resFee:{one:"+ naknada za rezervaciju za {n} vlak", few:"+ naknade za rezervaciju za {n} vlaka", other:"+ naknade za rezervaciju za {n} vlakova"},
 howCalc:"Kako računamo", free:"besplatno", travelDays:"Dani putovanja", nightRule:"Noćni vlak koji polazi nakon 19:00 računa se samo kao dan dolaska.",
-leftover:{one:"Na propusnici ostaje {n} dan putovanja.", few:"Na propusnici ostaju {n} dana putovanja.", other:"Na propusnici ostaje {n} dana putovanja."},
+leftUse:"Propusnica vrijedi mjesec dana od prvog dana putovanja, pa ostatak možete iskoristiti, na primjer, za povratak. Tada plaćate samo eventualne rezervacije mjesta. Vraćate li se u tom roku, usporedite i koliko povratak košta s običnim kartama.", leftover:{one:"Na propusnici ostaje {n} dan putovanja.", few:"Na propusnici ostaju {n} dana putovanja.", other:"Na propusnici ostaje {n} dana putovanja."},
 resTitle:"Rezervacija sjedala", resFeeTxt:"Naknada ovisi o vlaku i relaciji i prikazuje se pri rezervaciji. Ako rezervirate preko Interraila, dodaje se {fee} € po vlaku i osobi. Uvijek provjerite u Interrailovu voznom redu koji vlakovi traže rezervaciju.",
 noRes:"Prema pravilima aplikacije nijedan vlak na ovom putovanju ne traži rezervaciju (noćni i većina brzih vlakova traže).",
 childPasses:"Svaka odrasla osoba, umirovljenik ili mlada osoba od najmanje 18 godina može besplatno povesti do dvoje djece od 4 do 11 godina, pa {n} djece treba vlastitu propusnicu (cijena za mlade).",
