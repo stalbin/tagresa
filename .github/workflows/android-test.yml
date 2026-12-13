@@ -4,9 +4,8 @@
 # Hämta på telefonen: öppna https://github.com/stalbin/tagresa/releases (inloggad på GitHub)
 # och ladda ner tagresa-test.apk under "Test (senaste)". Filen finns också under körningen, "Artifacts".
 #
-# APK:n är signerad med en testnyckel som sparas i Actions-cachen, så att nya versioner kan
-# installeras ovanpå den gamla. Används inte cachen på 7 dagar skapas en ny nyckel och den gamla
-# testappen måste avinstalleras först.
+# APK:n signeras med den fasta testnyckeln android/test-debug.keystore, så att nya versioner
+# kan installeras ovanpå den gamla. Nyckeln är bara för testappen och får aldrig användas i butiken.
 name: Android-test
 
 on:
@@ -38,12 +37,6 @@ jobs:
           java-version: "17"
 
       - uses: gradle/actions/setup-gradle@v4
-
-      - name: Testnyckel från cachen
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: tagresa-test-keystore-v1
 
       - name: Bygg APK
         working-directory: android

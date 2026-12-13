@@ -26,6 +26,16 @@ android {
         versionName = "0.1." + (System.getenv("VERSION_CODE") ?: "0")
     }
 
+    // Fast testnyckel (bara för testappen, aldrig för butiken) så att varje bygge kan installeras ovanpå det förra
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("test-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     sourceSets["main"].assets.srcDir(webDir)
 
     compileOptions {
