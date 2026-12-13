@@ -2,9 +2,11 @@
 
 Kör:  python3 -I tools/bygg_butik.py
 Skriver butik/play/<språkkod>/{title,short_description,full_description}.txt (fastlane-format),
-butik/play/oversikt.html (kopiera-knappar per språk) och butik/locomotion-play-texter.zip.
+butik/play/oversikt.html (kopiera-knappar per språk), butik/locomotion-play-texter.zip,
+butik/locomotion-play-texter.csv (import i Play Console: Butiksinformation → Hantera översättningar → Importera)
+och butik/locomotion-play-texter-alla.txt (alla språk i en textfil).
 """
-import html, os, runpy, sys, zipfile
+import csv, html, os, runpy, sys, zipfile
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 T = runpy.run_path(os.path.join(root, "butik", "play_texter.py"))["T"]
 out = os.path.join(root, "butik", "play")
@@ -39,4 +41,14 @@ z = os.path.join(root, "butik", "locomotion-play-texter.zip")
 with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
     for dp, _, fs in os.walk(out):
         for f in fs: p = os.path.join(dp, f); zf.write(p, os.path.relpath(p, os.path.join(root, "butik")))
+# Samma CSV-format som Arena Concerts (UTF-8 med BOM, en rad per språk); standardspråket sv-SE först.
+order = ["sv-SE"] + [l for l in T if l != "sv-SE"]
+with open(os.path.join(root, "butik", "locomotion-play-texter.csv"), "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["Language", "Title", "Short description", "Full description"])
+    for l in order: w.writerow([l, *T[l]])
+with open(os.path.join(root, "butik", "locomotion-play-texter-alla.txt"), "w", encoding="utf-8") as f:
+    for l in order:
+        ti, sh, fu = T[l]
+        f.write(f"==================== {l} ====================\n\nTITEL:\n{ti}\n\nKORT BESKRIVNING:\n{sh}\n\nLÅNG BESKRIVNING:\n{fu}\n\n\n")
 print(len(T), "språk ok")
