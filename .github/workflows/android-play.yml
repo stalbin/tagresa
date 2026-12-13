@@ -45,12 +45,30 @@ jobs:
             echo "signerad=ja" >> "$GITHUB_OUTPUT"
           fi
 
+      # Öppnar nyckelfilen med lösenordet och tar aliaset ur filen om KEY_ALIAS saknas. Skriver bara ut aliasen, aldrig lösenord.
+      - name: Kontrollera nyckeln
+        if: steps.nyckel.outputs.signerad == 'ja'
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS_SECRET: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if ! lista=$(keytool -list -keystore "$KEYSTORE_FILE" -storepass:env KEYSTORE_PASSWORD 2>&1); then
+            echo "::error::Nyckelfilen gick inte att öppna med KEYSTORE_PASSWORD (fel lösenord eller fel fil i KEYSTORE_BASE64)."
+            echo "$lista" | grep -iv pass | head -5
+            exit 1
+          fi
+          alias=$(echo "$lista" | grep -i "PrivateKeyEntry" | cut -d, -f1)
+          echo "Alias i nyckelfilen: $alias"
+          if [ -z "$KEY_ALIAS_SECRET" ] && [ "$(echo "$alias" | wc -l)" = 1 ] && [ -n "$alias" ]; then
+            echo "KEY_ALIAS=$alias" >> "$GITHUB_ENV"
+          fi
+
       - name: Bygg .aab
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          # Saknas KEY_ALIAS används "upload" (aliaset i play-guide.md); saknas KEY_PASSWORD används nyckelfilens lösenord,
+          # Saknas KEY_ALIAS används aliaset i nyckelfilen (steget ovan), annars "upload"; saknas KEY_PASSWORD används nyckelfilens lösenord,
           # som keytool ger nyckeln när det inte frågar efter ett eget.
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'upload' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || env.KEY_ALIAS || 'upload' }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
         run: |
