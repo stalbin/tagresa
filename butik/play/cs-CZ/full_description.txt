@@ -1,0 +1,14 @@
+Locomotion usnadňuje dlouhé cesty vlakem po Evropě.
+
+Cesta přes několik zemí často vyžaduje několik jízdenek od různých dopravců. Je to složité a mnoho lidí proto volí letadlo nebo auto. Locomotion vám pomůže najít vlaky a správné jízdenky.
+
+• Hledejte mezi dvěma stanicemi a uvidíte vlaky, přestupy a dobu jízdy.
+• Aplikace ukáže, jaké jízdenky potřebujete, a odkáže na web každého dopravce. Kde to jde, jsou trasa a datum už vyplněné.
+• Zadejte ceny, které vidíte, a aplikace sečte celou cestu ve vaší měně.
+• Porovnejte s pasem Interrail pro stejné cestující a stejnou třídu.
+
+Aplikace je zdarma, bez reklam a bez účtu. Nebere žádnou provizi a neshromažďuje osobní údaje. Jízdní řády pocházejí z otevřeného projektu Transitous.
+
+Aplikace neprodává jízdenky; kupujete je u dopravců. V některých zemích jízdní řády chybí. Překlady vytvořila AI a mohou obsahovat chyby.
+
+Připomínky: kontakt@claraverba.com

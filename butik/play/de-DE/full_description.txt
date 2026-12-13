@@ -1,0 +1,14 @@
+Locomotion macht lange Bahnreisen in Europa einfacher.
+
+Eine Reise durch mehrere Länder erfordert oft mehrere Fahrkarten von verschiedenen Bahngesellschaften. Das ist umständlich und bringt viele dazu, zu fliegen oder Auto zu fahren. Locomotion hilft dir, die Züge und die richtigen Fahrkarten zu finden.
+
+• Suche zwischen zwei Bahnhöfen und sieh die Züge, Umstiege und Reisezeiten.
+• Die App zeigt, welche Fahrkarten du brauchst, und verlinkt auf die Website der jeweiligen Bahngesellschaft. Wo möglich, sind Strecke und Datum schon ausgefüllt.
+• Gib die Preise ein, die du siehst, und die App rechnet die ganze Reise in deiner Währung zusammen.
+• Vergleiche mit einem Interrail-Pass für dieselben Reisenden und dieselbe Klasse.
+
+Die App ist kostenlos, werbefrei und braucht kein Konto. Sie nimmt keine Provision und sammelt keine personenbezogenen Daten. Die Fahrpläne stammen aus dem offenen Projekt Transitous.
+
+Die App verkauft keine Fahrkarten; du kaufst sie bei den Bahngesellschaften. In einigen Ländern fehlen Fahrpläne. Die Übersetzungen wurden mit KI erstellt und können Fehler enthalten.
+
+Feedback: kontakt@claraverba.com

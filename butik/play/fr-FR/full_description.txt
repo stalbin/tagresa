@@ -1,0 +1,14 @@
+Locomotion simplifie les longs voyages en train en Europe.
+
+Un voyage à travers plusieurs pays demande souvent plusieurs billets auprès de compagnies ferroviaires différentes. C'est compliqué et beaucoup de gens choisissent alors l'avion ou la voiture. Locomotion vous aide à trouver les trains et les bons billets.
+
+• Recherchez entre deux gares et voyez les trains, les correspondances et les durées de trajet.
+• L'application indique les billets nécessaires et renvoie vers le site de chaque compagnie. Quand c'est possible, le trajet et la date sont déjà remplis.
+• Saisissez les prix que vous voyez et l'application additionne tout le voyage dans votre devise.
+• Comparez avec un Pass Interrail pour les mêmes voyageurs et la même classe.
+
+L'application est gratuite, sans publicité et sans compte. Elle ne prend aucune commission et ne collecte aucune donnée personnelle. Les horaires viennent du projet ouvert Transitous.
+
+L'application ne vend pas de billets ; vous les achetez auprès des compagnies. Dans certains pays, les horaires manquent. Les traductions ont été faites avec l'IA et peuvent contenir des erreurs.
+
+Vos remarques : kontakt@claraverba.com

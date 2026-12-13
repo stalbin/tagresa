@@ -1,0 +1,14 @@
+Locomotion helpottaa pitkiä junamatkoja Euroopassa.
+
+Usean maan halki kulkeva matka vaatii usein useita lippuja eri rautatieyhtiöiltä. Se on hankalaa ja saa monet valitsemaan lentokoneen tai auton. Locomotion auttaa sinua löytämään junat ja oikeat liput.
+
+• Hae kahden aseman väliltä ja näe junat, vaihdot ja matka-ajat.
+• Sovellus näyttää, mitä lippuja tarvitset, ja linkittää kunkin rautatieyhtiön omalle sivulle. Mahdollisuuksien mukaan reitti ja päivä on jo täytetty.
+• Kirjoita näkemäsi hinnat, niin sovellus laskee koko matkan hinnan omassa valuutassasi.
+• Vertaa Interrail-passiin samoille matkustajille ja samassa luokassa.
+
+Sovellus on ilmainen, siinä ei ole mainoksia eikä se vaadi tiliä. Se ei ota välityspalkkiota eikä kerää henkilötietoja. Aikataulut tulevat avoimesta Transitous-projektista.
+
+Sovellus ei myy lippuja; ostat ne rautatieyhtiöiltä. Joistakin maista aikataulut puuttuvat. Käännökset on tehty tekoälyllä ja niissä voi olla virheitä.
+
+Palaute: kontakt@claraverba.com

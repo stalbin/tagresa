@@ -1,0 +1,14 @@
+Locomotion gör det enklare att resa långt med tåg i Europa.
+
+En resa genom flera länder kräver ofta flera biljetter från olika tågbolag. Det är krångligt och får många att välja flyg eller bil. Locomotion hjälper dig att hitta tågen och rätt biljetter.
+
+• Sök mellan två stationer och se tågen, bytena och restiderna.
+• Appen visar vilka biljetter du behöver och länkar till varje tågbolags egen sida. Där det går är sträcka och datum redan ifyllda.
+• Skriv in priserna du ser, så räknar appen ihop hela resan i din valuta.
+• Jämför med ett Interrailpass för samma resenärer och klass.
+
+Appen är gratis, har ingen reklam och kräver inget konto. Den tar ingen provision och samlar inte in några personuppgifter. Tidtabellerna kommer från det öppna projektet Transitous.
+
+Appen säljer inga biljetter; du köper dem hos tågbolagen. I några länder saknas tidtabeller. Översättningarna är gjorda med AI och kan innehålla fel.
+
+Synpunkter: kontakt@claraverba.com

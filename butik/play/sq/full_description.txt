@@ -1,0 +1,14 @@
+Locomotion i bën më të lehta udhëtimet e gjata me tren në Evropë.
+
+Një udhëtim nëpër disa vende shpesh kërkon disa bileta nga kompani të ndryshme hekurudhore. Kjo është e ndërlikuar dhe bën që shumë të zgjedhin avionin ose makinën. Locomotion të ndihmon të gjesh trenat dhe biletat e duhura.
+
+• Kërko midis dy stacioneve dhe shiko trenat, ndërrimet dhe kohën e udhëtimit.
+• Aplikacioni tregon cilat bileta të duhen dhe të çon te faqja e secilës kompani. Kur është e mundur, linja dhe data janë plotësuar tashmë.
+• Shkruaj çmimet që sheh dhe aplikacioni mbledh gjithë udhëtimin në monedhën tënde.
+• Krahaso me një pas Interrail për të njëjtët udhëtarë dhe të njëjtën klasë.
+
+Aplikacioni është falas, pa reklama dhe pa llogari. Nuk merr komision dhe nuk mbledh të dhëna personale. Oraret vijnë nga projekti i hapur Transitous.
+
+Aplikacioni nuk shet bileta; i blen te kompanitë hekurudhore. Në disa vende mungojnë oraret. Përkthimet janë bërë me IA dhe mund të kenë gabime.
+
+Komente: kontakt@claraverba.com

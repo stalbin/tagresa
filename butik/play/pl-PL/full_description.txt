@@ -1,0 +1,14 @@
+Locomotion ułatwia długie podróże pociągiem po Europie.
+
+Podróż przez kilka krajów często wymaga kilku biletów od różnych przewoźników. To skomplikowane i sprawia, że wiele osób wybiera samolot lub samochód. Locomotion pomaga znaleźć pociągi i właściwe bilety.
+
+• Szukaj między dwiema stacjami i zobacz pociągi, przesiadki i czas podróży.
+• Aplikacja pokazuje, jakich biletów potrzebujesz, i prowadzi do strony każdego przewoźnika. Gdzie to możliwe, trasa i data są już wypełnione.
+• Wpisz ceny, które widzisz, a aplikacja zsumuje całą podróż w Twojej walucie.
+• Porównaj z biletem Interrail dla tych samych podróżnych i tej samej klasy.
+
+Aplikacja jest bezpłatna, bez reklam i bez konta. Nie pobiera prowizji i nie zbiera danych osobowych. Rozkłady jazdy pochodzą z otwartego projektu Transitous.
+
+Aplikacja nie sprzedaje biletów; kupujesz je u przewoźników. W niektórych krajach brakuje rozkładów. Tłumaczenia wykonano przy pomocy AI i mogą zawierać błędy.
+
+Uwagi: kontakt@claraverba.com

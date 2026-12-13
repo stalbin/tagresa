@@ -1,0 +1,14 @@
+Locomotion facilita els viatges llargs en tren per Europa.
+
+Un viatge per diversos països sovint requereix diversos bitllets de companyies ferroviàries diferents. És complicat i fa que molta gent triï l'avió o el cotxe. Locomotion t'ajuda a trobar els trens i els bitllets correctes.
+
+• Cerca entre dues estacions i veu els trens, els transbordaments i la durada del viatge.
+• L'app mostra quins bitllets necessites i enllaça amb el web de cada companyia. Quan és possible, el trajecte i la data ja estan emplenats.
+• Introdueix els preus que veus i l'app suma tot el viatge en la teva moneda.
+• Compara amb un passi Interrail per als mateixos viatgers i la mateixa classe.
+
+L'app és gratuïta, sense anuncis i sense compte. No cobra comissió ni recull dades personals. Els horaris provenen del projecte obert Transitous.
+
+L'app no ven bitllets; els compres a les companyies ferroviàries. En alguns països falten horaris. Les traduccions s'han fet amb IA i poden contenir errors.
+
+Comentaris: kontakt@claraverba.com

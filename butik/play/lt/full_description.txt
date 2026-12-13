@@ -1,0 +1,14 @@
+Locomotion palengvina ilgas keliones traukiniu po Europą.
+
+Kelionei per kelias šalis dažnai reikia kelių bilietų iš skirtingų geležinkelio bendrovių. Tai sudėtinga, todėl daugelis renkasi lėktuvą ar automobilį. Locomotion padeda rasti traukinius ir tinkamus bilietus.
+
+• Ieškokite tarp dviejų stočių ir matykite traukinius, persėdimus ir kelionės laiką.
+• Programėlė parodo, kokių bilietų reikia, ir nukreipia į kiekvienos geležinkelio bendrovės svetainę. Kur įmanoma, maršrutas ir data jau užpildyti.
+• Įveskite matomas kainas ir programėlė susumuos visą kelionę jūsų valiuta.
+• Palyginkite su Interrail bilietu tiems patiems keleiviams ir klasei.
+
+Programėlė nemokama, be reklamų ir be paskyros. Ji neima komisinių ir nerenka asmens duomenų. Tvarkaraščiai gaunami iš atviro projekto Transitous.
+
+Programėlė bilietų neparduoda; juos perkate iš geležinkelio bendrovių. Kai kuriose šalyse tvarkaraščių nėra. Vertimai atlikti dirbtiniu intelektu ir gali turėti klaidų.
+
+Atsiliepimai: kontakt@claraverba.com

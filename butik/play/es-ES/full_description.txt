@@ -1,0 +1,14 @@
+Locomotion facilita los viajes largos en tren por Europa.
+
+Un viaje por varios países suele requerir varios billetes de distintas compañías ferroviarias. Es complicado y hace que mucha gente elija el avión o el coche. Locomotion te ayuda a encontrar los trenes y los billetes correctos.
+
+• Busca entre dos estaciones y ve los trenes, los transbordos y la duración del viaje.
+• La app muestra qué billetes necesitas y enlaza con la web de cada compañía. Cuando es posible, el trayecto y la fecha ya están rellenados.
+• Introduce los precios que ves y la app suma todo el viaje en tu moneda.
+• Compara con un pase Interrail para los mismos viajeros y la misma clase.
+
+La app es gratuita, sin anuncios y sin cuenta. No cobra comisión ni recoge datos personales. Los horarios proceden del proyecto abierto Transitous.
+
+La app no vende billetes; los compras a las compañías ferroviarias. En algunos países faltan horarios. Las traducciones se han hecho con IA y pueden contener errores.
+
+Comentarios: kontakt@claraverba.com

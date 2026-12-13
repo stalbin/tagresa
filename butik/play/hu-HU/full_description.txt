@@ -1,0 +1,14 @@
+A Locomotion megkönnyíti a hosszú vonatutakat Európában.
+
+Egy több országon átívelő utazáshoz gyakran több jegy kell különböző vasúttársaságoktól. Ez bonyolult, ezért sokan inkább repülnek vagy autóznak. A Locomotion segít megtalálni a vonatokat és a megfelelő jegyeket.
+
+• Keress két állomás között, és nézd meg a vonatokat, az átszállásokat és a menetidőt.
+• Az alkalmazás megmutatja, milyen jegyekre van szükséged, és az egyes vasúttársaságok saját oldalára visz. Ahol lehet, az útvonal és a dátum már ki van töltve.
+• Írd be a látott árakat, és az alkalmazás összeadja a teljes utat a saját pénznemedben.
+• Vesd össze egy Interrail-bérlettel ugyanazokra az utasokra és osztályra.
+
+Az alkalmazás ingyenes, reklámmentes, és nem kell hozzá fiók. Nem vesz fel jutalékot, és nem gyűjt személyes adatokat. A menetrendek a nyílt Transitous projektből származnak.
+
+Az alkalmazás nem árul jegyet; azokat a vasúttársaságoktól veszed. Néhány országban hiányoznak a menetrendek. A fordítások mesterséges intelligenciával készültek, és hibákat tartalmazhatnak.
+
+Visszajelzés: kontakt@claraverba.com

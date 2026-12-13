@@ -1,0 +1,14 @@
+Locomotion olajša dolga potovanja z vlakom po Evropi.
+
+Potovanje skozi več držav pogosto zahteva več vozovnic različnih železniških prevoznikov. To je zapleteno in mnoge spodbudi, da izberejo letalo ali avto. Locomotion ti pomaga najti vlake in prave vozovnice.
+
+• Išči med dvema postajama in si oglej vlake, prestopanja in čas potovanja.
+• Aplikacija pokaže, katere vozovnice potrebuješ, in te usmeri na spletno stran vsakega prevoznika. Kjer je mogoče, sta relacija in datum že vpisana.
+• Vpiši cene, ki jih vidiš, in aplikacija sešteje celotno potovanje v tvoji valuti.
+• Primerjaj z vozovnico Interrail za iste potnike in isti razred.
+
+Aplikacija je brezplačna, brez oglasov in brez računa. Ne jemlje provizije in ne zbira osebnih podatkov. Vozni redi prihajajo iz odprtega projekta Transitous.
+
+Aplikacija ne prodaja vozovnic; kupiš jih pri prevoznikih. V nekaterih državah vozni redi manjkajo. Prevode je pripravila umetna inteligenca in lahko vsebujejo napake.
+
+Odziv: kontakt@claraverba.com

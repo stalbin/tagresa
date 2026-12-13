@@ -1,0 +1,14 @@
+Locomotion, Avrupa'da uzun tren yolculuklarını kolaylaştırır.
+
+Birkaç ülkeden geçen bir yolculuk çoğu zaman farklı demiryolu şirketlerinden birkaç bilet gerektirir. Bu karmaşıktır ve birçok kişinin uçağı ya da arabayı seçmesine yol açar. Locomotion trenleri ve doğru biletleri bulmanıza yardım eder.
+
+• İki istasyon arasında arama yapın; trenleri, aktarmaları ve yolculuk sürelerini görün.
+• Uygulama hangi biletlere ihtiyacınız olduğunu gösterir ve her demiryolu şirketinin kendi sitesine bağlantı verir. Mümkün olduğunda güzergâh ve tarih önceden doldurulur.
+• Gördüğünüz fiyatları girin; uygulama tüm yolculuğu kendi para biriminizde toplar.
+• Aynı yolcular ve aynı sınıf için bir Interrail pasosuyla karşılaştırın.
+
+Uygulama ücretsizdir, reklam içermez ve hesap gerektirmez. Komisyon almaz ve kişisel veri toplamaz. Tarifeler açık proje Transitous'tan gelir.
+
+Uygulama bilet satmaz; biletleri demiryolu şirketlerinden alırsınız. Bazı ülkelerde tarifeler eksiktir. Çeviriler yapay zekâ ile yapılmıştır ve hatalar içerebilir.
+
+Geri bildirim: kontakt@claraverba.com
