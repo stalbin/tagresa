@@ -3,10 +3,10 @@
 Kör:  python3 -I tools/bygg_flyer.py
 Testarna mejlar sin Gmail-adress till Staffan, som lägger in dem i testet.
 """
-import os, sys
+import os, sys, zlib
 from PIL import Image, ImageDraw, ImageFont
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 MAIL = "staffan@claraverba.com"
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 W, H = 1654, 2339
 BLUE, DARK, MUTED, LIGHT = (31, 95, 191), (24, 32, 44), (90, 100, 115), (236, 242, 251)
 F = "/usr/share/fonts/truetype/liberation/LiberationSans-"
@@ -23,9 +23,19 @@ def wrap(text, font, width):
             else: out.append(line); line = w
         out.append(line)
     return out
-def para(x, y, text, font, width, fill=DARK, gap=1.35):
-    for ln in wrap(text, font, width):
-        d.text((x, y), ln, font=font, fill=fill); y += int(font.size * gap)
+# Klickbara områden i PDF:en: (x0, y0, x1, y1, adress) i bildpunkter.
+LINKTXT = {"www.claraverba.com": "https://www.claraverba.com", MAIL: "mailto:" + MAIL}
+LINKS = []
+def text(x, y, ln, font, fill):
+    d.text((x, y), ln, font=font, fill=fill)
+    for t, uri in LINKTXT.items():
+        i = ln.find(t)
+        if i >= 0:
+            x0 = x + d.textlength(ln[:i], font=font)
+            LINKS.append((x0 - 4, y - 6, x0 + d.textlength(t, font=font) + 4, y + font.size + 8, uri))
+def para(x, y, text_, font, width, fill=DARK, gap=1.35):
+    for ln in wrap(text_, font, width):
+        text(x, y, ln, font, fill); y += int(font.size * gap)
     return y
 
 # Sidhuvud
@@ -70,9 +80,30 @@ bh = len(wrap(note, f(38), W - 2 * M - 100)) * int(38 * 1.35) + 70
 d.rounded_rectangle([M, y, W - M, y + bh], 30, fill=LIGHT)
 para(M + 50, y + 38, note, f(38), W - 2 * M - 100)
 y += bh + 50
-d.text((M, y), f"Frågor: {MAIL} · www.claraverba.com", font=f(40, True), fill=DARK)
+text(M, y, f"Frågor: {MAIL} · www.claraverba.com", f(40, True), DARK)
 
 out = os.path.join(root, "butik", "flyer")
 im.save(os.path.join(out, "locomotion-testare.png"))
-im.save(os.path.join(out, "locomotion-testare.pdf"), resolution=200)
+
+def pdf(path, im, links):
+    """En sida A4 med bilden och länkannoteringar (PIL:s PDF saknar länkar)."""
+    pw, ph = 595.28, 841.89; k = pw / im.width
+    raw = zlib.compress(im.tobytes(), 9)
+    content = f"q {pw:.2f} 0 0 {ph:.2f} 0 0 cm /Im0 Do Q".encode()
+    annots = [f"<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [{x0*k:.1f} {ph-y1*k:.1f} {x1*k:.1f} {ph-y0*k:.1f}] /A << /S /URI /URI ({u}) >> >>".encode()
+              for x0, y0, x1, y1, u in links]
+    n = 5 + len(annots)
+    objs = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            (f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {pw} {ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R /Annots [" + " ".join(f"{6+i} 0 R" for i in range(len(annots))) + "] >>").encode(),
+            f"<< /Type /XObject /Subtype /Image /Width {im.width} /Height {im.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length {len(raw)} >>\nstream\n".encode() + raw + b"\nendstream",
+            f"<< /Length {len(content)} >>\nstream\n".encode() + content + b"\nendstream", *annots]
+    out, offs = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"), []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out)); out += f"{i} 0 obj\n".encode() + o + b"\nendobj\n"
+    x = len(out)
+    out += f"xref\n0 {n+1}\n0000000000 65535 f \n".encode() + b"".join(f"{o:010d} 00000 n \n".encode() for o in offs)
+    out += f"trailer\n<< /Size {n+1} /Root 1 0 R >>\nstartxref\n{x}\n%%EOF\n".encode()
+    open(path, "wb").write(out)
+pdf(os.path.join(out, "locomotion-testare.pdf"), im, LINKS)
+print(len(LINKS), "länkar:", sorted({l[4] for l in LINKS}))
 print("ok", y)
