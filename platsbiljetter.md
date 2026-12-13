@@ -58,7 +58,7 @@ Det går att låta passläget i Locomotion leda direkt till rätt ställe att bo
    - Portugal, Grekland och VR: texten "Kan inte bokas online: på stationen" respektive "per telefon".
 2. **Tåg som inte kräver platsbiljett** får texten "Ingår i passet" och ingen köplänk, med valfri platsbiljett som tillval där det finns, t.ex. DB.
 3. **Eurostar:** varna att passplatserna är begränsade och att man bör boka tidigt (som vi redan gör för TGV Frankrike–Spanien).
-4. **Avgifterna** visas inte som belopp i appen, eftersom de ändras och ofta är rörliga. Vi hänvisar till priset hos bokningsstället, och för DB syns det riktiga priset direkt i länken.
+4. **Avgifterna** visas inte som belopp i appen, eftersom de ändras och ofta är rörliga. Vi hänvisar till priset hos bokningsstället och för DB syns det riktiga priset direkt i länken.
 
 Ordning: DB och European Sleeper först (fungerar redan med länk), därefter texterna för SJ, Nightjet, Interrail och stationsbolagen.
 Alla nya texter behöver översättas till de 35 språken.
