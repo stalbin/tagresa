@@ -1,0 +1,71 @@
+# Bygger en testversion av appen för Android (t.ex. en HONOR-telefon).
+# Körs vid ändringar i prototyp/ eller android/ och kan startas för hand (Actions → Android-test → Run workflow).
+#
+# Hämta på telefonen: öppna https://github.com/stalbin/tagresa/releases (inloggad på GitHub)
+# och ladda ner tagresa-test.apk under "Test (senaste)". Filen finns också under körningen, "Artifacts".
+#
+# APK:n är signerad med en testnyckel som sparas i Actions-cachen, så att nya versioner kan
+# installeras ovanpå den gamla. Används inte cachen på 7 dagar skapas en ny nyckel och den gamla
+# testappen måste avinstalleras först.
+name: Android-test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "prototyp/**"
+      - "android/**"
+      - ".github/workflows/android-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # för att uppdatera förhandsversionen "test"
+
+concurrency:
+  group: android-test
+  cancel-in-progress: true
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Testnyckel från cachen
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: tagresa-test-keystore-v1
+
+      - name: Bygg APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/tagresa-test.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tagresa-test-apk
+          path: ${{ runner.temp }}/tagresa-test.apk
+          if-no-files-found: error
+
+      - name: Uppdatera förhandsversionen "test"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete test --cleanup-tag --yes || true
+          gh release create test "$RUNNER_TEMP/tagresa-test.apk" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Test (senaste)" \
+            --notes "Testbygge ${{ github.run_number }} från ${GITHUB_SHA::7}. Installera tagresa-test.apk på telefonen (tillåt installation från okänd källa)."

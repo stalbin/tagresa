@@ -6,6 +6,7 @@ Appen säljer inga biljetter, tar ingen provision och samlar inte in några uppg
 
 ## Innehåll
 
+- `android/` – Android-skal som visar prototypen i en WebView (byggs av GitHub Actions, se nedan).
 - `prototyp/` – appen som en webbsida: `index.html`, `stations.js` (genererad) och språkfiler i `lang/` (35 språk, svenska är källspråk).
 - `tools/` – byggverktyg: stationsdata, ortnamn från Wikidata, växelkurser, språkkontroll och paketering till en fil.
 - `data/` – källdata, checkas inte in (se `data/README.md`).
@@ -36,3 +37,9 @@ Prototypen kan också köras direkt med en lokal webbserver i `prototyp/`.
 Koden: [GNU Affero General Public License v3.0](LICENSE). Stationsdatan i `prototyp/stations.js` bygger på Trainlines öppna stationsdata och omfattas av ODbL 1.0. Ortnamn från Wikidata är CC0.
 
 © 2026 Clara Verba Kultur, Hässlås, Sverige.
+
+## Testa på Android
+
+Arbetsflödet **Android-test** (`.github/workflows/android-test.yml`) bygger en APK i GitHub Actions vid varje ändring i `prototyp/` eller `android/`, eller när det startas för hand. Ladda ner `tagresa-test.apk` från förhandsversionen "Test (senaste)" under Releases på telefonen och installera den (tillåt installation från okänd källa). Appen heter "Tågresa test" och kan ligga bredvid en framtida butiksversion.
+
+Arbetsflödet **Kontroll** kör språkkontrollen och kontrollerar Python-verktygen vid varje push.

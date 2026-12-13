@@ -1,0 +1,22 @@
+# Snabb kontroll vid varje push: språkfilerna (samma nycklar, platshållare och pluralformer)
+# och att Python-verktygen går att tolka.
+name: Kontroll
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Språkfilerna
+        run: node tools/kolla_sprak.js prototyp/lang
+      - name: Python-verktygen
+        run: python3 -m py_compile tools/*.py
