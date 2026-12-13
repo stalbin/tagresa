@@ -1,0 +1,103 @@
+# Bygger iOS-appen (ett WKWebView-skal runt prototypen, se ios/) på en Mac hos GitHub. Utan Apple-hemligheterna görs bara ett osignerat kontrollbygge;
+# med dem arkiveras appen osignerad och signeras vid exporten för App Store (molnsignering via App Store Connect-nyckeln,
+# ingen registrerad enhet behövs) och laddas upp till TestFlight.
+# Samma uppsättning som Snometer. Hemligheter: ASC_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (innehållet i .p8-filen; nyckeln ska ha rollen Admin).
+name: iOS
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - "prototyp/index.html"
+      - "prototyp/stations.js"
+      - "prototyp/lang/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bygg:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      HAS_KEYS: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_TEAM_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode-projektet
+        run: |
+          # App Store Connect kräver iOS 26-SDK eller senare: välj den nyaste Xcode som finns på maskinen
+          XC=$(ls -d /Applications/Xcode_*.app | sort -V | tail -n1)
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Kontrollbygge (osignerat)
+        if: env.HAS_KEYS != 'true'
+        run: |
+          xcodebuild -project Locomotion.xcodeproj -scheme Locomotion -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 80
+          test ${PIPESTATUS[0]} -eq 0
+          # webbfilerna ska ligga i appen
+          APP=build/Build/Products/Release-iphoneos/Locomotion.app
+          ls -la "$APP/web" && test -f "$APP/web/index.html" && test -f "$APP/web/stations.js" && test -f "$APP/web/lang/sv.js"
+
+      - name: App Store Connect-nyckeln
+        if: env.HAS_KEYS == 'true'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        # tål att nyckeln klistrats in med eller utan BEGIN/END-rader, på en rad eller base64-kodad; innehållet skrivs aldrig ut
+        run: |
+          python3 - <<'PY'
+          import base64, os, re
+          raw = os.environ["ASC_KEY_P8"].strip()
+          if "BEGIN" not in raw:
+              try:
+                  dec = base64.b64decode(raw, validate=False).decode()
+                  if "BEGIN" in dec: raw = dec.strip()
+              except Exception:
+                  pass
+          body = re.sub(r"-----(BEGIN|END) [A-Z ]+-----", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+          open(os.path.join(os.environ["RUNNER_TEMP"], "asc.p8"), "w").write(pem)
+          print("nyckel: BEGIN-rad i hemligheten:", "BEGIN" in os.environ["ASC_KEY_P8"], "| tecken i nyckeldelen:", len(body))
+          PY
+
+      - name: Arkivera och ladda upp till TestFlight
+        if: env.HAS_KEYS == 'true'
+        env:
+          TEAM: ${{ secrets.ASC_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -project Locomotion.xcodeproj -scheme Locomotion -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Locomotion.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            CODE_SIGNING_ALLOWED=NO archive | tail -n 80
+          test ${PIPESTATUS[0]} -eq 0
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Locomotion.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}"
+
+      - name: Ta bort nyckeln
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc.p8"

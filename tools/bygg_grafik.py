@@ -1,5 +1,6 @@
 """Ritar Play-grafiken ur samma form som appikonen (android/app/src/main/res/drawable/ic_launcher.xml).
-Kör:  python3 -I tools/bygg_grafik.py   →  butik/play/grafik/ikon-512.png och funktionsgrafik-1024x500.png
+Kör:  python3 -I tools/bygg_grafik.py   →  butik/play/grafik/ikon-512.png, funktionsgrafik-1024x500.png
+     och ios/Locomotion/Assets.xcassets/AppIcon.appiconset/icon-1024.png
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -20,6 +21,8 @@ S = 4  # översampling för mjuka kanter
 img = Image.new("RGB", (512 * S, 512 * S), BLUE)
 train(ImageDraw.Draw(img), 0, 0, 512 * S / 108)
 img.resize((512, 512), Image.LANCZOS).save(os.path.join(out, "ikon-512.png"))
+# iOS-ikonen (1024 × 1024, utan genomskinlighet; iOS rundar hörnen själv)
+img.resize((1024, 1024), Image.LANCZOS).save(os.path.join(root, "ios", "Locomotion", "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"))
 
 W, H = 1024, 500
 img = Image.new("RGB", (W * S, H * S), BLUE); d = ImageDraw.Draw(img)

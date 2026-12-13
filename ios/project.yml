@@ -1,0 +1,43 @@
+# Xcode-projektet skapas av XcodeGen i arbetsflödet "iOS" (ingen Mac behövs lokalt): xcodegen generate
+# Appen är ett tunt skal: en WKWebView som visar prototypen (../prototyp), som kopieras in i appen vid bygget.
+name: Locomotion
+options:
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Locomotion:
+    type: application
+    platform: iOS
+    sources:
+      - Locomotion
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.claraverba.tagresa
+        PRODUCT_NAME: Locomotion
+        INFOPLIST_FILE: Locomotion/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      - name: Webbfilerna
+        basedOnDependencyAnalysis: false
+        script: |
+          # Samma filer som Android-appen: index.html, stations.js och språkfilerna
+          WEB="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/web"
+          mkdir -p "$WEB/lang"
+          cp "$SRCROOT/../prototyp/index.html" "$SRCROOT/../prototyp/stations.js" "$WEB/"
+          cp "$SRCROOT/../prototyp/lang/"*.js "$WEB/lang/"
+schemes:
+  Locomotion:
+    build:
+      targets:
+        Locomotion: all
+    archive:
+      config: Release
