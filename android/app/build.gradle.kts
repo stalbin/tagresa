@@ -18,13 +18,16 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        // Testappen har eget id så att den kan ligga bredvid en framtida butiksversion
-        applicationId = "com.claraverba.tagresa.test"
+        // Paketnamnet i Google Play (går inte att ändra efter första uppladdningen)
+        applicationId = "com.claraverba.tagresa"
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = "0.1." + (System.getenv("VERSION_CODE") ?: "0")
     }
+
+    // Uppladdningsnyckeln för Play kommer från GitHub-hemligheterna (se .github/workflows/android-play.yml)
+    val keystoreFile = System.getenv("KEYSTORE_FILE")
 
     // Fast testnyckel (bara för testappen, aldrig för butiken) så att varje bygge kan installeras ovanpå det förra
     signingConfigs {
@@ -33,6 +36,27 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        if (keystoreFile != null) {
+            create("release") {
+                storeFile = file(keystoreFile)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            // Testappen har eget id och namn så att den kan ligga bredvid butiksversionen
+            applicationIdSuffix = ".test"
+            resValue("string", "app_name", "Locomotion test")
+        }
+        getByName("release") {
+            isMinifyEnabled = false
+            resValue("string", "app_name", "Locomotion")
+            if (keystoreFile != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 

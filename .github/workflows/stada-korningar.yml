@@ -1,11 +1,11 @@
 # Tar bort gamla körningar så att bara de tre senaste av varje arbetsflöde finns kvar (deras artefakter försvinner med dem).
 # Körs automatiskt när något av de andra arbetsflödena är klart, varje natt och för hand (Actions → "Städa körningar").
-# Testappen påverkas inte: den senaste APK:n ligger kvar under Releases → "Test (senaste)".
+# Testappen påverkas inte: den senaste APK:n ligger kvar under Releases → "Test (senaste)". Ladda ner .aab-filen till Play innan den städas bort.
 name: Städa körningar
 
 on:
   workflow_run:
-    workflows: ["Android-test", "Kontroll"]
+    workflows: ["Android-test", "Android-Play", "Kontroll"]
     types: [completed]
   schedule:
     - cron: "47 4 * * *"
