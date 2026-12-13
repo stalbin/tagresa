@@ -1,0 +1,16 @@
+# Privat: mejlutkast, statusfiler och utkast till PR mot andra projekt
+*-mejlutkast.md
+*-status.txt
+transitous-pr/
+
+# Byggresultat
+prototyp/dist/
+
+# Nedladdade källdata (se data/README.md); hämtas eller byggs lokalt
+data/*
+!data/README.md
+
+# Övrigt
+__pycache__/
+*.log
+.DS_Store

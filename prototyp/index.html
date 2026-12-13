@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tågresa prototyp</title>
+<style>
+:root{
+  --bg:#eef1ef; --phone:#ffffff; --surface:#f6f8f7; --line:#dde3e0;
+  --text:#16201c; --muted:#5d6b65; --accent:#0f6b4f; --accent-ink:#ffffff;
+  --accent-soft:#e2f1eb; --night:#2b3a67; --night-soft:#e6e9f5; --warn:#8a5a00; --warn-soft:#fbf0d9;
+  --shadow:0 10px 40px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1210; --phone:#151c19; --surface:#1c2521; --line:#2b3632;
+    --text:#e7eeea; --muted:#9aaba3; --accent:#43c294; --accent-ink:#06150f;
+    --accent-soft:#16352a; --night:#aab7ec; --night-soft:#232a45; --warn:#f0c46a; --warn-soft:#3a2f17;
+    --shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1210; --phone:#151c19; --surface:#1c2521; --line:#2b3632;
+  --text:#e7eeea; --muted:#9aaba3; --accent:#43c294; --accent-ink:#06150f;
+  --accent-soft:#16352a; --night:#aab7ec; --night-soft:#232a45; --warn:#f0c46a; --warn-soft:#3a2f17;
+  --shadow:0 10px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:400px;background:var(--phone);min-height:100vh;position:relative;display:flex;flex-direction:column}
+@media (min-width:500px){body{padding:24px 16px}.phone{min-height:780px;height:820px;border-radius:28px;box-shadow:var(--shadow);overflow:hidden}}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;flex:1}
+.iconbtn{background:none;border:0;color:var(--text);font-size:20px;width:36px;height:36px;border-radius:10px;cursor:pointer}
+.iconbtn:hover{background:var(--surface)}
+main{flex:1;overflow-y:auto;padding:16px}
+.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.field{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;position:relative}
+.field small{display:block;color:var(--muted);font-size:12px}
+.field input,.field select{border:0;background:none;color:var(--text);font:inherit;font-size:16px;width:100%;padding:2px 0;outline:none}
+.sugg{position:absolute;left:0;right:0;top:100%;background:var(--phone);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:5;margin-top:4px;overflow:hidden}
+.sugg div{padding:10px 12px;cursor:pointer}.sugg div:hover{background:var(--surface)}
+.sugg span{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.secondary{background:var(--accent-soft);color:var(--accent)}
+.hint{color:var(--muted);font-size:13px;margin:12px 2px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer;background:var(--phone)}
+.card:hover{border-color:var(--accent)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{margin:0;font-size:16px}
+.price{font-weight:700;font-size:17px;white-space:nowrap}
+.orig{color:var(--muted);font-weight:400;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--surface);color:var(--muted)}
+.chip.night{background:var(--night-soft);color:var(--night)}
+.chip.good{background:var(--accent-soft);color:var(--accent)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.times{color:var(--muted);font-size:14px;margin-top:4px}
+.ops{font-size:13px;color:var(--muted);margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--surface);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font:inherit;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--phone);color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.day{font-weight:700;margin:16px 0 8px;font-size:14px}
+.tl{border-inline-start:2px solid var(--line);margin-inline-start:7px;padding-inline-start:16px}
+.leg{position:relative;padding:4px 0 12px}
+.leg:before{content:"";position:absolute;inset-inline-start:-23px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.leg.night:before{background:var(--night)}
+.leg .t{font-weight:600}
+.leg .m{color:var(--muted);font-size:13px}
+.stop{background:var(--surface);border-radius:10px;padding:8px 10px;font-size:13px;margin:2px 0 12px}
+.stop.hotel{background:var(--warn-soft);color:var(--warn)}
+.block{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.block .head{display:flex;justify-content:space-between;gap:8px}
+.block h4{margin:0;font-size:15px}
+.why{font-size:12px;color:var(--muted);margin:6px 0 10px}
+.alts{font-size:13px;color:var(--muted);margin-top:8px}
+.alts a{color:var(--accent);cursor:pointer;text-decoration:underline}
+.total{display:flex;justify-content:space-between;align-items:baseline;background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.total small{display:block;color:var(--muted);font-size:12px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-top:6px}
+summary{cursor:pointer;color:var(--text);font-weight:600}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;z-index:20}
+.sheet.open{display:flex}
+.welcome{max-height:88%;overflow:auto}.welcome h2{margin:0 0 8px;font-size:20px}.welcome p{margin:0 0 10px;line-height:1.45}.welcome h3{margin:16px 0 6px;font-size:16px}.welcome ul{margin:0 0 10px;padding-inline-start:20px;line-height:1.45}.welcome li{margin-bottom:6px}.welcome a{overflow-wrap:anywhere}
+.sheet .panel{background:var(--phone);width:100%;border-radius:20px 20px 0 0;padding:18px 16px 24px}
+.toast{position:absolute;left:16px;right:16px;bottom:20px;background:var(--text);color:var(--phone);padding:12px 14px;border-radius:12px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:30}
+.toast.show{opacity:1;transform:none}
+.ir{border:1px solid var(--night);border-radius:16px;padding:14px;margin-bottom:14px;background:var(--night-soft)}
+.ir h4{margin:0 0 8px;font-size:15px;color:var(--night)}
+.cmp{display:flex;gap:10px;margin-bottom:10px}
+.cmp>div{flex:1;background:var(--phone);border-radius:12px;padding:10px;border:2px solid transparent}
+.cmp>div.win{border-color:var(--accent)}
+.cmp>div{cursor:pointer}.cmp>div:hover{box-shadow:0 0 0 2px var(--line)}
+.cmp .more{display:block;color:var(--accent);font-size:12px;margin-top:4px}
+.irline{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)}
+.cmp small{display:block;color:var(--muted);font-size:12px}
+.cmp .price{font-size:16px}
+.irlist{font-size:13px;margin:6px 0 0;padding:0;list-style:none}
+.irlist li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.irlist li:last-child{border-bottom:0}
+.verdict{font-size:14px;font-weight:600;margin:4px 0 8px}
+.irline{font-size:13px;color:var(--night);margin-top:8px}
+.seg{display:flex;gap:6px;margin-top:4px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--phone);color:var(--text);border-radius:10px;padding:8px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow .tl2{flex:1}.trow .tl2 small{display:block;color:var(--muted);font-size:12px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:18px;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:default}
+.step span{min-width:18px;text-align:center;font-weight:600}
+.ages{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 10px}
+.ages select{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px;font:inherit;font-size:14px}
+.src{font-size:11px;color:var(--muted);margin:10px 2px}
+.src a,.leg a,.oplinks a{color:var(--accent)}
+.stop.warn{background:var(--warn-soft);color:var(--warn)}
+.seeprice{font-size:14px;font-weight:600;color:var(--accent)}
+.seen{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
+.seen label{flex:1;display:flex;flex-direction:column;gap:2px}
+.seen input,.seen select{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px;font:inherit;font-size:14px}
+.seen select{align-self:flex-end}
+.oplinks{font-size:13px;margin:6px 0 0;padding-inline-start:18px}
+.loading{display:flex;gap:10px;align-items:center}
+.spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.dummy{font-size:11px;text-align:center;color:var(--muted);padding:6px;border-top:1px solid var(--line)}
+.seenask{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:13px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <button class="iconbtn" id="back" data-ta="back" aria-label="Tillbaka" style="visibility:hidden">←</button>
+    <h1 id="title">Ny resa</h1>
+    <span><button class="iconbtn" id="info" data-ta="about" aria-label="Om appen">ⓘ</button><button class="iconbtn" id="gear" data-ta="settings" aria-label="Inställningar">⚙</button></span>
+  </header>
+  <main id="main"></main>
+  <div class="dummy" data-t="dummy">Prototyp. Riktiga tidtabeller via Transitous; priser finns bara i exemplet Bergen → Madrid. Inga riktiga köp.</div>
+
+  <div class="sheet" id="sheet">
+    <div class="panel">
+      <p class="label" data-t="settings">Inställningar</p>
+      <div class="field"><small data-t="setLang">Språk</small>
+        <select id="lang"></select></div>
+      <div class="field"><small data-t="setCur">Visningsvaluta</small>
+        <select id="cur"></select></div>
+      <div class="field"><small>Interrail</small>
+        <select id="irpass"><option value="0" data-t="irNo">Jag köper vanliga biljetter</option><option value="1" data-t="irYes">Jag reser med Interrail-pass</option></select></div>
+      <div class="field"><small data-t="setHome">Bosättningsland (för Interrails hemlandsregel)</small>
+        <select id="home"></select></div>
+      <div class="field" id="prefField"><small>Föredragen biljettsajt</small>
+        <select id="pref">
+          <option value="none">Ingen – appen väljer</option>
+          <option value="omio">Omio</option>
+          <option value="trainline">Trainline</option>
+          <option value="direct">Direkt hos tågbolaget när det går</option>
+        </select></div>
+      <p class="hint" id="ratenote"></p>
+      <button class="btn" id="close" data-t="done">Klar</button>
+    </div>
+  </div>
+  <div class="sheet" id="wsheet">
+    <div class="panel welcome">
+      <h2 data-t="wTitle">Välkommen!</h2>
+      <p data-t="w1"></p><p data-t="w2"></p><p data-t="w3"></p>
+      <p class="hint" data-t="w4"></p>
+      <button class="btn" id="wclose" data-t="wOk">Kom igång</button>
+    </div>
+  </div>
+  <div class="sheet" id="isheet">
+    <div class="panel welcome">
+      <h2 data-t="about">Om appen</h2>
+      <div id="itext"></div>
+      <button class="btn" id="iclose" data-t="done">Klar</button>
+    </div>
+  </div>
+  <div class="sheet" id="tsheet"><div class="panel" id="tpanel"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="stations.js"></script>
+<script src="lang/sv.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/it.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/nl.js"></script>
+<script src="lang/da.js"></script>
+<script src="lang/nb.js"></script>
+<script src="lang/fi.js"></script>
+<script src="lang/is.js"></script>
+<script src="lang/et.js"></script>
+<script src="lang/lv.js"></script>
+<script src="lang/lt.js"></script>
+<script src="lang/pl.js"></script>
+<script src="lang/cs.js"></script>
+<script src="lang/sk.js"></script>
+<script src="lang/hu.js"></script>
+<script src="lang/ro.js"></script>
+<script src="lang/bg.js"></script>
+<script src="lang/el.js"></script>
+<script src="lang/hr.js"></script>
+<script src="lang/sl.js"></script>
+<script src="lang/sr.js"></script>
+<script src="lang/bs.js"></script>
+<script src="lang/mk.js"></script>
+<script src="lang/sq.js"></script>
+<script src="lang/tr.js"></script>
+<script src="lang/uk.js"></script>
+<script src="lang/ka.js"></script>
+<script src="lang/hy.js"></script>
+<script src="lang/mt.js"></script>
+<script src="lang/ca.js"></script>
+<script src="lang/ar.js"></script>
+<script>
+// ---------- Språk ----------
+// Översättningarna ligger i lang/<kod>.js. Språket väljs i inställningarna; standard är webbläsarens språk, annars engelska.
+// Saknas en text i ett språk visas den engelska. Exemplet Bergen → Madrid (påhittade priser) finns bara på svenska.
+const I18N = window.I18N || {};
+const LANG_NAMES = {sv:"Svenska",en:"English",de:"Deutsch",fr:"Français",es:"Español",it:"Italiano",pt:"Português",nl:"Nederlands",
+  da:"Dansk",nb:"Norsk (bokmål)",fi:"Suomi",is:"Íslenska",et:"Eesti",lv:"Latviešu",lt:"Lietuvių",pl:"Polski",cs:"Čeština",sk:"Slovenčina",
+  hu:"Magyar",ro:"Română",bg:"Български",el:"Ελληνικά",hr:"Hrvatski",sl:"Slovenščina",sr:"Српски",bs:"Bosanski",mk:"Македонски",
+  sq:"Shqip",tr:"Türkçe",uk:"Українська",ka:"ქართული",hy:"Հայերեն",mt:"Malti",ca:"Català",ar:"العربية"};
+function pickLang(){
+  try{ const s=localStorage.getItem("tagresa-lang"); if(s && I18N[s]) return s; }catch(e){}
+  for(const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language||""])){
+    let c=(l||"").toLowerCase();
+    if(/^(no|nn)\b/.test(c)) c="nb";                 // norska: bokmål
+    c=c.slice(0,2);
+    if(I18N[c]) return c;
+  }
+  return "en";
+}
+const LANG = pickLang();
+// Arabiska: latinska siffror (som i stationsnamn, tider och priser hos tågbolagen)
+const LOCALE = LANG==="sv" ? "sv-SE" : LANG==="ar" ? "ar-u-nu-latn" : LANG;
+const RTL = LANG==="ar";
+const PLURAL = new Intl.PluralRules(LOCALE);
+function t(k, v={}){
+  let x = (I18N[LANG]||{})[k];
+  if(x==null) x = (I18N.en||{})[k] ?? (I18N.sv||{})[k] ?? k;
+  if(typeof x==="object") x = x[PLURAL.select(v.n)] ?? x.other;
+  return x.replace(/\{(\w+)\}/g, (m,y)=> v[y]!=null ? v[y] : m);
+}
+const safeIntl = (f, fb) => { try{ return f(); }catch(e){ return fb; } };
+const listFmt = a => safeIntl(()=>new Intl.ListFormat(LOCALE,{type:"conjunction"}).format(a), a.join(", "));
+const REGION_DN = safeIntl(()=>new Intl.DisplayNames([LOCALE,"en"],{type:"region"}), null);
+const CUR_DN = safeIntl(()=>new Intl.DisplayNames([LOCALE,"en"],{type:"currency"}), null);
+const regionName = c => c==="XX" ? t("outsideEurope") : safeIntl(()=>REGION_DN.of(c), c) || c;
+const curName = c => safeIntl(()=>CUR_DN.of(c), c) || c;
+document.documentElement.lang = LANG;
+if(RTL){
+  // Höger-till-vänster: layouten speglas via dir=rtl och logiska CSS-egenskaper.
+  // Pilar i "A → B" läses då från höger: visa ← omgiven av RLM så att ordningen blir rätt även med latinska namn.
+  // Chevroner (›) pekar åt andra hållet. Tillbaka-knappen får →.
+  document.documentElement.dir = "rtl";
+  document.getElementById("back").textContent = "→";
+  const ARR = /→|›/g, fix = n => { if(n.nodeType===3){ if(ARR.test(n.data)){ ARR.lastIndex=0; n.data = n.data.replace(ARR, m=> m==="→" ? "\u200F←\u200F" : "‹"); } } else if(n.nodeType===1 && n.id!=="back") n.childNodes.forEach(fix); };
+  new MutationObserver(ms=>ms.forEach(m=> m.type==="characterData" ? fix(m.target) : m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true,characterData:true});
+  document.addEventListener("DOMContentLoaded",()=>fix(document.body));
+}
+
+// ---------- Valuta: ECB:s referenskurser per 1 EUR (inbakade vid bygget, uppdateras i appen om det går) ----------
+// ECB-KURSER-START (skrivs av tools/kurser.py; ändra inte för hand)
+const ECB = {date:"2026-12-11", rates:{"USD":1.082,"JPY":174.42,"CZK":24.495,"DKK":7.4751,"GBP":0.83505,"HUF":368.43,"PLN":4.4675,"RON":5.3491,"SEK":11.2785,"CHF":0.9297,"ISK":136.8,"NOK":10.726,"TRY":55.4064,"AUD":1.6561,"BRL":6.2078,"CAD":1.5524,"CNY":7.2284,"HKD":8.4751,"IDR":19898.95,"ILS":3.5935,"INR":100.004,"KRW":1434.19,"MXN":21.5423,"MYR":4.5152,"NZD":2.0065,"PHP":69.292,"SGD":1.4024,"THB":36.745,"ZAR":18.9058}};
+const CB_RATES = {"BAM":{"rate":1.95583,"date":"fast","src":"fast kurs mot euro (Bosnien och Hercegovinas centralbank)"},"UAH":{"rate":48.9931,"date":"2026-12-14","src":"Nationalbanken i Ukraina (NBU)"},"GEL":{"rate":2.8029,"date":"2026-12-12","src":"Georgiens nationalbank (NBG)"},"AMD":{"rate":389.12,"date":"2026-12-11","src":"Armeniens centralbank (CBA)"},"MDL":{"rate":20.1876,"date":"2026-12-13","src":"Moldaviens nationalbank (BNM)"},"AZN":{"rate":1.8315,"date":"2026-12-11","src":"Azerbajdzjans centralbank (CBAR)"},"RSD":{"rate":117.7042,"date":"2026-12-11","src":"Serbiens nationalbank (NBS), via kurs.resenje.org"},"ALL":{"rate":89.43,"date":"2026-12-11","src":"Albaniens centralbank (BoA)"}};
+// ECB-KURSER-SLUT
+// Valutor ECB saknar (lari, dram, hryvnja m.fl.) har centralbankernas officiella kurser i CB_RATES, med eget datum och källa.
+const RATES = {EUR:1, ...ECB.rates, ...Object.fromEntries(Object.entries(CB_RATES).map(([c,v])=>[c,v.rate]))};
+let RATE_DATE = ECB.date;
+const rateDate = cur => cur==="EUR" ? "fast" : (CB_RATES[cur] ? CB_RATES[cur].date : RATE_DATE);
+// Kursens källa i visningen: centralbankens förkortning, "fast kurs" eller ECB.
+const CB_ABBR = {UAH:"NBU", GEL:"NBG", AMD:"CBA", MDL:"BNM", AZN:"CBAR", RSD:"NBS", ALL:"BoA"};
+const rateSrc = cur => cur==="BAM" ? t("fixedRate") : CB_ABBR[cur] || t("ecbRate");
+// Designprincip: kurser äldre än 3 dagar används inte; då visas bara säljarens valuta.
+const curFresh = cur => { const d=rateDate(cur); return !!RATES[cur] && (d==="fast" || Date.now() - Date.parse(d+"T16:00:00+01:00") <= 3*864e5); };
+const ratesFresh = () => curFresh(state.currency);
+// Nyare kurser: Frankfurter (frankfurter.dev, öppen källkod) återger ECB:s referenskurser och tillåter anrop från webbläsaren.
+// Inga personuppgifter skickas. Misslyckas anropet gäller de inbakade kurserna.
+fetch("https://api.frankfurter.dev/v1/latest?base=EUR").then(r=>r.ok?r.json():null).then(j=>{
+  if(j && j.rates && j.date && j.date > RATE_DATE){ Object.assign(RATES, j.rates); RATE_DATE = j.date; if(state.screen==="live") render(); }
+}).catch(()=>{});
+// Namn på valutor utan ECB-kurs. De som saknar kurs helt (MKD: centralbankens sajt har robotkontroll) räknas inte om.
+const NO_RATE = {GEL:"georgiska lari", AMD:"armeniska dram", UAH:"ukrainska hryvnja", RSD:"serbiska dinarer", MKD:"makedonska denarer", BAM:"bosniska mark", MDL:"moldaviska lei", AZN:"azerbajdzjanska manat", ALL:"albanska lek"};
+const SEEN_CURS = ["EUR","SEK","NOK","DKK","GBP","CHF","PLN","CZK","HUF","RON","TRY","ISK", ...Object.keys(NO_RATE)];
+// Visningsvalutor: alla med kurs i appen (ECB eller centralbank).
+const DISPLAY_CURS = ["EUR","SEK","NOK","DKK","ISK","GBP","CHF","PLN","CZK","HUF","RON","TRY","RSD","BAM","ALL","UAH","MDL","GEL","AMD","AZN"];
+const HOME_CUR = {SE:"SEK",NO:"NOK",DK:"DKK",IS:"ISK",GB:"GBP",CH:"CHF",LI:"CHF",PL:"PLN",CZ:"CZK",HU:"HUF",RO:"RON",TR:"TRY",RS:"RSD",BA:"BAM",AL:"ALL",UA:"UAH",MD:"MDL"};
+// Resenärer lagras som åldrar, inte kategorier: tågbolagen har olika åldersgränser,
+// så varje säljare (och Interrail) räknar fram sin egen kategori ur åldern.
+const state = {screen:"search", alt:null, tab:"plan", currency:"SEK", pref:"none", irPass:false,
+  trav:{adults:1, young:[], seniors:[]}, cls:2,
+  date: new Date(Date.now()+7*864e5).toISOString().slice(0,10),   // en vecka fram: tidtabellerna sträcker sig sällan många månader framåt
+  wish:"night", view:"live", liveIt:null};
+try{ const s=JSON.parse(localStorage.getItem("tagresa-proto")||"{}"); if(s.currency in RATES) state.currency=s.currency; if(s.pref) state.pref=s.pref; if(s.irPass) state.irPass=true; if(s.trav) state.trav=s.trav; if(s.cls) state.cls=s.cls; }catch(e){}
+function save(){ try{localStorage.setItem("tagresa-proto",JSON.stringify({currency:state.currency,pref:state.pref,irPass:state.irPass,home:state.home,trav:state.trav,cls:state.cls}))}catch(e){} }
+
+const allAges = () => [...Array(state.trav.adults).fill(40), ...state.trav.young, ...state.trav.seniors];
+const nTrav = () => allAges().length;
+function travSummary(){
+  const tr=state.trav, parts=[];
+  if(tr.adults) parts.push(t("adultsN",{n:tr.adults}));
+  if(tr.young.length) parts.push(`${t("youngN",{n:tr.young.length})} ${t("ages",{list:tr.young.join(", ")})}`);
+  if(tr.seniors.length) parts.push(`${t("seniorsN",{n:tr.seniors.length})} ${t("ages",{list:tr.seniors.join(", ")})}`);
+  return parts.join(", ") || t("noTrav");
+}
+const clsTxt = () => t(state.cls===1 ? "cls1" : "cls2");
+const travShort = () => `${t("travN",{n:nTrav()})} · ${clsTxt()}`;
+
+// Priser per klass: varje säljaralternativ har ett eget pris för 2 klass (p) och 1 klass (p1).
+// Saknas priset för vald klass visas "Pris visas hos säljaren" – appen räknar aldrig upp ett pris själv.
+// PROTOTYP: åldersrabatterna nedan är platshållare. I skarp app skickas åldrarna till säljaren som svarar med pris.
+function ticketFactor(age){ if(age<6) return 0; if(age<16) return 0.5; if(age<26) return 0.75; if(age>=65) return 0.8; return 1; }
+const ticketMult = () => allAges().reduce((s,a)=>s+ticketFactor(a),0);
+const classPrice = o => state.cls===1 ? (o.p1||null) : o.p;
+const P = o => { const p = classPrice(o); return p ? {amount:p.amount*ticketMult(), cur:p.cur} : null; };
+
+// ---------- Interrail Global Pass, 2:a klass (2026 års priser enligt återförsäljare, EUR) ----------
+// Ordinarie priser från interrail.com (Regular Passes), avlästa 13 dec 2026, EUR, per klass. Inga uppräkningar.
+// Kampanjpriser (t.ex. vinterrea -25 % t.o.m. 15 dec 2026) ska i skarp app hämtas aktuellt och visas separat.
+const PASSES = [
+  {days:4, get label(){ return t("passLabel",{n:this.days}); }, price:{2:{adult:283, youth:212, senior:255}, 1:{adult:367, youth:275, senior:330}}},
+  {days:5, get label(){ return t("passLabel",{n:this.days}); }, price:{2:{adult:318, youth:239, senior:286}, 1:{adult:413, youth:309, senior:371}}},
+  {days:7, get label(){ return t("passLabel",{n:this.days}); }, price:{2:{adult:381, youth:286, senior:343}, 1:{adult:495, youth:371, senior:445}}},
+];
+// Interrails egna åldersgränser: barn 4–11 reser gratis med en betalande vuxen (högst 2 per vuxen),
+// under 4 helt gratis utan platsbiljett, ungdom 12–27, vuxen 28–59, senior 60+.
+function irCategory(age){ if(age<4) return "infant"; if(age<12) return "child"; if(age<28) return "youth"; if(age<60) return "adult"; return "senior"; }
+const IR_NAMES = new Proxy({}, {get:(o,k)=>t("ir_"+String(k))});
+const IR_BOOKING_FEE = 2; // EUR per tåg som bokas via Interrail
+
+// Länder (ISO 3166) med svenska namn. "XX" = bor utanför Europa och behöver Eurail i stället.
+// Interrails 33 länder plus övriga europeiska länder vars invånare kan köpa Interrail. Namnen på appens språk (Intl.DisplayNames).
+const COUNTRIES = Object.fromEntries(["SE","NO","DK","FI","IS","DE","NL","BE","LU","FR","ES","PT","IT","MT","CH","LI","AT","PL","CZ","SK","HU","SI","HR","BA","RS","ME","MK","AL","RO","BG","GR","CY","TR","IE","GB","EE","LV","LT","UA","MD","XX"].map(c=>[c, regionName(c)]));
+// Standard: regionen i telefonens språkinställning (t.ex. hu-HU → Ungern), annars Sverige
+const regionFromLocale = () => { try{ const r=(new Intl.Locale(navigator.language).maximize().region||"").toUpperCase(); return r in COUNTRIES ? r : "XX"; }catch(e){ return "XX"; } };
+state.home = regionFromLocale();
+try{ const s=JSON.parse(localStorage.getItem("tagresa-proto")||"{}"); if(s.home in COUNTRIES) state.home=s.home;
+  if(!s.currency) state.currency = HOME_CUR[state.home] || (LANG==="sv" ? "SEK" : "EUR"); }catch(e){}
+
+// Hemlandsregeln: i bosättningslandet gäller passet bara för en utresa och en hemresa.
+function homeRuleHTML(alt){
+  const h = state.home, name = COUNTRIES[h];
+  if(h==="XX") return t("hrOutside");
+  const segs = alt.interrail.segs;                 // [frånLand, tillLand, "sträcka"]
+  const touch = segs.filter(s=>s[0]===h||s[1]===h);
+  const base = t("hrBase",{name});
+  if(!touch.length) return `${base} ${t("hrNot",{name})}`;
+  // Slå ihop angränsande sträckor till en kedja: "Oslo–Göteborg" + "Göteborg–Köpenhamn" → "Oslo–Göteborg–Köpenhamn"
+  const route = touch.reduce((acc,s)=>{ const st=s[2].split("–"); if(acc.length && acc[acc.length-1]===st[0]) acc.push(...st.slice(1)); else acc.push(...st); return acc; },[]).join("–");
+  const startsHome = segs[0][0]===h, endsHome = segs[segs.length-1][1]===h;
+  if(startsHome && endsHome) return `${base} ${t("hrBoth",{name,route})}`;
+  if(startsHome) return `${base} ${t("hrStart",{name,route})}`;
+  if(endsHome)   return `${base} ${t("hrEnd",{name,route})}`;
+  return `${base} ${t("hrPass",{name,route})}`;
+}
+
+const fmt = (amount,cur) => new Intl.NumberFormat(LOCALE,{style:"currency",currency:cur,minimumFractionDigits:0, maximumFractionDigits: (amount<100 && ["EUR","GBP","CHF"].includes(cur))?2:0}).format(amount);
+// Användarens egna priser visas exakt som de skrevs in, med ören om de finns.
+const fmtExact = (amount,cur) => new Intl.NumberFormat(LOCALE,{style:"currency",currency:cur,minimumFractionDigits:Number.isInteger(amount)?0:2,maximumFractionDigits:2}).format(amount);
+const toEUR = m => curFresh(m.cur) ? m.amount / RATES[m.cur] : null;   // null: ingen kurs eller för gammal kurs
+const conv = (m,cur) => toEUR(m) * RATES[cur];
+function priceHTML(m){
+  if(!m) return `<span class="orig">Pris visas hos säljaren</span>`;
+  if(m.cur===state.currency) return fmt(m.amount,m.cur);
+  return `≈ ${fmt(conv(m,state.currency),state.currency)} <span class="orig">(${fmt(m.amount,m.cur)})</span>`;
+}
+
+// ---------- Säljare ----------
+const SELLERS = {
+  omio:{name:"Omio",type:"affiliate"}, trainline:{name:"Trainline",type:"affiliate"},
+  vy:{name:"vy.no",type:"direct"}, sj:{name:"sj.se",type:"direct"}, bahn:{name:"bahn.de",type:"direct"},
+  es:{name:"europeansleeper.eu",type:"direct"}, sncf:{name:"SNCF Connect",type:"direct"},
+  renfe:{name:"renfe.com",type:"direct"}, iryo:{name:"iryo.eu",type:"direct"}
+};
+
+// ---------- Påhittad resdata ----------
+const ALTS = [
+ { id:"natt", title:"Med nattåg", badge:"Snabbast", dep:"tor 11 feb 23:01", arr:"lör 13 feb 23:10",
+   dur:"2 d 0 h", changes:6, nights:"2 nätter ombord", hotels:0,
+   ops:"Vy · SJ · DSB · European Sleeper · SNCF · Iryo",
+   days:[
+    {label:"Torsdag 11 februari", items:[
+      {k:"leg",night:true,t:"23:01 Bergen → Oslo S 06:27",m:"Vy · Nattåg 606 · sovkupé"},
+    ]},
+    {label:"Fredag 12 februari", items:[
+      {k:"stop",t:"Byte i Oslo · 1 h 53 min, frukost vid stationen"},
+      {k:"leg",t:"08:20 Oslo S → Göteborg C 12:05",m:"Vy · Regiontåg"},
+      {k:"stop",t:"Byte i Göteborg · 39 min"},
+      {k:"leg",t:"12:44 Göteborg C → København H 16:00",m:"SJ · Öresundståg"},
+      {k:"stop",t:"Byte i Köpenhamn · 13 min (snävt, nästa går 2 h senare)"},
+      {k:"leg",t:"16:13 København H → Hamburg Hbf 21:01",m:"DSB/DB · EuroCity"},
+      {k:"stop",t:"Byte till Hamburg-Harburg · S-Bahn 12 min"},
+      {k:"leg",night:true,t:"22:10 Hamburg-Harburg → Paris Nord 10:40",m:"European Sleeper · liggvagn"},
+    ]},
+    {label:"Lördag 13 februari", items:[
+      {k:"stop",t:"Paris Nord → Gare de Lyon · RER D 15 min, 2 h 10 min marginal"},
+      {k:"leg",t:"13:07 Paris Gare de Lyon → Barcelona Sants 19:36",m:"SNCF · TGV INOUI"},
+      {k:"stop",t:"Byte i Barcelona · 49 min"},
+      {k:"leg",t:"20:25 Barcelona Sants → Madrid Atocha 23:10",m:"Iryo"},
+    ]}
+   ],
+   blocks:[
+    {route:"Bergen → Göteborg",trains:"2 tåg · Vy",status:"open",
+     why:"Bara Vy säljer nattåget Bergen–Oslo. Båda Vy-tågen går att köpa i ett köp.",
+     options:[{s:"vy",p:{amount:1739,cur:"NOK"},p1:{amount:2390,cur:"NOK"}},{s:"omio",p:{amount:1790,cur:"NOK"}}]},
+    {route:"Göteborg → Hamburg",trains:"2 tåg · SJ + DSB/DB",status:"open",
+     why:"Trainline säljer båda tågen i ett köp.",
+     options:[{s:"trainline",p:{amount:84.9,cur:"EUR"},p1:{amount:129,cur:"EUR"}},{s:"omio",p:{amount:86.5,cur:"EUR"}},{s:"bahn",p:null}]},
+    {route:"Hamburg → Paris",trains:"Nattåg · European Sleeper",status:"opens",opens:"12 jan",
+     why:"Säljs bara av European Sleeper. Bokningen öppnar i block.",
+     options:[{s:"es",p:null}]},
+    {route:"Paris → Madrid",trains:"2 tåg · SNCF + Iryo",status:"open",
+     why:"Omio säljer båda tågen i ett köp.",
+     options:[{s:"omio",p:{amount:104,cur:"EUR"},p1:{amount:168,cur:"EUR"}},{s:"trainline",p:null},{s:"sncf",p:{amount:69,cur:"EUR"},p1:{amount:109,cur:"EUR"},partial:"bara Paris–Barcelona"}]},
+   ],
+   interrail:{
+     travelDays:2,
+     daysNote:"Nattåg som går efter 19:00 räknas bara på ankomstdagen, så resan använder fredag och lördag.",
+     reservations:[
+       {what:"Vy nattåg Bergen–Oslo, sovplats", p:{amount:950,cur:"NOK"}, est:true},
+       {what:"European Sleeper, liggvagn", p:{amount:64,cur:"EUR"}},
+       {what:"TGV Paris–Barcelona", p:{amount:35,cur:"EUR"}, est:true, quota:true},
+       {what:"Iryo Barcelona–Madrid", p:{amount:13,cur:"EUR"}, est:true},
+     ],
+     free:"Vy regiontåg, Öresundståg och EuroCity Köpenhamn–Hamburg kräver ingen platsbiljett.",
+     segs:[["NO","NO","Bergen–Oslo"],["NO","SE","Oslo–Göteborg"],["SE","DK","Göteborg–Köpenhamn"],["DK","DE","Köpenhamn–Hamburg"],["DE","FR","Hamburg–Paris"],["FR","ES","Paris–Barcelona"],["ES","ES","Barcelona–Madrid"]]
+   }},
+ { id:"dag", title:"Dagtåg och hotell", badge:"Bekvämast", dep:"tor 11 feb 08:08", arr:"sön 14 feb 20:10",
+   dur:"3 d 12 h", changes:7, nights:"3 hotellnätter", hotels:3,
+   ops:"Vy · SJ · DSB · DB · SNCF · Renfe",
+   days:[
+    {label:"Torsdag 11 februari", items:[
+      {k:"leg",t:"08:08 Bergen → Oslo S 14:51",m:"Vy · Bergensbanen, fönsterplats rekommenderas"},
+      {k:"stop",hotel:true,t:"🛏 Övernattning i Oslo (ingår inte)"},
+    ]},
+    {label:"Fredag 12 februari", items:[
+      {k:"leg",t:"06:11 Oslo S → Göteborg C 09:46",m:"Vy · Regiontåg"},
+      {k:"stop",t:"Byte i Göteborg · 29 min"},
+      {k:"leg",t:"10:15 Göteborg C → København H 13:35",m:"SJ · Öresundståg"},
+      {k:"stop",t:"Byte i Köpenhamn · 38 min"},
+      {k:"leg",t:"14:13 København H → Hamburg Hbf 19:03",m:"DSB/DB · EuroCity"},
+      {k:"stop",hotel:true,t:"🛏 Övernattning i Hamburg (ingår inte)"},
+    ]},
+    {label:"Lördag 13 februari", items:[
+      {k:"leg",t:"10:29 Hamburg Hbf → Paris Est 18:05",m:"DB ICE + ICE 9574 · byte i Frankfurt"},
+      {k:"stop",hotel:true,t:"🛏 Övernattning i Paris (ingår inte)"},
+    ]},
+    {label:"Söndag 14 februari", items:[
+      {k:"leg",t:"10:07 Paris Gare de Lyon → Barcelona Sants 16:36",m:"SNCF · TGV INOUI"},
+      {k:"stop",t:"Byte i Barcelona · 49 min"},
+      {k:"leg",t:"17:25 Barcelona Sants → Madrid Atocha 20:10",m:"Renfe · AVE"},
+    ]}
+   ],
+   blocks:[
+    {route:"Bergen → Göteborg",trains:"2 tåg · Vy",status:"open",
+     why:"Vy säljer båda tågen, utan avgift.",
+     options:[{s:"vy",p:{amount:698,cur:"NOK"},p1:{amount:1290,cur:"NOK"}},{s:"omio",p:{amount:745,cur:"NOK"}}]},
+    {route:"Göteborg → Hamburg",trains:"2 tåg · SJ + DSB/DB",status:"open",
+     why:"Trainline säljer båda tågen i ett köp.",
+     options:[{s:"trainline",p:{amount:84.9,cur:"EUR"},p1:{amount:129,cur:"EUR"}},{s:"omio",p:{amount:86.5,cur:"EUR"}}]},
+    {route:"Hamburg → Paris",trains:"2 tåg · DB",status:"open",
+     why:"Billigast direkt hos DB.",
+     options:[{s:"bahn",p:{amount:119.99,cur:"EUR"},p1:{amount:189.99,cur:"EUR"}},{s:"trainline",p:{amount:124.5,cur:"EUR"}},{s:"omio",p:null}]},
+    {route:"Paris → Madrid",trains:"2 tåg · SNCF + Renfe",status:"open",
+     why:"Omio säljer båda tågen i ett köp.",
+     options:[{s:"omio",p:{amount:98,cur:"EUR"}},{s:"trainline",p:null}]},
+   ],
+   interrail:{
+     travelDays:4,
+     daysNote:"En resdag per dag: torsdag, fredag, lördag och söndag.",
+     reservations:[
+       {what:"Vy Bergensbanen, sittplats", p:{amount:50,cur:"NOK"}, est:true},
+       {what:"ICE 9574 Frankfurt–Paris", p:{amount:15,cur:"EUR"}, est:true},
+       {what:"TGV Paris–Barcelona", p:{amount:35,cur:"EUR"}, est:true, quota:true},
+       {what:"Renfe AVE Barcelona–Madrid", p:{amount:13,cur:"EUR"}, est:true},
+     ],
+     free:"Vy regiontåg, Öresundståg, EuroCity och DB:s ICE inom Tyskland kräver ingen platsbiljett.",
+     segs:[["NO","NO","Bergen–Oslo"],["NO","SE","Oslo–Göteborg"],["SE","DK","Göteborg–Köpenhamn"],["DK","DE","Köpenhamn–Hamburg"],["DE","FR","Hamburg–Frankfurt–Paris"],["FR","ES","Paris–Barcelona"],["ES","ES","Barcelona–Madrid"]]
+   }}
+];
+
+// ---------- Interrail-beräkning ----------
+function interrailFor(alt){
+  const ir = alt.interrail;
+  const pass = PASSES.find(p=>p.days>=ir.travelDays);
+  const ages = allAges(), cats = ages.map(irCategory);
+  // Barn 4–11 får följa med gratis en vuxen, en senior eller en ungdom som är minst 18 år (högst 2 barn var)
+  const payers = ages.filter((a,i)=>cats[i]==="adult"||cats[i]==="senior"||(cats[i]==="youth"&&a>=18)).length;
+  let freeSlots = payers*2, extraChildPasses = 0;
+  const lines = {};               // kategori → {n, eur}
+  cats.forEach(c=>{
+    const table = pass.price[state.cls];
+    let eur = 0;
+    if(c==="child"){ if(freeSlots>0){ freeSlots--; } else { eur = table.youth; extraChildPasses++; } }
+    else if(c!=="infant") eur = table[c];
+    lines[c] = lines[c] || {n:0, eur:0}; lines[c].n++; lines[c].eur += eur;
+  });
+  const passEUR = Object.values(lines).reduce((s,l)=>s+l.eur,0);
+  const needRes = cats.filter(c=>c!=="infant").length;   // alla utom de minsta behöver platsbiljett
+  const resEUR = ir.reservations.reduce((s,r)=>s+toEUR(r.p),0) * needRes;
+  const feeEUR = ir.reservations.length * IR_BOOKING_FEE * needRes;
+  return {pass, lines, passEUR, resEUR, feeEUR, needRes, extraChildPasses,
+          noAdult: payers===0 && cats.some(c=>c==="child"||c==="infant"),
+          totalEUR: passEUR+resEUR+feeEUR, leftover: pass.days-ir.travelDays};
+}
+const fromEUR = (eur,cur) => eur*RATES[cur];
+function compare(alt){
+  const t = totalFor(alt);               // vanliga biljetter, i visningsvaluta
+  const ticketsEUR = t.sum / RATES[state.currency];
+  const ir = interrailFor(alt);
+  let verdict, win;
+  if(ir.totalEUR < ticketsEUR*0.95){ verdict="Interrail blir billigare för den här resan."; win="ir"; }
+  else if(t.unknown===0 && ticketsEUR < ir.totalEUR*0.95){ verdict="Vanliga biljetter blir billigare för den här resan."; win="tix"; }
+  else if(t.unknown>0 && ticketsEUR < ir.totalEUR*0.95){ verdict="Vanliga biljetter ser billigare ut, men ett pris är ännu okänt."; win="tix"; }
+  else if(t.unknown>0){ verdict="Går inte att avgöra än – ett biljettpris saknas."; win=null; return {t, ticketsEUR, ir, verdict, win, undecided:true}; }
+  else { verdict="Ungefär lika dyrt. Välj efter flexibilitet."; win=null; }
+  return {t, ticketsEUR, ir, verdict, win};
+}
+
+// ---------- Rekommendation enligt designunderlaget (förenklad) ----------
+function ranked(block){
+  const opts = block.options.filter(o=>!o.partial);
+  const pref = state.pref;
+  const score = o => {
+    let s = 0;
+    if(pref==="direct" && SELLERS[o.s].type==="direct") s+=100;
+    if(pref===o.s) s+=100;
+    const cp = classPrice(o);
+    if(cp) s += 50 - toEUR(cp)/10;     // känt pris för vald klass, lägre är bättre
+    return s;
+  };
+  const sorted = [...opts].sort((a,b)=>score(b)-score(a));
+  // Om användaren inte har en preferens behålls appens egen ordning (som bygger på färre köp)
+  return pref==="none" ? opts : sorted;
+}
+function blockPrice(b){ return P(ranked(b)[0]); }
+function totalFor(alt){
+  let sum=0, unknown=0;
+  alt.blocks.forEach(b=>{ const p=blockPrice(b); if(p) sum+=conv(p,state.currency); else unknown++; });
+  return {sum,unknown};
+}
+function totalHTML(alt){
+  const t=totalFor(alt);
+  const s=fmt(t.sum,state.currency);
+  return t.unknown ? `≈ minst ${s} <span class="orig">+ ${t.unknown} okänt</span>` : `≈ ${s}`;
+}
+
+// ---------- Vyer ----------
+const $ = id => document.getElementById(id);
+// ---------- Stationer (trainline-eu/stations, ODbL; byggs av tools/build_stations.py) ----------
+// Format per rad: [id, namn[], land, förälder, samlingsstation, huvudstation, tågbolag, landshint, antal underliggande]
+const countryName = c => regionName(c);
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ø/g,"o").replace(/æ/g,"ae").replace(/ß/g,"ss").replace(/[’'`.,()\-\/]/g," ").replace(/\s+/g," ").trim();
+const ST = (typeof STATION_DATA!=="undefined" ? STATION_DATA : []).map(d=>({id:d[0], names:d[1], name:d[1][0], c:d[2], p:d[3], city:d[4], main:d[5], s:d[6], hint:d[7], kids:d[8], lat:d[9], lon:d[10], u:d[11], eva:d[12], local:d[1][d[13]||0], fr:d[14]||null, crs:d[15]||null, ln:d[16]||null, keys:d[1].map(norm)}));
+// Stationsdatan har bara latinska namn. Sökningar i kyrillisk, grekisk, georgisk eller armenisk skrift
+// translittereras därför först (alla rimliga system prövas, t.ex. Київ -> Kyiv, Београд -> Beograd).
+function searchQueries(q){
+  const qs = [q];
+  try{
+    if(CYR.test(q)) ["uk","bg","mk","sr","ru"].forEach(src=>qs.push(latin(q, src, "en")));
+    if(GRK.test(q)) qs.push(greekLatin(q, "en"));
+    if(GEO.test(q) || ARM.test(q)) qs.push(kaukLatin(q, "en"));
+  }catch(e){}
+  return [...new Set(qs.map(norm).filter(Boolean))];
+}
+function searchStations(q, limit=6){
+  const nqs = searchQueries(q); if(!nqs.length) return [];
+  const hits = [];
+  for(const s of ST){
+    let m = 0, via = null;
+    s.keys.forEach((k,i)=>{
+      for(const nq of nqs){
+        let mm = 0;
+        if(k===nq) mm = 3; else if(k.startsWith(nq)) mm = 2; else if(k.split(" ").some(w=>w.startsWith(nq))) mm = 1;
+        if(mm>m){ m = mm; via = i; }
+      }
+    });
+    // Rangordning: hur bra namnet matchar, sedan samlingsstationer och stationer med många tågbolag (långväga trafik)
+    if(m) hits.push({s, via, score: m*1000 + s.city*400 + Math.min(s.kids,20)*15 + s.main*150 + s.s*40 - s.name.length});
+  }
+  hits.sort((a,b)=>b.score-a.score);
+  const seen = new Set(), out = [];
+  for(const h of hits){ const key = h.s.name+"|"+h.s.c; if(seen.has(key)) continue; seen.add(key); out.push(h); if(out.length>=limit) break; }
+  return out;
+}
+// Orter och länder utan persontåg: sökningen visar en förklaring och närmaste tågstationer (kontrollerat 13 dec 2026).
+const NO_RAIL = [
+  {k:["andorra","andorra la vella","escaldes","encamp","pas de la case","soldeu","la massana","ordino"], get text(){ return t("nr_andorra"); }, pick:[2882, 6551]},
+  {k:["malta","valletta","sliema","gozo","mellieha"], get text(){ return t("nr_malta"); }, pick:[19824, 19200]},
+  {k:["san marino"], get text(){ return t("nr_sanmarino"); }, pick:[8553]},
+  {k:["albanien","albania","shqiperi","tirana","tirane","durres","shkoder","vlore","elbasan"], get text(){ return t("nr_albania"); }},
+  {k:["island","iceland","reykjavik"], get text(){ return t("nr_iceland"); }},
+  {k:["cypern","cyprus","kypros","nicosia","limassol","larnaca"], get text(){ return t("nr_cyprus"); }},
+  {k:["liechtenstein"], get text(){ return t("nr_liechtenstein"); }, pick:[29202, 34537]},
+];
+function noRailHint(q){
+  const nqs = searchQueries(q).filter(x=>x.length>=3); if(!nqs.length) return null;
+  return NO_RAIL.find(h=>h.k.some(k=>nqs.some(nq=>k.startsWith(nq) || nq.startsWith(k)))) || null;
+}
+function stationSub(h){
+  const s = h.s, parts = [];
+  if(s.city && s.kids>1) parts.push(t("allStations",{n:s.kids}));
+  parts.push(countryName(s.c));
+  if(h.via>0 && s.names[h.via]!==disp(s)) parts.push(s.names[h.via]);   // visar t.ex. "København" när man sökt på det
+  return parts.join(" · ");
+}
+// Visningsnamn: på svenska appens svenska namn (Köpenhamn), på andra språk stationens lokala namn (København H).
+// Visningsnamn: svenska namnet på svenska, annars namnet på appspråket om stationsdatan har det (Trainline eller Wikidata), annars det lokala.
+const disp = s => !s ? "" : LANG==="sv" ? s.name : (s.ln && s.ln[LANG]!=null ? s.names[s.ln[LANG]] : (s.local || s.name));
+const pickDefault = (q,c) => (searchStations(q,10).find(h=>h.s.c===c)||{}).s || null;
+state.from = state.from || pickDefault("Bergen","NO");
+state.to = state.to || pickDefault("Madrid","ES");
+const isDemoTrip = () => LANG==="sv" && state.from && state.to && state.from.c==="NO" && norm(state.from.name).startsWith("bergen") && state.to.c==="ES" && norm(state.to.name).startsWith("madrid");
+
+function render(){
+  $("back").style.visibility = state.screen==="search" ? "hidden" : "visible";
+  if(state.screen==="search") renderSearch();
+  else if(state.screen==="results") renderResults();
+  else if(state.screen==="live") renderLiveDetail();
+  else renderDetail();
+  $("main").scrollTop=0;
+}
+
+function renderSearch(){
+  $("title").textContent=t("newTrip");
+  $("main").innerHTML = `
+    <p class="label">${t("whereTo")}</p>
+    <div class="field"><small>${t("from")}</small><input id="from" value="${disp(state.from)}" placeholder="${t("placeholder")}" autocomplete="off" spellcheck="false"><div class="sugg" id="sfrom" hidden></div></div>
+    <div style="display:flex;justify-content:flex-end;margin:-8px 4px -4px"><button class="iconbtn" id="swap" aria-label="${t("swap")}" title="${t("swap")}">⇅</button></div>
+    <div class="field"><small>${t("to")}</small><input id="to" value="${disp(state.to)}" placeholder="${t("placeholder")}" autocomplete="off" spellcheck="false"><div class="sugg" id="sto" hidden></div></div>
+    <div class="row">
+      <div class="field"><small>${t("date")}</small><input type="date" id="date" value="${state.date}"></div>
+      <div class="field"><small>${t("cls")}</small><div class="seg" id="cls"><button data-c="2" class="${state.cls===2?'on':''}">${t("cls2")}</button><button data-c="1" class="${state.cls===1?'on':''}">${t("cls1")}</button></div></div>
+    </div>
+    <div class="field" id="travField" style="cursor:pointer"><small>${t("travellers")}</small><div>${travSummary()} <span style="color:var(--accent)">›</span></div></div>
+    <div class="field"><small>${t("wish")}</small><select id="wish"><option value="night" ${state.wish==="night"?"selected":""}>${t("wishNight")}</option><option value="day" ${state.wish==="day"?"selected":""}>${t("wishDay")}</option><option value="few" ${state.wish==="few"?"selected":""}>${t("wishFew")}</option></select></div>
+    <button class="btn" id="go">${t("search")}</button>
+    <p class="hint">${t("searchHint",{n:ST.length.toLocaleString(LOCALE), link:'<a href="https://transitous.org/" target="_blank" rel="noopener" style="color:var(--accent)">Transitous</a>'})}</p>`;
+  $("date").onchange=e=>{ state.date=e.target.value; };
+  $("wish").onchange=e=>{ state.wish=e.target.value; };
+  ["from","to"].forEach(id=>{
+    const inp=$(id), box=$("s"+id);
+    let current=[];
+    const show=()=>{
+      const hint=noRailHint(inp.value);
+      const picks=(hint&&hint.pick||[]).map(id=>ST.find(s=>s.id===id)).filter(Boolean).map(s=>({s, via:0}));
+      current=[...picks, ...searchStations(inp.value).filter(h=>!picks.some(p=>p.s.id===h.s.id))].slice(0, Math.max(6, picks.length));
+      box.innerHTML=(hint?`<div class="norail" style="cursor:default;white-space:normal;font-size:13px;color:var(--muted,#666)">${hint.text}</div>`:"")
+        + current.map((h,i)=>`<div data-i="${i}">${disp(h.s)} <span>${stationSub(h)}</span></div>`).join("");
+      box.hidden=!current.length && !hint;
+    };
+    inp.addEventListener("input",()=>{ state[id]=null; show(); });
+    inp.addEventListener("focus",()=>{ if(inp.value && !state[id]) show(); });
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter" && current.length){ e.preventDefault(); choose(0); } if(e.key==="Escape") box.hidden=true; });
+    const choose=i=>{ state[id]=current[i].s; inp.value=disp(current[i].s); box.hidden=true; };
+    box.addEventListener("mousedown",e=>{ const d=e.target.closest("div[data-i]"); if(d){ e.preventDefault(); choose(+d.dataset.i); } });
+    inp.addEventListener("blur",()=>setTimeout(()=>box.hidden=true,150));
+  });
+  $("swap").onclick=()=>{ [state.from,state.to]=[state.to,state.from]; render(); };
+  $("go").onclick=()=>{
+    if(!state.from||!state.to){ toast(t("tPick")); return; }
+    if(state.from.id===state.to.id){ toast(t("tSame")); return; }
+    if(!nTrav()){ toast(t("tTrav")); return; }
+    if(!state.date){ toast(t("tDate")); return; }
+    state.view="live"; state.screen="results"; render();
+  };
+  $("travField").onclick=openTrav;
+  document.querySelectorAll("#cls button").forEach(b=>b.onclick=()=>{ state.cls=+b.dataset.c; save(); render(); });
+}
+
+// ---------- Resenärsväljare ----------
+function openTrav(){ renderTrav(); $("tsheet").classList.add("open"); }
+function renderTrav(){
+  const t=state.trav, tt=window.t;   // t = resenärerna här; tt = översättning
+  const ageOpts=(from,to,sel)=>Array.from({length:to-from+1},(_,i)=>from+i).map(a=>`<option ${a===sel?'selected':''}>${a}</option>`).join("");
+  const row=(key,title,sub,count,min)=>`<div class="trow"><div class="tl2">${title}<small>${sub}</small></div>
+      <div class="step"><button data-k="${key}" data-d="-1" ${count<=min?'disabled':''} aria-label="${tt("fewer")}">−</button><span>${count}</span><button data-k="${key}" data-d="1" ${nTrav()>=9?'disabled':''} aria-label="${tt("more")}">+</button></div></div>`;
+  $("tpanel").innerHTML = `
+    <p class="label">${tt("travellers")}</p>
+    ${row("adults",tt("adults"),tt("adultsSub"),t.adults,0)}
+    ${row("young",tt("young"),tt("youngSub"),t.young.length,0)}
+    ${t.young.length?`<div class="ages">${t.young.map((a,i)=>`<select data-y="${i}" aria-label="${tt("ageYoung",{n:i+1})}">${ageOpts(0,27,a)}</select>`).join("")}</div>`:''}
+    ${row("seniors",tt("seniors"),tt("seniorsSub"),t.seniors.length,0)}
+    ${t.seniors.length?`<div class="ages">${t.seniors.map((a,i)=>`<select data-s="${i}" aria-label="${tt("ageSenior",{n:i+1})}">${ageOpts(60,99,a)}</select>`).join("")}</div>`:''}
+    <p class="hint">${tt("whyAge")}</p>
+    <p class="hint" style="margin-top:-4px">${tt("cardsLater")}</p>
+    <button class="btn" id="tdone">${tt("done")}</button>`;
+  $("tpanel").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k, d=+b.dataset.d;
+    if(k==="adults") t.adults=Math.max(0,t.adults+d);
+    if(k==="young"){ if(d>0) t.young.push(8); else t.young.pop(); }
+    if(k==="seniors"){ if(d>0) t.seniors.push(67); else t.seniors.pop(); }
+    save(); renderTrav();
+  });
+  $("tpanel").querySelectorAll("[data-y]").forEach(s=>s.onchange=()=>{ t.young[+s.dataset.y]=+s.value; save(); });
+  $("tpanel").querySelectorAll("[data-s]").forEach(s=>s.onchange=()=>{ t.seniors[+s.dataset.s]=+s.value; save(); });
+  $("tdone").onclick=()=>{ $("tsheet").classList.remove("open"); render(); };
+}
+
+function renderResults(){
+  $("title").textContent=`${disp(state.from)} → ${disp(state.to)}`;
+  const demo=isDemoTrip();
+  if(!demo || state.view!=="demo"){ renderLiveResults(demo); return; }
+  $("main").innerHTML = viewToggle() + `<p class="hint" style="margin-top:0">Exempel tor 11 feb · ${travShort()} · priser i ${state.currency}</p>` +
+   ALTS.map(a=>`
+    <div class="card" data-id="${a.id}">
+      <div class="top"><h3>${a.title}</h3><div class="price">${totalHTML(a)}</div></div>
+      <div class="times">${a.dep} → ${a.arr}</div>
+      <div class="chips">
+        <span class="chip good">${a.badge}</span>
+        <span class="chip">${a.dur}</span>
+        <span class="chip">${a.changes} byten</span>
+        <span class="chip ${a.hotels?'warn':'night'}">${a.nights}</span>
+        <span class="chip">${a.blocks.length} köp</span>
+      </div>
+      <div class="ops">${a.ops}</div>
+      ${!state.irPass?'':`<div class="irline">🎫 Med Interrail: ≈ ${fmt(fromEUR(interrailFor(a).totalEUR,state.currency),state.currency)} · ${(c=>c.win==="ir"?"billigare":c.win==="tix"?"dyrare":c.undecided?"kan inte jämföras än":"ungefär lika")(compare(a))}</div>`}
+    </div>`).join("") +
+   `<p class="hint">Hotell ingår inte i priset. Priset är ungefärligt när säljaren tar betalt i en annan valuta.</p>`;
+  bindView();
+  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{state.alt=ALTS.find(a=>a.id===c.dataset.id);state.screen="detail";state.tab="plan";state.openIR=false;render();});
+  // Interrailraden öppnar direkt uträkningen i biljettvyn
+  document.querySelectorAll(".irline").forEach(l=>l.onclick=e=>{ e.stopPropagation(); state.alt=ALTS.find(a=>a.id===l.closest(".card").dataset.id); state.screen="detail"; state.tab="tickets"; state.openIR=true; state.scrollToIR=true; render(); });
+}
+
+// ---------- Transitous (MOTIS 2): riktiga tidtabeller ----------
+// Fas 1 är en gratis app utan intäkter, så Transitous publika API får användas (transitous.org/api).
+// I webbläsaren räcker Referer. Den riktiga appen sätter User-Agent med appnamn, version och projektets kontakt.
+const TRANSITOUS = "https://api.transitous.org";
+const RAIL = ["HIGHSPEED_RAIL","LONG_DISTANCE","NIGHT_RAIL","REGIONAL_FAST_RAIL","REGIONAL_RAIL","RAIL"];
+const MODES = [...RAIL,"SUBURBAN","SUBWAY","TRAM"].join(",");   // tunnelbana och spårvagn bara för byten inom en stad
+const LONG = ["HIGHSPEED_RAIL","LONG_DISTANCE","NIGHT_RAIL"];
+const tcache = new Map();
+let liveToken = 0;
+function tget(path){
+  if(tcache.has(path)) return tcache.get(path);
+  const p = fetch(TRANSITOUS+path).then(r=>{ if(!r.ok) throw new Error(t("errApi",{s:r.status})); return r.json(); });
+  tcache.set(path,p); p.catch(()=>tcache.delete(path));
+  return p;
+}
+const km=(a,b,c,d)=>{ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371*Math.hypot(x,y); };
+
+// Matchar vår station (Trainlines data) mot en hållplats i Transitous: samma land, tågtrafik, nära våra koordinater.
+async function resolvePlace(s){
+  // En hel stad ("Madrid", "Bergen") matchas via dess största tågstation; tunnelbanebyten till andra stationer kortas bort i resultatet.
+  if(s.city){
+    const kids = ST.filter(x=>x.p===s.id).sort((a,b)=>b.main-a.main||b.s-a.s).slice(0,3);
+    for(const k of kids){ const r = await resolvePlace(k); if(r && !r.place.includes(",")) return r; }
+  }
+  const hasXY = s.lat!=null && s.lon!=null;
+  const maxKm = s.city ? 25 : 3;
+  for(const name of s.names.slice(0,3)){
+    const q = new URLSearchParams({text:name, type:"STOP"});
+    if(hasXY){ q.set("place", `${s.lat},${s.lon}`); q.set("placeBias","5"); }
+    let res; try{ res = await tget("/api/v1/geocode?"+q); }catch(e){ continue; }
+    const cand = res.filter(x=>x.country===s.c && (x.modes||[]).some(m=>RAIL.includes(m)))
+      .map((x,i)=>({x, d: hasXY ? km(s.lat,s.lon,x.lat,x.lon) : 0,
+        score: (x.modes.some(m=>LONG.includes(m))?100:0) - i*3 }))
+      .filter(c=>c.d<=maxKm)
+      .sort((a,b)=>b.score-a.score || a.d-b.d);
+    if(cand.length) return {place:cand[0].x.id, name:cand[0].x.name};
+  }
+  return hasXY ? {place:`${s.lat},${s.lon}`, name:s.name} : null;   // reserv: koordinaterna, med gång till närmaste station
+}
+
+const tfmt = (iso,tz,opt,loc="sv-SE") => new Intl.DateTimeFormat(loc,{timeZone:tz||"Europe/Stockholm",...opt}).format(new Date(iso));
+const hm = (iso,tz) => tfmt(iso,tz,{hour:"2-digit",minute:"2-digit"});
+const dayLabel = (iso,tz) => tfmt(iso,tz,{weekday:"long",day:"numeric",month:"long"},LOCALE);
+const dayKey = (iso,tz) => tfmt(iso,tz,{year:"numeric",month:"2-digit",day:"2-digit"});
+const unitTxt = (v,unit) => safeIntl(()=>new Intl.NumberFormat(LOCALE,{style:"unit",unit,unitDisplay:"short"}).format(v), `${v} ${unit==="hour"?"h":"min"}`);
+const durTxt = min => { const h=Math.floor(min/60), m=Math.round(min%60);
+  if(LANG==="sv") return h ? `${h} h${m?` ${m} min`:''}` : `${m} min`;
+  return h ? unitTxt(h,"hour")+(m?" "+unitTxt(m,"minute"):"") : unitTxt(m,"minute"); };
+const hourIn = (iso,tz) => +tfmt(iso,tz,{hour:"2-digit",hourCycle:"h23"});
+
+// Appens egna regler ovanpå reseplaneraren: nattåg, natt på station, korta byten mellan bolag, sortering efter önskemål.
+const LOCAL = ["SUBURBAN","SUBWAY","TRAM","BUS"];
+// ÖBB:s S-tåg genom Liechtenstein (Feldkirch–Schaan-Vaduz–Buchs SG) är vanliga regionaltåg som ingår i tågbiljetten, inte lokaltrafik.
+const isLocalLeg = l => LOCAL.includes(l.mode) && !(l.mode==="SUBURBAN" && [l.from,l.to].some(s=>(stationAt(s)||{}).c==="LI"));
+// ---------- Latinisering av kyrilliska stationsnamn ----------
+// Transitous ger kyrilliska namn för Bulgarien, Ukraina, Serbien och Nordmakedonien. De latiniseras när svaret tas emot;
+// originalet sparas i stop.nameOrig. Källspråket avgör reglerna, appspråket avgör systemet:
+//   "sv": svensk transkribering (Språkrådet/TT: zj, ch, tj, sj, j) med etablerade svenska namnformer.
+//   övriga latinska appspråk: ländernas officiella latinisering (bg: 2009 års system, uk: 2010 års system, mk: officiell, ru: BGN).
+//   Serbiska har en egen latinsk skrift (Gaj) som används för alla appspråk.
+const APP_LANG = LANG;
+const CYR = /[Ѐ-ӿ]/;
+const TR_BASE = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",з:"z",и:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",ь:"",ъ:"","'":"","’":"","ʼ":""};
+const TR = {
+  intl: {
+    bg: {ж:"zh",й:"y",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sht",ъ:"a",ь:"y",ю:"yu",я:"ya"},
+    uk: {г:"h",ґ:"g",є:"ie",ж:"zh",и:"y",і:"i",ї:"i",й:"i",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ю:"iu",я:"ia"},
+    ukStart: {є:"ye",ї:"yi",й:"y",ю:"yu",я:"ya"},
+    mk: {ѓ:"gj",ж:"zh",ѕ:"dz",ј:"j",ќ:"kj",љ:"lj",њ:"nj",х:"h",ц:"c",ч:"ch",џ:"dzh",ш:"sh"},
+    ru: {ё:"yo",ж:"zh",й:"y",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ы:"y",э:"e",ю:"yu",я:"ya"},
+  },
+  sv: {
+    bg: {ж:"zj",й:"j",х:"ch",ц:"ts",ч:"tj",ш:"sj",щ:"sjt",ъ:"a",ь:"j",ю:"ju",я:"ja"},
+    uk: {г:"h",ґ:"g",є:"je",ж:"zj",и:"y",і:"i",ї:"ji",й:"j",х:"ch",ц:"ts",ч:"tj",ш:"sj",щ:"sjtj",ю:"ju",я:"ja"},
+    mk: {ѓ:"gj",ж:"ž",ѕ:"dz",ј:"j",ќ:"kj",љ:"lj",њ:"nj",х:"h",ц:"c",ч:"č",џ:"dž",ш:"š"},
+    ru: {е:"e",ё:"jo",ж:"zj",й:"j",х:"ch",ц:"ts",ч:"tj",ш:"sj",щ:"sjtj",ы:"y",э:"e",ю:"ju",я:"ja"},
+  },
+  sr: {ђ:"đ",ж:"ž",ј:"j",љ:"lj",њ:"nj",х:"h",ћ:"ć",ц:"c",ч:"č",џ:"dž",ш:"š"},
+};
+// Etablerade namnformer per appspråk, som hela ord (före translitterering).
+const TR_NAMES = {
+  sv: {Київ:"Kyiv",Харків:"Charkiv",Одеса:"Odessa",Львів:"Lviv",Дніпро:"Dnipro",Запоріжжя:"Zaporizjzja",София:"Sofia",Пловдив:"Plovdiv",Скопје:"Skopje",Београд:"Belgrad",Ниш:"Niš",БДЖ:"BDŽ"},
+  intl: {Київ:"Kyiv",Одеса:"Odesa",София:"Sofia",Скопје:"Skopje",Београд:"Beograd",БДЖ:"BDŽ"},
+};
+function cyrLang(name, stop){
+  const pre=(/^([a-z]{2})-/.exec(stop&&stop.stopId||"")||[])[1];
+  const byC={bg:"bg",ua:"uk",rs:"sr",me:"sr",ba:"sr",mk:"mk"};
+  if(/[іїєґ]/i.test(name)) return "uk";
+  if(/[ђћ]/i.test(name)) return "sr";
+  if(/[ѓќѕ]/i.test(name)) return "mk";
+  if(byC[pre]) return byC[pre];
+  const c = stop && stop.lat!=null ? stationAt(stop).c : null;
+  if(c && byC[c.toLowerCase()]) return byC[c.toLowerCase()];
+  if(/[љњџј]/i.test(name)) return "sr";
+  if(/[ъщ]/i.test(name) && !/[ыэё]/i.test(name)) return "bg";
+  return "ru";
+}
+function latin(name, src, app=APP_LANG){
+  if(!name || !CYR.test(name)) return name;
+  const sys = app==="sv" ? "sv" : "intl";
+  const names = TR_NAMES[sys];
+  name = name.replace(/[Ѐ-ӿ'’ʼ]+/g, w => names[w] || w);       // etablerade former först
+  const tab = src==="sr" ? TR.sr : TR[sys][src] || TR[sys].ru;
+  const startTab = sys==="intl" && src==="uk" ? TR.intl.ukStart : {};
+  let out="";
+  for(let i=0;i<name.length;i++){
+    const ch=name[i], lo=ch.toLowerCase();
+    if(!CYR.test(ch) && !(lo in TR_BASE)){ out+=ch; continue; }
+    const prev=name[i-1]||" ", wordStart=!CYR.test(prev);
+    let t = (wordStart ? startTab[lo] : undefined) ?? tab[lo] ?? TR_BASE[lo] ?? lo;
+    // ryska på svenska: е blir je i början av ord och efter vokal
+    if(sys==="sv" && src==="ru" && lo==="е" && (wordStart || /[аеёиоуыэюяъь]/i.test(prev))) t="je";
+    // bulgariska: -ия i slutet av ord blir -ia (internationellt) / -ija (svenska)
+    if(src==="bg" && lo==="и" && (name[i+1]||"").toLowerCase()==="я" && !CYR.test(name[i+2]||" ")){ t = sys==="sv" ? "ij" : "i"; }
+    if(src==="bg" && lo==="я" && (prev.toLowerCase()==="и") && !CYR.test(name[i+1]||" ") && sys==="intl") t="a";
+    if(src==="uk" && sys==="intl" && lo==="г" && (prev.toLowerCase()==="з")) t="gh";   // зг -> zgh
+    if(ch!==lo && t){
+      const word = (name.slice(0,i).match(/[\u0400-\u04FF]*$/)[0] + name.slice(i).match(/^[\u0400-\u04FF]*/)[0]);
+      t = (word.length>1 && word===word.toUpperCase()) ? t.toUpperCase() : t[0].toUpperCase()+t.slice(1);
+    }
+    out+=t;
+  }
+  return out;
+}
+// Grekiska: ELOT 743 (ISO 843, FN:s system) för alla appspråk, med vedertagna namn per appspråk.
+const GRK = /[Ͱ-Ͽἀ-῿]/;
+const GR_BASE = {α:"a",β:"v",γ:"g",δ:"d",ε:"e",ζ:"z",η:"i",θ:"th",ι:"i",κ:"k",λ:"l",μ:"m",ν:"n",ξ:"x",ο:"o",π:"p",ρ:"r",σ:"s",ς:"s",τ:"t",υ:"y",φ:"f",χ:"ch",ψ:"ps",ω:"o"};
+const GR_NAMES = {
+  sv: {αθηνα:"Aten",πειραιας:"Pireus",πατρα:"Patras",κορινθος:"Korinth",θεσσαλονικη:"Thessaloniki"},
+  intl: {},
+};
+function greekLatin(name, app=APP_LANG){
+  if(!name || !GRK.test(name)) return name;
+  const names = GR_NAMES[app==="sv" ? "sv" : "intl"];
+  return name.normalize("NFD").replace(/[Ͱ-Ͽἀ-῿̀-ͯ]+/g, w0 => {
+    const L=[];                                        // bokstäver med versal- och tremaflagga
+    for(const ch of w0){
+      if(ch==="̈"){ if(L.length) L[L.length-1].dia=true; continue; }
+      if(/[̀-ͯ]/.test(ch)) continue;
+      const lo=ch.toLowerCase(); L.push({c:lo, up:ch!==lo, dia:false});
+    }
+    if(!L.length) return w0;
+    const plain=L.map(x=>x.c).join("");
+    const key = plain.replace(/ς/g,"σ");
+    const known = Object.entries(names).find(([k])=>k.replace(/ς/g,"σ")===key)?.[1];
+    let out="";
+    if(known) out=known.toLowerCase();
+    else for(let i=0;i<L.length;i++){
+      const a=L[i].c, b=L[i+1]&&!L[i+1].dia ? L[i+1].c : "", start=i===0;
+      if(b==="υ" && "αεη".includes(a)){                // αυ/ευ/ηυ: f före tonlös konsonant och sist, annars v
+        const n=L[i+2] ? L[i+2].c : "";
+        out += GR_BASE[a] + (!n || "θκξπστφχψς".includes(n) ? "f" : "v"); i++; continue;
+      }
+      const two = {ου:"ou", γγ:"ng", γξ:"nx", γχ:"nch", μπ: start?"b":"mp", ντ: start?"d":"nt"}[a+b];
+      if(two){ out+=two; i++; continue; }
+      out += GR_BASE[a] ?? a;
+    }
+    const allUp = L.length>1 && L.every(x=>x.up);
+    return allUp ? out.toUpperCase() : (L[0].up ? out[0].toUpperCase()+out.slice(1) : out);
+  }).normalize("NFC");
+}
+// Georgiska: nationella systemet (2002) utan apostrofer, som på skyltar och i Georgian Railways flöde. Armeniska: BGN/PCGN,
+// på svenska med svenska ljudtecken (Jerevan, Gjumri). Vedertagna namn först.
+const GEO = /[Ⴀ-ჿᲐ-Ჿ]/, ARM = /[Ա-և]/;
+const GEO_TAB = {ა:"a",ბ:"b",გ:"g",დ:"d",ე:"e",ვ:"v",ზ:"z",თ:"t",ი:"i",კ:"k",ლ:"l",მ:"m",ნ:"n",ო:"o",პ:"p",ჟ:"zh",რ:"r",ს:"s",ტ:"t",
+  უ:"u",ფ:"p",ქ:"k",ღ:"gh",ყ:"q",შ:"sh",ჩ:"ch",ც:"ts",ძ:"dz",წ:"ts",ჭ:"ch",ხ:"kh",ჯ:"j",ჰ:"h"};
+const ARM_TAB = {intl:{ա:"a",բ:"b",գ:"g",դ:"d",ե:"e",զ:"z",է:"e",ը:"y",թ:"t",ժ:"zh",ի:"i",լ:"l",խ:"kh",ծ:"ts",կ:"k",հ:"h",ձ:"dz",ղ:"gh",
+  ճ:"ch",մ:"m",յ:"y",ն:"n",շ:"sh",ո:"o",չ:"ch",պ:"p",ջ:"j",ռ:"r",ս:"s",վ:"v",տ:"t",ր:"r",ց:"ts",փ:"p",ք:"k",և:"ev",օ:"o",ֆ:"f"}};
+ARM_TAB.sv = {...ARM_TAB.intl, ժ:"zj", խ:"ch", ճ:"tj", յ:"j", շ:"sj", չ:"tj", ջ:"dj"};
+const KAUK_NAMES = {sv:{"თბილისი":"Tbilisi","ბათუმი":"Batumi","ქუთაისი":"Kutaisi","Երևան":"Jerevan","Գյումրի":"Gjumri"},
+  intl:{"თბილისი":"Tbilisi","ბათუმი":"Batumi","ქუთაისი":"Kutaisi","Երևան":"Yerevan","Գյումրի":"Gyumri"}};
+function kaukLatin(name, app=APP_LANG){
+  const sys = app==="sv" ? "sv" : "intl", names = KAUK_NAMES[sys];
+  return name.replace(/[Ⴀ-ჿᲐ-Ჿ]+/g, w => names[w] || (t => t[0].toUpperCase()+t.slice(1))([...w].map(c=>GEO_TAB[c] ?? c).join("")))
+    .replace(/[Ա-և]+/g, w => {
+      if(names[w]) return names[w];
+      const lo=w.toLowerCase(), tab=ARM_TAB[sys]; let out="";
+      for(let i=0;i<lo.length;i++){
+        const c=lo[i], n=lo[i+1];
+        if(c==="ո" && n==="ւ"){ out+="u"; i++; continue; }
+        if(i===0 && c==="ե"){ out += sys==="sv" ? "je" : "ye"; continue; }
+        if(i===0 && c==="ո"){ out+="vo"; continue; }
+        out += tab[c] ?? c;
+      }
+      return w[0]!==lo[0] ? out[0].toUpperCase()+out.slice(1) : out;
+    });
+}
+function latinizeStop(stop){
+  if(!stop || !stop.name || stop.nameOrig || !(CYR.test(stop.name) || GRK.test(stop.name) || GEO.test(stop.name) || ARM.test(stop.name))) return;
+  const l = latinTxt(stop.name, stop); if(l===stop.name) return;
+  stop.nameOrig = stop.name; stop.name = l;
+}
+function latinizePlan(j){
+  (j.itineraries||[]).forEach(it=>it.legs.forEach(l=>{ latinizeStop(l.from); latinizeStop(l.to); (l.intermediateStops||[]).forEach(latinizeStop);
+    if(l.headsign) l.headsign = latinTxt(l.headsign, l.to);
+    for(const k of ["displayName","routeShortName","tripShortName"]) if(l[k]) l[k] = latinTxt(l[k], l.from); }));
+  return j;
+}
+// Bolagsnamn behålls original i data (säljarreglerna matchar på dem) och latiniseras bara när de visas.
+// Visningsnamn: SBB skrivs med alla tre språkens förkortningar (tyska, franska, italienska), inte "Schweizerische Bundesbahnen".
+const SBB_NAME = "SBB/CFF/FFS";
+// Skrift som appspråket självt använder latiniseras inte: kyrilliska för uk/bg/mk/sr, grekiska för el, georgiska för ka, armeniska för hy.
+const OWN_SCRIPT = {uk:"cyr", bg:"cyr", mk:"cyr", sr:"cyr", el:"grk", ka:"geo", hy:"arm", ar:"arab"}[APP_LANG];
+function latinTxt(s, stop){
+  if(s && GRK.test(s) && OWN_SCRIPT!=="grk") s = greekLatin(s);
+  if(s && GEO.test(s) && OWN_SCRIPT!=="geo") s = s.replace(/[Ⴀ-ჿᲐ-Ჿ]+/g, w=>kaukLatin(w));
+  if(s && ARM.test(s) && OWN_SCRIPT!=="arm") s = s.replace(/[Ա-և]+/g, w=>kaukLatin(w));
+  if(s && CYR.test(s) && OWN_SCRIPT!=="cyr") s = latin(s, cyrLang(s, stop));
+  return typeof s==="string" ? s.replace(/Schweizerische Bundesbahnen(?: SBB)?|^SBB(?: AG)?$/g, SBB_NAME) : s;
+}
+function analyse(it, trimStart, trimEnd){
+  const legs = it.legs.filter(l=>l.mode!=="WALK");
+  // Söker man på en hel stad (t.ex. "Paris") börjar resan vid den fjärrtågsstation som passar, inte med tunnelbanan dit.
+  while(trimStart && legs.length>1 && LOCAL.includes(legs[0].mode)) legs.shift();
+  while(trimEnd && legs.length>1 && LOCAL.includes(legs[legs.length-1].mode)) legs.pop();
+  const first = legs[0], last = legs[legs.length-1];
+  const changes = [];
+  for(let i=1;i<legs.length;i++){
+    const a=legs[i-1], b=legs[i];
+    const walk = it.legs.slice(it.legs.indexOf(a)+1, it.legs.indexOf(b)).filter(l=>l.mode==="WALK").reduce((s,l)=>s+l.duration,0)/60;
+    const wait = (new Date(b.startTime)-new Date(a.endTime))/60000;
+    const tz = b.from.tz;
+    const nightWait = wait>=180 && (hourIn(a.endTime,tz)>=21 || hourIn(a.endTime,tz)<5 || hourIn(b.startTime,tz)<7);
+    const shortX = wait<15 && a.agencyName!==b.agencyName && !LOCAL.includes(a.mode) && !LOCAL.includes(b.mode);
+    changes.push({at:b.from.name, wait, walk, nightWait, shortX, same:a.to.name===b.from.name});
+  }
+  const nightTrain = legs.some(l=>l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19));
+  const nights = new Set(legs.map(l=>dayKey(l.startTime,l.from.tz))).size - 1;
+  const minutes = (new Date(last.endTime)-new Date(first.startTime))/60000;
+  const ops = [...new Set(legs.map(l=>l.agencyName).filter(Boolean))];
+  return {it, legs, first, last, changes, nightTrain, nights, minutes, ops,
+    stationNight: changes.some(c=>c.nightWait), shortX: changes.some(c=>c.shortX),
+    key: legs.map(l=>l.tripId).join("|")};
+}
+function rankLive(list){
+  const seen=new Set(); list=list.filter(a=>!seen.has(a.key)&&seen.add(a.key));
+  const cost = a => a.minutes + a.changes.length*30 + (a.stationNight?300:0) + (a.shortX?45:0)
+    + (state.wish==="few" ? a.changes.length*240 : 0) + (state.wish==="day" && a.nightTrain ? 600 : 0);
+  return list.sort((a,b)=>cost(a)-cost(b));
+}
+const SRC = `<p class="src">${t("srcTimetables")}: <a href="https://transitous.org/" target="_blank" rel="noopener">Transitous</a> (<a href="https://transitous.org/sources/" target="_blank" rel="noopener">${t("srcSources")}</a>) · ${t("srcMap")} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${t("srcOsm")}</a></p>`;
+
+function viewToggle(){
+  return `<div class="seg" id="view" style="margin:0 0 12px"><button data-v="live" class="${state.view!=="demo"?'on':''}">Riktiga tåg</button><button data-v="demo" class="${state.view==="demo"?'on':''}">Exempel med priser</button></div>`;
+}
+function bindView(){ document.querySelectorAll("#view button").forEach(b=>b.onclick=()=>{ state.view=b.dataset.v; render(); }); }
+
+async function renderLiveResults(demo){
+  const token = ++liveToken;
+  const head = (demo?viewToggle():'') + `<p class="hint" style="margin-top:0">${dayLabel(state.date+"T12:00:00Z")} · ${travShort()}</p>`;
+  $("main").innerHTML = head + `<div class="card loading" style="cursor:default"><div class="spin"></div><div>${t("searching")}</div></div>` + SRC;
+  bindView();
+  try{
+    const [f,tt] = await Promise.all([resolvePlace(state.from), resolvePlace(state.to)]);
+    if(token!==liveToken) return;
+    if(!f||!tt) throw new Error(t("noStation",{name:disp(!f?state.from:state.to)}));
+    const q = new URLSearchParams({fromPlace:f.place, toPlace:tt.place, time:state.date+"T04:00:00Z",
+      transitModes:MODES, maxTravelTime:"4320", minTransferTime:"10", numItineraries:"6",
+      maxPreTransitTime:"1200", maxPostTransitTime:"1200"});
+    const j = latinizePlan(await tget("/api/v5/plan?"+q));
+    if(token!==liveToken || state.screen!=="results") return;
+    const list = rankLive((j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK")).map(it=>analyse(it, !!state.from.city, !!state.to.city)));
+    if(!list.length){
+      $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("noTrains")}</h3><p class="hint">${t("noTrainsTxt",{from:latinTxt(f.name), to:latinTxt(tt.name)})}</p></div>` + SRC;
+      bindView(); return;
+    }
+    state.liveList = list;
+    $("main").innerHTML = head + list.map((a,i)=>{
+      const extra = Math.round((new Date(dayKey(a.last.endTime,a.last.to.tz))-new Date(dayKey(a.first.startTime,a.first.from.tz)))/864e5);
+      return `<div class="card" data-i="${i}">
+        <div class="top"><h3>${hm(a.first.startTime,a.first.from.tz)} → ${hm(a.last.endTime,a.last.to.tz)}${extra?` <span class="orig">+${t("daysN",{n:extra})}</span>`:''}</h3><div class="price">${(pp=>(pp=pp.filter(x=>!x.local)).length===1&&pp[0].url?`<a class="seeprice" href="${pp[0].url}" target="_blank" rel="noopener">${t("seePrices")} ›</a>`:`<a class="seeprice" href="#" data-tix="${i}">${t("seePrices")} · ${t("buysN",{n:pp.length})} ›</a>`)(priceParts(a))}</div></div>
+        <div class="times">${a.first.from.name} → ${a.last.to.name}</div>
+        <div class="chips">
+          ${i===0?`<span class="chip good">${t(state.wish==="few"?"fewest":"best")}</span>`:''}
+          <span class="chip">${durTxt(a.minutes)}</span>
+          <span class="chip">${a.changes.length ? t("changesN",{n:a.changes.length}) : t("direct")}</span>
+          ${a.nightTrain?`<span class="chip night">🌙 ${t("nightTrain")}</span>`:''}
+          ${a.stationNight?`<span class="chip warn">${t("stationNight")}</span>`:''}
+          ${a.shortX?`<span class="chip warn">${t("shortX")}</span>`:''}
+        </div>
+        <div class="ops">${a.ops.join(" · ")}</div>
+        ${state.irPass?`<div class="irline" data-ir="${i}">${irCardLine(a)}</div>`:''}
+      </div>`;}).join("") +
+      `<p class="hint">${t("resultsHint")}</p>` + SRC;
+    bindView();
+    document.querySelectorAll(".seeprice").forEach(l=>l.onclick=e=>{
+      e.stopPropagation();
+      if(l.dataset.tix!=null){ e.preventDefault(); state.liveIt=state.liveList[+l.dataset.tix]; state.screen="live"; state.scrollTix=true; render(); }
+    });
+    document.querySelectorAll(".irline[data-ir]").forEach(l=>l.onclick=e=>{ e.stopPropagation(); state.liveIt=state.liveList[+l.dataset.ir]; state.screen="live"; state.scrollIR=true; state.openIR=true; render(); });
+    document.querySelectorAll(".card[data-i]").forEach(c=>c.onclick=()=>{ state.liveIt=state.liveList[+c.dataset.i]; state.screen="live"; render(); });
+  }catch(e){
+    if(token!==liveToken) return;
+    $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("failed")}</h3><p class="hint">${e.message||e}. ${t("checkNet")}</p><button class="btn secondary" id="retry">${t("retry")}</button></div>` + SRC;
+    bindView(); $("retry").onclick=()=>render();
+  }
+}
+
+// ---------- "Se priser": länkar till tågbolagens egna sökningar (fas 1, utan provision) ----------
+// Varje Transitous-hållplats kopplas till närmaste station i Trainlines data för att få land och UIC-nummer.
+const UIC_ST = ST.filter(s=>s.lat!=null && !s.city);
+const ST_BY_ID = new Map(ST.map(s=>[s.id,s]));
+const SA_CACHE = new Map();
+function stationAt(stop){
+  const ck = stop.stopId || `${stop.lat},${stop.lon}`;
+  if(SA_CACHE.has(ck)) return SA_CACHE.get(ck);
+  const r = stationAt0(stop); SA_CACHE.set(ck, r); return r;
+}
+function stationAt0(stop){
+  const m = /^de-DELFI_0*(\d{7})$/.exec(stop.stopId||"");          // DELFI:s id innehåller UIC/EVA-numret
+  let best=null, bd=1.5;
+  for(const s of UIC_ST){
+    if(Math.abs(s.lat-stop.lat)>0.02) continue;
+    const d=km(stop.lat,stop.lon,s.lat,s.lon);
+    if(d<bd){ best=s; bd=d; }
+  }
+  const prefix = (/^([a-z]{2})-/.exec(stop.stopId||"")||[])[1];        // t.ex. "se-Trafiklab_…" när stationen saknas i Trainlines data
+  // Saknas stationen i Trainlines data tas landet från närmaste kända station inom 150 km (Entur listar t.ex. även svenska stationer; Trainlines svenska data är gles).
+  let c = best ? best.c : null;
+  if(!c){ let nd=150; for(const s of UIC_ST){ if(Math.abs(s.lat-stop.lat)>1.4) continue; const d=km(stop.lat,stop.lon,s.lat,s.lon); if(d<nd){ nd=d; c=s.c; } } }
+  if(!c && prefix && prefix!=="de" && !/eurostar/.test(stop.stopId)) c = prefix.toUpperCase();
+  const par = best && best.p ? ST_BY_ID.get(best.p) : null;
+  const city = par ? par.local : null, cityFr = par ? (par.fr||par.local) : null;
+  const mav = (/(?:^|[_:-])(?:00)?(55\d{5})(?:_\d+)?$/.exec(stop.stopId||"")||[])[1];
+  return {c, mav: mav ? "00"+mav : null, uic: (best&&best.u) || 0, eva: m ? +m[1] : (best&&(best.eva||best.u)) || 0, crs: (best&&best.crs) || null, name: best?best.name:stop.name, local: best?best.local:stop.name, city: city || (best?best.local:stop.name), cityFr: cityFr || city || (best?best.local:stop.name)};
+}
+const sjName = n => n.replace(/\s+(Centralstation|C)$/i," Central").replace(/\s+(station|stationen|tågstation)$/i,"").trim();
+const localDT = (iso,tz) => { const d=new Date(iso); const p=Object.fromEntries(new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(x=>[x.type,x.value])); return {date:`${p.year}-${p.month}-${p.day}`, time:`${p.hour}:${p.minute}`}; };
+const renfeCode = id => (/^(es-|fr-horaires-ave-espagne-france).*_(\d{5})$/.exec(id||"")||[])[2];
+const slug = n => norm(n).replace(/ /g,"-");
+const nsr = id => (/NSR:[A-Za-z]+:\d+/.exec(id||"")||[])[0];
+
+// LTG Links stationer [id, lat, lon] från bilietas.ltglink.lt (13 dec 2026); deras biljettshop använder egna id-nummer.
+const LTG_STOPS = [[295,58.2244,26.4216],[297,58.7472,26.4005],[301,59.4203,24.7386],[302,59.4401,24.7371],[298,59.1601,26.1121],[299,59.2657,25.9616],[296,58.3739,26.7066],[300,59.4231,24.819],[294,57.7748,26.0528],[341,56.6227,25.2752],[289,57.3132,25.2822],[350,55.8748,26.528],[285,57.0975,24.6871],[337,56.9191,24.1859],[270,56.6407,23.732],[346,56.2542,26.2108],[283,56.9922,24.2349],[342,56.6509,25.4401],[344,56.5207,25.8598],[340,56.7223,24.8079],[287,57.1842,25.0231],[349,55.9981,26.4527],[345,56.3508,26.1808],[290,57.387,25.4118],[293,57.7532,26.0015],[347,56.1354,26.3717],[339,56.8156,24.6025],[343,56.6171,25.717],[271,56.9467,24.1203],[338,56.8605,24.3532],[286,57.1531,24.8547],[292,57.6339,25.6994],[348,56.0406,26.4577],[291,57.5226,25.4409],[282,56.9655,24.1558],[244,53.8525,23.0263],[332,52.1684,15.8151],[246,53.1341,23.1361],[268,53.117,23.1052],[326,53.3059,23.2802],[248,53.6484,23.3648],[327,52.1101,20.6224],[306,52.2109,18.6317],[307,52.2312,18.2524],[252,50.0693,19.948],[305,52.2274,19.3485],[304,52.106,19.9546],[253,50.3546,20.0115],[329,52.3041,16.1309],[328,52.3101,16.4028],[258,51.3582,20.2312],[311,52.403,16.9124],[308,52.2876,17.8523],[303,52.2168,20.2397],[250,53.4034,23.5081],[333,52.0928,15.6186],[251,54.1057,22.9451],[310,52.4045,17.0745],[243,54.2393,23.2078],[263,52.2289,21.0037],[267,52.2592,20.9345],[264,52.2515,21.0521],[265,52.2199,20.9662],[262,50.8563,19.9461],[309,52.3283,17.5558],[330,52.2594,15.8947],[331,52.242,15.8175],[334,51.9475,15.5142],[210,56.1958,22.6961],[150,54.7101,23.1358],[149,54.6549,22.8739],[152,54.7273,23.3401],[174,55.6309,23.7547],[7,54.762,24.8818],[141,54.7063,23.4622],[187,54.8054,25.5214],[142,54.6159,23.4131],[140,55.6094,21.2655],[177,55.5195,26.3251],[206,55.9781,22.4604],[145,54.6996,25.446],[147,54.6941,25.4483],[133,54.8119,23.905],[194,55.5622,26.3581],[139,55.6325,21.2456],[213,55.7447,24.1603],[178,55.3384,26.1636],[197,54.4531,25.2801],[25,55.0936,24.2757],[136,54.5799,25.2662],[153,54.7587,23.5941],[11,54.8632,24.4613],[320,54.4452,23.253],[222,54.397,24.7459],[14,54.9159,24.1463],[4,54.6752,25.006],[9,54.815,24.7131],[16,54.8865,23.9314],[15,54.9144,24.061],[184,54.7487,23.4985],[24,55.3085,23.9777],[198,54.6396,25.6892],[135,54.6516,25.6059],[30,54.6411,22.7612],[202,54.6705,25.5186],[144,55.769,21.0954],[18,55.7211,21.1351],[19,55.8873,21.2292],[221,54.4514,24.7792],[323,55.8344,21.1797],[232,55.4629,21.4526],[209,55.9624,21.4752],[167,56.0346,22.9827],[159,55.8325,23.475],[160,55.9791,23.1216],[212,55.7442,23.9213],[146,55.7441,23.9855],[6,54.7493,24.9416],[3,54.645,25.047],[162,55.9715,22.0986],[193,55.417,26.2208],[155,55.8436,23.437],[203,54.5574,23.3649],[266,54.3281,23.3553],[225,54.2753,24.6867],[154,54.7817,23.7667],[29,56.3122,22.3404],[230,54.7199,25.4973],[218,54.5958,24.9424],[229,54.6957,25.4198],[134,54.7741,23.6932],[180,54.9742,25.7596],[190,54.9331,25.6617],[231,55.2815,26.0853],[224,54.3136,24.7063],[12,54.8922,24.2705],[182,55.7456,24.3542],[168,56.1494,22.8078],[137,54.5285,25.2427],[172,55.9789,22.9316],[191,55.0267,25.8647],[185,54.7265,23.1997],[20,55.92,21.8501],[13,54.9016,24.2219],[200,55.5601,21.307],[158,55.8226,23.5126],[23,55.8053,23.5367],[204,55.9989,22.7265],[5,54.7169,24.9829],[199,55.6647,21.2173],[220,54.5138,24.8295],[189,54.8948,25.6399],[188,54.8623,25.5682],[336,54.3147,25.3501],[208,55.9606,21.6469],[169,55.7384,23.7779],[269,56.2317,23.5997],[22,55.9229,23.3136],[151,55.8797,23.3922],[170,55.8637,23.4141],[171,55.3488,21.4826],[219,54.5546,24.8719],[179,55.1641,25.9932],[207,55.9466,21.9704],[21,55.9929,22.2515],[138,54.4864,25.2403],[217,54.6128,24.9797],[27,54.6289,24.9378],[205,55.9914,22.5874],[176,55.6994,26.4653],[181,54.5635,25.2611],[223,54.3523,24.7201],[227,54.0525,24.4078],[183,54.2091,24.5746],[226,54.1098,24.4877],[211,56.2646,22.5196],[8,54.7796,24.8118],[186,54.686,23.0214],[201,55.5191,21.4078],[17,54.6698,25.2849],[196,54.634,25.2748],[1,54.63,25.1787],[228,54.6785,25.3547],[233,54.6426,25.2765],[2,54.6334,25.1291],[143,54.6734,23.4418],[195,55.6136,26.4159],[10,54.8367,24.5875],[192,55.0837,25.93]];
+const ltgStop = st => { let b=null, bd=2; for(const [id,la,lo] of LTG_STOPS){ const d=km(st.lat,st.lon,la,lo); if(d<bd){ bd=d; b=id; } } return b; };
+const roName = n => (n||"").replace(/\s+Gr\.?\s*[A-Z]$/,"");   // Transitous: "București Nord Gr.A" -> CFR:s "București Nord"
+const roSlug = n => roName(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+// BDŽ: stationskod (samma som i Transitous stopId bg-bdz_160002) -> id i BDŽ:s tidtabell, från www.bdz.bg/s/stations.json (13 dec 2026).
+// Georgian Railway (gr.com.ge): stationskoder ur sajtens stationslista (57 stationer, avläst 13 dec 2026), nyckel = id i Transitous
+// flöden ge-georgian-railway_* och am-railway_*. Sajten säljer även nattåget Tbilisi–Jerevan och visar pris direkt.
+const GR_CODES = {tbilisicentralstation:56014,tbilisi:56014,gori:57900,khashuri:57720,poti:57210,zugdidi:57290,ozurgeti:57100,
+  kutaisi1:57530,rioni:57510,zestafoni:57600,samtredia1:57000,samtredia:57000,kutaisiinternationalairport:57450,batumicentral:57151,batumi:57151,
+  mtskheta:56040,didube:56021,kaspi:56080,vanadzor:56530,gyumri:56580,armavir:56700,yerevan:56780,nigoiti:57030,shukhuti:57031,
+  lanchkhuti:57040,supsa:57060,sajavakho:57020,jumati:57050,natanebi:57080,platform11km:57091,platform16km:57093,ureki:57070,
+  ochkhamuri:57110,kakhuri:57092,kobuleti:57120,meria:57090,chakvi:57130,abasha:57170,senaki:57190,makhinjauri:57133,kvaloni:57194,
+  chaladidi:57202,khobi:57250,kheta:57252,ingiri:57280,sviri:57580,dzirula:57670,kharagauli:57680,moliti:57700,marelisi:57690,kareli:57880};
+// South Caucasus Railways lokaltåg (pass.railway.am): stations-id i sajtens lista (Jerevan 26 ... Sjorzja 76), nyckel = am-railway_*.
+const SCR_IDS = {yerevan:26,noragavit:27,masis:28,ejmiatsin:31,sovetakan:33,armavir:34,araks:35,dalarik:36,karakert:37,arteni:38,aragats:39,
+  ani:40,agin:43,bayandur:46,gyumri:47,mkhchyan:49,sp_dallar:50,artashat:51,sp_yuva:52,sp_shampayn:53,sp_nor_kyank:54,aygevan:55,sp_aygevan:55,
+  sp_avshar:56,ararat:57,ararat_st:57,sp_ararat:57,sp_zod:58,sp_surenavan:59,sp_armash:60,erasx:61,nurnus:62,charentsavan:63,solak:64,
+  kakhsi:65,hrazdan:66,ddmashen:67,varser:68,sevan:69,island:70,tsovagyugh:71,shoger:72,arevik:73,tsitsernak:74,drakhtik:75,shorzha:76};
+// SBB tar UIC/didok-nummer; Trainline saknar det för t.ex. Schaan-Vaduz, då tas det ur Transitous schweiziska stopId (8101243, testat 13 dec 2026).
+const sbbId = (st, stop) => st.uic || (/opentransportdataswiss\d*_(\d{7})/.exec(stop&&stop.stopId||"")||[])[1] || null;
+const kaukId = id => (/^(?:ge-georgian-railway|am-railway)_(.+)$/.exec(id||"")||[])[1];
+const BDZ_IDS = {"110015":"kalotina-zapad","110064":"dragoman","110072":"dragoman-sp","110106":"aldomirovci","110114":"slivnica-sp","110122":"slivnica","110130":"petarch","110155":"kostinbrod","110163":"kostinbrod-sp","110205":"volujak","110213":"obelja","110221":"vrabnica","110239":"nadezhda","112011":"bozhurishte","112029":"ivanjane","112102":"bankja","124990":"dimitrovgrad-rs","132803":"kapikule","140004":"dimitrovgrad","140012":"stroitel","140020":"dimitrovgrad-jug-sp","140038":"chernogorovo","140046":"nova-nadezhda","140053":"konstantinovo","140103":"simeonovgrad","140129":"preslavec","140137":"harmanli","140145":"biser","140152":"ljubimec","140202":"svilengrad","149062":"harmanli-central","160002":"sofia","160010":"podujane-passenger","160028":"podujane-razprsrr","160044":"smirnenski","160051":"iskar","160101":"kazichene","160119":"verila","160127":"elin-pelin","160135":"pobit-kamak","160200":"vakarel","160218":"vakarel-sp","160226":"verinsko","160234":"zhivkovo","160242":"ihtiman","160259":"stambolovo","160267":"nemirovo","160275":"momin-prohod","160309":"kostenec","160317":"bojka","160325":"sestrimo","160333":"momina-klisura","160341":"belovo","160358":"blagoj-zahariev","160408":"septemvri","160416":"kovachevo","160424":"zvanichevo","160432":"pazardzhik","160440":"sinitovo","160457":"ognjanovo","160465":"hadzhievo","160507":"stambolijski","160515":"kadievo","160523":"todor-kableshkov","160531":"proslav","164038":"varvara","164046":"marko-nikolov","164053":"cepina","164061":"dolene","164079":"kostandovo","164087":"lazar-pamporov","164103":"velingrad","164111":"velingrad-jug","164129":"ostrec","164137":"cvetino","164145":"sveta-petka","164152":"avramovo","164160":"smolevo","164178":"cherna-mesta","164202":"jakoruda","164210":"jurukovo","164228":"dagonovo","164236":"belica","164244":"general-kovachev","164251":"gulijna-banja","164269":"razlog","164277":"bansko","164285":"sveti-georgi","164301":"dobrinishte","164327":"stoyan-mitov","164335":"yakorudska-mineralna-banya","165019":"kurtovo-konare","165027":"krichim","165035":"kozarsko","165043":"bjaga","165050":"bracigovo","165100":"peshtera","169052":"iskarsko-shose","169078":"ravno-pole","169086":"musachevo","169094":"obedinena","169433":"mokrishte","180000":"plovdiv","180001":"plovdiv-east","180018":"krumovo","180026":"katunica","180034":"sadovo","180042":"cheshnegirovo","180059":"popovica","180067":"vinica","180075":"vr-depo-plovdiv-sp","180109":"parvomaj","180117":"karadzhalovo","180125":"skobelevo","180133":"stalevo","180141":"jabalkovo","180158":"krum","186015":"mavrudovo","186023":"jagodovo","186049":"kochevo","186106":"asenovgrad","189019":"trakija","230003":"ilijanci","230011":"kumarica","230029":"kurilo","230037":"romcha","230045":"vlado-trichkov","230052":"lukovo","230060":"rebrovo","230078":"tompsan","230086":"orlin","230102":"svoge","230110":"zhelen","230128":"cerovo","230136":"bov","230144":"balkan","230151":"lakatnik","230169":"zhp-shkola-lakatnik","230177":"opletnja","230185":"levishte","230193":"prolet","230201":"elisejna","230219":"oselna","230227":"zverino","230235":"cherepish","230243":"ljutibrod","230250":"rebarkovo","230268":"gorna-kreta","230276":"mezdra-jug","240002":"gorna-orjahovica","240028":"kozarevec","240036":"dzhuljunica","240044":"kesarevo","240051":"strazhica","240101":"asenovo","240119":"gorica","240127":"slavjanovo","240135":"medovina","240143":"popovo","240150":"svetlen","240168":"karadzhata","240176":"stamo-kostov","240184":"goljamo-novo","240192":"vasil-levski","240200":"dralfa","240218":"podgorica","240226":"zdravec","240234":"vabel","240242":"targovishte","240267":"lovec","240275":"nadarevo","240283":"kochovo","240291":"han-krum","240309":"shumen","240317":"matnica","240325":"madara","240333":"kalugerica","240341":"divdjadovo","240358":"trakija-shumen","246017":"dibich","246025":"radko-dimitrievo","246033":"ivanski","246041":"smjadovo","246058":"bjal-brjag","246066":"zhelad","246074":"arkovna","246082":"partizani","249029":"gorjahovica-prpark","249037":"gorna-orjahovica-razprp","249052":"chestovo-sp","260018":"sofia-sever","270009":"mezdra","270017":"brusen","270025":"oslen","270033":"sinjo-bardo","270041":"strupec","270058":"roman","270066":"radovene","270074":"kunino","270082":"karlukovo","270090":"reselec-sp","270108":"cherven-brjag","270124":"rupci-sever","270132":"humata","270140":"telish","270157":"gorni-dabnik","270165":"dolni-dabnik","270207":"jasen","270223":"pleven-zapad","270306":"pleven","270314":"grivica","270330":"pordim","270348":"odarne","270355":"kamenec","270405":"levski","270413":"gradishte","270421":"butovo","270439":"pavlikeni","270447":"mihalci-stambolovo","270454":"lesicheri","270462":"rusalja-dichin","270470":"resen","270488":"polikrajshte","272021":"dolna-mitropolija","272039":"chiflik","272047":"bozhurica","272054":"podem","272062":"komarevo","272070":"kreta","272088":"milkovica","272096":"dolni-vit","272104":"somovit","272112":"cherkvica","273011":"asenovci","273029":"letnica","273037":"chavdarci","273045":"aleksandrovo","273052":"drasov","273060":"dojrenci","273078":"joglav","273086":"umarevci","273094":"lovech-sp","273102":"lovech","273110":"lovech-jug","273128":"kazachevo","273136":"ablanica","273144":"leshnica","273151":"lomec","273169":"dobrodan","273177":"kalejca","273185":"hlevene","273193":"lovech-sever","273201":"trojan","274019":"chervena","274043":"morava","274050":"dragomirovo","274068":"oresh","274084":"elit","274100":"svishtov","290007":"kaspichan","290031":"nevsha","290049":"ravna","290056":"venchan","290106":"provadija","290114":"dobrina","290122":"solna-mina","290130":"zhitnica","290148":"carevci","290205":"sindel","290213":"trastikovo","290221":"razdelna","290239":"poveljanovo","290254":"beloslav","290262":"strashimirovo","290270":"morjak","290288":"ezerovo","290296":"topolite","290304":"varna","290312":"varna-sp","290338":"ezerovo-spirka","297010":"devnja","297028":"kipra","297036":"chernevo","297044":"suvorovo","297051":"valchi-dol","297069":"general-kiselovo","297077":"oborishte","297085":"botevo","297093":"donchevo","297101":"dobrich","297119":"dobrich-sever","297135":"general-kolevo","297143":"ravnec","297150":"general-toshevo","297168":"kardam","320010":"kubratovo","320028":"svetovrachane","320036":"negovan","320044":"lokorsko","320051":"kremikovci","320069":"botunec","320077":"jana","320101":"stolnik","320119":"gorna-malina","320127":"negushevo","320135":"saranci","320143":"chekanchevo","320150":"makocevo","320168":"dolno-kamarci","320176":"bunovo","320184":"mirkovo","320192":"chelopech","320200":"zlatica","320218":"pirdop","320226":"anton","320234":"koprivshtica","320242":"strjama","320259":"klisura","320267":"rozino","320275":"makocevo-sp","320283":"mirkovo-st","320309":"hristo-danovo","320317":"karnare","320325":"iganovo","320333":"anevo","320341":"sopot","320408":"karlovo","320416":"botev","320424":"svezhen","320432":"kalofer","320440":"osetenovo","320457":"manolovo","320465":"tazha","320473":"tarnicheni","320507":"gabarevo","320515":"pavel-banja","320523":"sahrane","320531":"goljamo-drjanovo","320549":"dunavci","320564":"kazanlak","320572":"cherganovo","340000":"tulovo","340018":"dabovo","340026":"vetren","340034":"nikolaevo","340042":"gurkovo","340059":"konare","340067":"tvardica","340075":"sborishte","340083":"shivachevo","340109":"chumerna","340117":"oreshak","340125":"gavrailovo","340133":"chintulovo","340141":"seliminovo","340190":"sliven","340216":"tanju-vojvoda","340232":"zhelju-vojvoda","380006":"zimnica","380014":"straldzha","380022":"atolovo","380048":"cerkovski","380097":"karnobat","380113":"nevestino","380121":"valchin","380139":"lozarevo","380147":"klimash","380154":"podvis","380162":"prilep","380170":"vedrovo","380204":"zavet","380212":"zavet-sp","380220":"ljuljakovo","380238":"listec","380246":"daskotna","380253":"karaveljovo","380261":"tranak","380279":"struja","380287":"asparuhovo","380293":"dropla-spirka","380303":"komunari","380311":"borjana","380329":"dalgopol","380337":"velichkovo","380345":"nova-shipka","380402":"junak","410019":"dimitrovgrad-sever","410027":"brjast","410035":"merichleri","410043":"merichleri-sp","410068":"dimitrievo","420018":"pravda","420026":"jantra","420034":"krusheto","420042":"kucina","420059":"petko-karavelovo","420067":"polski-senovec","420075":"radanovo","420109":"polski-trambesh","420117":"polsko-kosovo","420125":"bjala","420133":"starmen","420141":"morunica","420208":"borovo","420216":"batishnica","420224":"dve-mogili","420232":"tabachka","420240":"koshov","420257":"ivanovo","420265":"bozhichen","420273":"dolapite","430017":"javorovec","430025":"radunci","430033":"borushtica","430041":"krastec","430058":"bazovec","430066":"radevci","430108":"plachkovci","430116":"bozhkovci","430124":"trjavna","430132":"stajnovci","430207":"tsareva-livada","430215":"bacho-kiro","430223":"drjanovo","430231":"drjanovo-st","430249":"ganchovec","430256":"sokolovo","430264":"debelec","430272":"veliko-tarnovo","430280":"trapezica","430298":"samovodene","430306":"dalga-laka","432013":"stojchevci","432021":"sabotkovci","432039":"ivankovci","432104":"gabrovo","440008":"podkova","440016":"rogozche","440024":"ptichar","440032":"gorsko-djulevo","440040":"momchilgrad","440057":"dzhebel","440065":"gluhar","440107":"kardzhali","440115":"zheljazna-vrata","440123":"momina-skala","440131":"shiroko-pole","440149":"zvezdelina","440156":"sredna-arda","440164":"kalojanci","440206":"perperek","440214":"madrec","440222":"dobrinovo","440230":"most","440248":"maslinovo","440255":"careva-poljana","440305":"knizhovnik","440313":"malevo","440339":"haskovo","440347":"uzundzhovo","440354":"krepost","480004":"mihajlovo","480020":"kalojanovec","480038":"hristijanovo","480046":"elenino","480103":"stara-zagora","480111":"zmejovo","480129":"jagoda","490003":"ruse","499020":"ruse-tovarna-sp","510016":"zaharna-fabrika","510024":"gorna-banja","510032":"vladaja","510040":"dragichevo","510057":"daskalovo","510073":"metal-stop","510081":"stop-gorna-banja-metro","510099":"pernik-razpredelit","560003":"pernik","560011":"krakra","560029":"batanovci","560037":"kopanica","560102":"radomir","560110":"kosharite","560128":"dolni-rakovec","560136":"kondofrej","560144":"chukovec","560201":"galabnik","560219":"deljan","560227":"marek","560235":"djakovo","560243":"jahinovo","560250":"dupnica-st","560300":"dupnica","560318":"dzherman","560326":"kosta-petrov","560334":"usojka","560342":"boboshevo","560359":"mursalevo","560367":"kocherinovo","560375":"belo-pole","560383":"blagoevgrad-st","560409":"blagoevgrad","560425":"zheleznica","560433":"simitli","560441":"cherniche","560458":"stara-kresna","560466":"peio-javorov","560474":"kresna-sp","560508":"kresna","560516":"gradeshnica","560524":"strumjani","560540":"sandanski","560557":"damjanica","560565":"general-todorov","560573":"marikostino","560581":"marino-pole","560607":"kulata","561019":"goljamo-selo","561027":"malo-selo","561035":"mlamolovo","561043":"bankovica","561100":"bobov-dol","562017":"rupite","562025":"muletarovo","562108":"petrich","566026":"bela-voda","610014":"brigadir","610022":"herakovo","610030":"hrabarsko","610048":"zlatusha","610055":"brigadirska-slava","610063":"raduj","610071":"razmenna","610097":"razmenna-sp","650010":"priboj","650028":"aleksandar-dimitrov","650036":"debeli-lag","650044":"egalnica","650051":"kalishta","650069":"zhabljano","650093":"kariera-skakavica","650101":"zemen","650119":"skakavica","650127":"razhdavica","650135":"shishkovci","650143":"kopilovci","650200":"kjustendil","650218":"sovoljano","650226":"mazarachevo","650234":"karshalevo","650242":"dozhdevica","650259":"cerovica","650267":"leska","650275":"kutugerci","650283":"dolno-selo","650291":"prekolnica","650309":"gjueshevo","720011":"moravica","720029":"ruska-bjala","720102":"vraca","720128":"beli-izvor","720136":"vlasatica","720144":"vraca-st","720151":"krivodol","720169":"rakevo","720177":"palilula","720185":"ohrid","720201":"bojchinovci","720219":"marchevo","720227":"gabrovnica","720235":"dolno-cerovene","720243":"medkovec","720300":"brusarci","720318":"dabova-mahala","720326":"drenovec","720334":"vodnjanci","720342":"karbinci","720359":"skomlja-kanton-43","720409":"oreshec","720417":"belshtica","720425":"dimovo","720433":"makresh","720441":"sracimir","720458":"zheglica","720466":"sinagovci-gurkovo","720474":"vidbol","720482":"slana-bara","720508":"vidin","721019":"erden","721027":"montana","721035":"blagovo","721043":"borovci","721050":"bokilovci","721100":"berkovica","722017":"kriva-bara","722025":"vasilovci","722033":"stalijska-mahala","722041":"trajkovo","722058":"momin-brod","722066":"lom","810010":"filipovo","810028":"skutare","810036":"manole","810044":"belozem","810051":"opalchenec","810101":"orizovo","810119":"cherna-gora","810127":"spasovo","810135":"chirpan","810143":"svoboda","810150":"samuilovo","811018":"caracovo","811026":"benkovski","811034":"saedinenie","811042":"topoli-dol","811059":"ovchepolci","811067":"car-asen","811075":"smilec","811083":"djulevo","811091":"strelcha","811109":"panagjurishte","812016":"trud","812024":"graf-ignatievo","812032":"kalojanovo","812040":"chernozem","812107":"dolna-mahala","812115":"gorna-mahala","812123":"ivan-vazovo","812131":"pesnopoj","812149":"banja","812156":"otdih","812164":"dabene","812172":"chernichevo","812180":"svetlina-sp","812206":"hisar","830018":"glumche","830026":"klikach","830034":"chernograd","830042":"topolica","830059":"karageorgievo","830109":"ajtos","830125":"balgarovo","830133":"kamenni-karieri","830141":"kameno","830158":"druzhba","830166":"dolno-ezerovo","830174":"vladimir-pavlov","830182":"burgas-tovarna","830190":"burgas-razpredelitelna","830208":"burgas","830232":"burgas-razpredelitelna-spirka","839175":"lozovo","840017":"kalitinovo","840025":"gorno-botevo","840033":"han-asparuh","840058":"ploska-mogila","840108":"nova-zagora","840116":"konjovo","840124":"kermen","840132":"bozadzhii","840140":"bezmer","840207":"jambol","840215":"zavoj","940015":"ruse-razpredelitelna","940031":"obrazcov-chiflik","940049":"chervena-voda","940056":"jastrebovo","940064":"vetovo","940072":"krivnja","940106":"senovo","940114":"prostorno","940122":"rakovski","940130":"razgrad","940148":"jasenovec","940205":"samuil","940213":"visoka-poljana","940221":"bajkovo","940239":"hitrino","940247":"kamenjak","940254":"velino","940262":"pliska","940270":"zlatna-niva","941013":"harsovo","941021":"goljama-voda","941039":"bogdanci","941047":"bardokva","941054":"goljam-porovec","941104":"isperih","941112":"kitanchevo","941120":"todorovo","941138":"bezimenna","941146":"rujno","941153":"chernik","941203":"dulovo","941211":"mezhden","941229":"klimat-uchilishe","941252":"alfatar","941260":"brachma","941278":"kalipetrovo","941302":"silistra"};
+const bdzId = id => BDZ_IDS[(/^bg-bdz_(\d+)/.exec(id||"")||[])[1]];
+// Hellenic Train: [kod, engelskt namn] från hellenictrain.gr (13 dec 2026). Biljettsajten tar det engelska namnet;
+// Transitous ger grekiska namn, och koden är oftast de fyra första bokstäverna (Αθήνα -> ΑΘΗΝ), för förortsstationer med Π framför.
+const HT_STATIONS = [["ΑΧΑΡ","Acharnai"],["ΑΔΕΝ","Adendro"],["ΑΙΓΙ","Aegion"],["ΑΦΙΔ","Afidnai"],["ΠΑΝΓ","Ag. Anargyroi"],["ΑΝΕΔ","Ag. Andreas"],["ΧΣ01","Ag. Georgios Chalkidas"],["ΑΙΩΠ","Ag. Ioannis Pyrgou"],["ΑΚΩΝ","Ag. Kon/nos Pyrgou"],["ΑΜΑΡ","Ag. Marina"],["ΑΣΤΕ","Ag. Stefanos"],["ΠΑΘΕ","Ag. Theodoroi"],["ΑΘΩΜ","Ag. Thomas"],["ΑΒΑΣ","Ag. Vassileios"],["ΑΠΑΝ","Agios Panteleimon"],["ΑΓΥΑ","Agyia Patron"],["ΑΙΓΝ","Aiginio"],["ΚΡΑΘ","Akrata"],["ΑΚΤΑ","Aktaion"],["AKT","Aktaion"],["ΑΛΑΛ","Alalkomenai"],["ΑΛΕΝ","Alexandreia"],["ΑΛΕΞ","Alexandroupoli"],["ΑΛΕΛ","Alexandroupoli Port"],["ΑΛΦΕ","Alfeios"],["ΑΛΙΑ","Aliartos"],["ΑΛΥΣ","Alissos"],["ΑΜΦΙ","Amfikleia"],["ΑΜΟΡ","Amorio"],["ΑΜΥΝ","Amyntaio"],["ΑΓΓΕ","Angeiai"],["ΑΝΛΕ","Ano Lechonia"],["ΠΑΝΛ","Ano Liosia"],["ΑΝΘΕ","Anthia"],["ΑΡΜΕ","Armenio"],["ΑΡΝΙ","Arnissa"],["ΠΑΣΠ","Aspropyrgos"],["ΑΘΗΝ","Athens"],["ΠΑΕΡ","Athens Airport (AIA)"],["ΑΥΛΙ","Avlida"],["ΑΥΛΩ","Avlona"],["ΜΠΕΟ","Belgrade"],["ΜΠΟΖ","Bozaitika"],["ΜΠΡΑ","Bralos"],["ΧΣ53","Brouma"],["ΧΑΛΚ","Chalkida"],["ΧΕΙΜ","Cheimonio"],["ΧΑΙΡ","Cheronia"],["ΧΕΡΣ","Chersos"],["ΔΑΥΛ","Davlia"],["ΔΕΚΕ","Dekelia"],["ΔΙΑΚ","Diakopto"],["ΔΙΔΥ","Didymoteicho"],["ΔΚΑΙ","Dikaia"],["ΣΥΝΕ","Dilesi"],["ΔΙΛΟ","Dilofos"],["ΔΙΜΗ","Diminion"],["ΔΟΙΡ","Doirani"],["ΔΟΜΟ","Domokos"],["ΠΔΟΥ","Doukissis Plakentias"],["ΔΡΑΜ","Drama"],["ΕΔΕΣ","Edessa"],["ΕΚΚΛ","Ekklisia"],["ΕΛΙΚ","Eliki"],["ΕΠΙΣ","Episkopi Naoussas"],["ΦΑΝΑ","Fanari Karditsas"],["ΦΕΡΡ","Ferres"],["ΦΛΩΡ","Florina"],["ΦΩΤΟ","Fotolivos"],["ΦΥΚΤ","Fylakto"],["ΓΑΛΛ","Gallikos"],["ΓΑΤΖ","Gatzea"],["ΓΑΖΩ","Gazoros"],["ΓΕΥΓ","Gevgelija"],["ΓΟΡΓ","Gorgopotamos"],["ΝΟΣ","Hospital"],["ΙΑΣΜ","Iasmos"],["ΠΗΡΑ","Iraklio"],["ΙΤΙΕ","Ities"],["ΚΑΛΑ","Kalambaka"],["ΚΑΛΒ","Kalavryta"],["ΚΑΛΠ","Kalochori-Pantichi"],["ΧΣ21","Kalyvia Lamias"],["ΚΑΜΙ","Kaminia"],["ΚΑΡΔ","Karditsa"],["ΚΑΣΤ","Kastanee"],["ΚΑΣΣ","Kastanoussa"],["ΚΑΣΛ","Kastelokampos"],["ΚΑΤΑ","Katakolo"],["ΚΑΤΕ","Katerini"],["ΑΧΑΙ","Kato Achaia"],["ΚΑΧΡ","Kato Acharnai"],["ΚΑΒΥ","Kavyli"],["ΚΕΦΧ","Kefalochori Imathias"],["ΚΕΡΠ","Kerpini"],["ΠΚΙΑ","Kiato"],["ΠΚΗΦ","Kifisias"],["ΚΗΦΙ","Kifissos"],["ΚΙΛΚ","Kilkis"],["ΠΚΙΝ","Kineta"],["ΚΙΡΚ","Kirki"],["ΚΛΙΡ","Koliri"],["ΚΟΜΟ","Komotini"],["ΚΟΡΟ","Korinos"],["ΠΚΟΡ","Korinthos"],["ΚΟΡΝ","Kornofolia"],["ΠΚΡΩ","Koropi"],["ΚΟΣΚ","Koskinas"],["ΚΟΛΡ","Kouloura"],["ΚΡΑΝ","Krannonas"],["ΚΟΥΛ","Kulata"],["ΚΥΨΕ","Kypseli Larisas"],["ΛΑΓΙ","Lagyna"],["ΛΑΜΤ","Lambeti Ileias"],["ΛΑΜΙ","Lamia"],["ΛΑΡΙ","Larissa"],["ΛΑΒΑ","Lavara"],["ΠΛΕΥ","Lefka"],["ΛΕΥΚ","Lefkothea Alistratis"],["ΛΕΠΤ","Leptokarya"],["ΛΕΒΑ","Levadia"],["ΛΕΙΑ","Lianokladi"],["ΛΙΑΝ","Lianovergion"],["ΛΙΛΑ","Lilaia"],["ΛΙΤΟ","Litochoro"],["ΛΙΒΑ","Livadia Kerkinis"],["ΛΙΒΕ","Livera"],["ΛΟΤΒ","Loutros"],["ΛΥΓΙ","Lygia"],["ΛΥΚΠ","Lykoporia"],["ΠΜΑΓ","Magoula"],["ΜΑΓΟ","Magoula Karditsas"],["ΜΑΝΔ","Mandra Evrou"],["ΜΑΔΡ","Mandraki"],["ΜΑΡΑ","Marasia"],["ΜΕΣΠ","Mega Spilaio"],["ΜΕΓΒ","Megali Vrysi"],["ΠΜΕΓ","Megara"],["ΜΕΣΗ","Mesi Veroias"],["ΜΕΣΟ","Mesonision"],["ΜΕΣΤ","Mesti"],["ΜΕΤΑ","Metallikos"],["ΠΜΕΤ","Metamorfosi"],["ΜΗΛΕ","Milies"],["ΜΙΝΔ","Mintilogli"],["ΜΩΛΟ","Molos"],["ΜΟΥΡ","Mouries"],["ΜΣΧΛ","Music School of Lamia"],["ΝΑΟΥ","Naoussa"],["ΠΝΕΠ","Nea Peramos"],["ΝΦΙΛ","Nea Philadelphia Toumbas"],["ΝΒΥΣ","Nea Vyssa"],["ΝΕΠΤ","Neo Petritsi"],["ΝΕΟΧ","Neochorio"],["ΝΠΟΡ","Neoi Poroi"],["ΝΕΔΡ","Neos Dromos"],["ΠΝΕΡ","Neratziotissa"],["ΝΙΑΜ","Niamata"],["ΝΙΚΗ","Nikiforos"],["ΝΟΣΟ","Nosokomeio Pyrgou"],["ΟΑΕΔ","OAED"],["ΟΙΝΦ","Oinofyta"],["ΟΙΝΟ","Oinoi"],["ΚΟΡΙ","Old Corinth"],["ΟΛΥΜ","Olympia"],["ΟΜΑΛ","Omalo Kerkinis"],["ΟΡΕΣ","Orestiada"],["ΟΡΦΑ","Orfana"],["ΟΡΜΕ","Ormenio"],["ΧΣ22","Pagkrati Lamias"],["ΠΑΛΦ","Paleofarsalos"],["ΠΠΑΛ","Pallini"],["ΠΑΝΧ","Panachaiki"],["ΠΠΑΤ","Paralia Patron"],["ΠΑΡΑ","Paranesti"],["ΠΑΡΟ","Parori"],["ΠΑΤΡ","Patra"],["ΠΠΑΙ","Peania - Kantza"],["ΠΕΔΙ","Pedino"],["ΠΕΛΟ","Pelopio"],["ΠΠΕΝ","Pentelis"],["ΠΕΠΛ","Peplos"],["ΠΕΤΡ","Petrades"],["ΠΕΤΙ","Petraia"],["ΠΕΙΡ","Piraeus"],["ΠΛΑΝ","Platania"],["ΠΛΑΤ","Platanos Akratas"],["ΠΛΤΟ","Platanos Olympias"],["ΠΛΤΥ","Platy"],["ΧΣ70","Pliatsikoureika"],["ΠΟΛΘ","Polyanthos"],["ΠΟΛΣ","Polysito"],["ΠΡΑΓ","Praggi"],["ΠΡΟΜ","Promachonas"],["ΨΑΘΑ","Psathades"],["ΦΤΕΛ","Ptelea"],["ΠΥΡΓ","Pyrgos Ilias"],["ΠΥΡΟ","Pyrgos Vasilissis"],["ΠΥΘΙ","Pythio"],["ΠΥΘΣ","Pythio Halt"],["ΡΑΨΑ","Rapsani"],["ΠΑΙΡ","Renti (A.I.R.)"],["ΧΣ23","Revenia Lamias"],["ΡΗΓΙ","Rigio"],["ΡΙΟΝ","Rio"],["ΡΟΔΣ","Roditsa"],["ΡΟΔΠ","Rodopolis"],["ΠΡΟΥ","Rouf"],["ΣΑΚΚ","Sakkos"],["ΣΑΛΜ","Salmoni"],["ΣΕΡΡ","Serres"],["ΣΦΕΝ","Sfendali"],["ΣΙΔΗ","Sidirokastro"],["ΣΙΝΔ","Sindos"],["ΣΙΤΑ","Sitaria"],["ΣΚΑΧ","SKA (Rail center of Acharnai)"],["ΠΣΚΑ","SKA SUBURBAN"],["ΣΚΟΤ","Skotoussa"],["ΣΚΥΔ","Skydra"],["ΣΟΦΑ","Sofades"],["ΣΦΟΚ","Sofiko"],["ΣΟΥΦ","Soufli"],["ΣΤΑΥ","Stavroupoli Xanthis"],["ΣΤΕΦ","Stefanovikeio"],["ΣΤΡΕ","Strefi"],["ΣΤΡΥ","Strymonas"],["ΣΤΥΛ","Stylida"],["ΣΥΚΑ","Sykia"],["ΣΥΚΟ","Sykorrachi"],["ΤΑΝΑ","Tanagra"],["ΠΤΑΥ","Tavros"],["ΘΕΣΣ","Thessaloniki"],["ΘΗΒΑ","Thiva"],["ΘΟΛΟ","Tholos"],["ΘΟΥΡ","Thourio"],["ΤΙΘΟ","Tithorea"],["ΤΟΞΟ","Toxotes"],["ΤΡΙΚ","Trikala"],["ΤΡΚΛ","Triklia"],["ΤΣΟΥ","Tsoukaleika"],["ΤΥΧΕ","Tychero"],["ΠAX","University (Chemistry Dept)"],["ΠΑΙ","University (Medical School)"],["ΠΑΦ","University (Physics Dept)"],["ΠΑΠΡ","University (Rectory)"],["ΒΑΡΒ","Varvasena"],["ΒΑΣΛ","Vassiliki"],["ΒΑΣΣ","Vassiliki"],["ΤΒΕΛ","Veles"],["ΒΕΛΕ","Velestino"],["ΒΕΠΛ","Velika Plana"],["ΒΕΝΝ","Venna"],["ΒΕΡΟ","Veroia"],["ΒΕΥΗ","Vevi"],["ΒΟΛΟ","Volos"],["ΒΡΧΝ","Vrachneika"],["ΒΥΡΩ","Vyronia"],["ΞΑΝΘ","Xanthi"],["ΞΕΧΑ","Xechasmeni Imathias"],["ΞΥΝΟ","Xino Nero"],["ΞΥΛΟ","Xylokastro"],["ΥΨΗΛ","Ypsilantis"],["ΖΑΧΛ","Zachloritika"],["ΖΕΦΥ","Zefyri"],["ΠΖΕΥ","Zevgolateio Korinthias"]];
+const grKey = n => (n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^Α-ΩA-Z]/g,"");
+function htLabel(stop, st){
+  const loc=(st&&st.local||"").toLowerCase(), k=grKey(stop.nameOrig||stop.name);
+  const by = f => (HT_STATIONS.find(f)||[])[1];
+  return by(x=>x[1].toLowerCase()===loc) || by(x=>x[1].toLowerCase()===(stop.name||"").toLowerCase()) || (k.length>=4 && (by(x=>x[0]===k.slice(0,4)) || by(x=>x[0]==="Π"+k.slice(0,3)))) || null;
+}
+const vrCode = id => (/^fi-digitraffic_([A-Za-zÄÖÅäöå]+)_/.exec(id||"")||[])[1];
+
+// Länkformat, testade mot respektive sajt 13 dec 2026. p = biljettdel med from/to (hållplatser), sf/st (stationer), t (lokal tid).
+const LINK = {
+  sj: p => `https://www.sj.se/sok-resa/valj-resa/${encodeURIComponent(sjName(p.from.name))}/${encodeURIComponent(sjName(p.to.name))}/${p.t.date}`,
+  db: p => (p.sf.eva&&p.st.eva) ? "https://www.bahn.de/buchung/fahrplan/suche#" + new URLSearchParams({sts:"true", so:p.sf.name, zo:p.st.name,
+          soid:`A=1@L=${p.sf.eva}@`, zoid:`A=1@L=${p.st.eva}@`, hd:`${p.t.date}T${p.t.time}:00`, hza:"D", kl:String(state.cls), r:"13:16:KLASSENLOS:1"}).toString() : null,
+  sbb: p => (sbbId(p.sf,p.from)&&sbbId(p.st,p.to)) ? `https://www.sbb.ch/en?stops=${encodeURIComponent(p.sf.local+"_I"+sbbId(p.sf,p.from))}~${encodeURIComponent(p.st.local+"_I"+sbbId(p.st,p.to))}&day=${p.t.date}&time=${p.t.time.replace(":","_")}&moment=dep&reduction=none` : null,   // utan reduction=none visar SBB Halbtax-pris (halva priset)
+  // Eurostar trafikerar bara St Pancras i London; Transitous läge för St Pancras ligger närmast King's Cross i Trainlines data.
+  eurostar: p => { const u = s => s.c==="GB" ? 7015400 : s.uic; return (u(p.sf)&&u(p.st)) ? `https://www.eurostar.com/search/uk-en?adult=1&origin=${u(p.sf)}&destination=${u(p.st)}&outbound=${p.t.date}` : null; },
+  renfe: p => (renfeCode(p.from.stopId)&&renfeCode(p.to.stopId)) ? "https://venta.renfe.com/vol/buscarTren.do?" + new URLSearchParams({tipoBusqueda:"autocomplete", currenLocation:"menuBusqueda", vengoderenfecom:"SI",
+          cdgoOrigen:renfeCode(p.from.stopId), cdgoDestino:renfeCode(p.to.stopId), idiomaBusqueda:"s", FechaIdaSel:p.t.date.split("-").reverse().join("/"), _fechaIdaVisual:p.t.date.split("-").reverse().join("/"),
+          adultos_:"1", ninos_:"0", ninosMenores:"0", numJoven:"0", numDorada:"0", codPromocional:"", plazaH:"false", sinEnlace:"false", asistencia:"false", franjaHoraI:"", franjaHoraV:"", Idioma:"es", Pais:"ES"}).toString() : null,
+  // SNCF Connect har ingen sökning med datum i adressen, men en sida per sträcka med lägsta pris per dag.
+  sncf: p => `https://www.sncf-connect.com/train/trajet/${slug(p.sf.cityFr)}/${slug(p.st.cityFr)}`,
+  // ns.nl:s reseplanerare tar stationsnamn och tid i adressen och visar priset direkt (testat 13 dec 2026)
+  ns: p => `https://www.ns.nl/reisplanner/#/?vertrek=${encodeURIComponent(p.from.name)}&vertrektype=treinstation&aankomst=${encodeURIComponent(p.to.name)}&aankomsttype=treinstation&type=vertrek&tijd=${p.t.date}T${p.t.time}`,
+  // DSB tar inte emot förifyllda sökningar (sparas bara i webbläsaren). Rejseplanen tar sträcka, datum och tid i adressen
+  // och visar Rejsekort-priset under "Prisinfo & køb billet" (testat 13 dec 2026).
+  rejseplanen: p => "https://www.rejseplanen.dk/bin/query.exe/mn?" + new URLSearchParams({S:p.from.name, Z:p.to.name,
+          date:p.t.date.slice(2).split("-").reverse().join("."), time:p.t.time, timesel:"depart", start:"1"}).toString().replace(/\+/g,"%20"),
+  // PKP Intercity (ebilet) tar stationskoder = DB:s EVA-nummer, datum och tid i adressen och visar priser direkt (testat 13 dec 2026).
+  pkp: p => (p.sf.eva&&p.st.eva) ? `https://ebilet.intercity.pl/wyszukiwanie?dwyj=${p.t.date}&swyj=${p.sf.eva}&sprzy=${p.st.eva}&time=${encodeURIComponent(p.t.time)}&przy=0&sprzez=&ticket100=1010&ticket50=&polbez=0` : null,
+  // MÁV (jegy.mav.hu) tar koden "00"+UIC och datum; tiden fylls inte i och man trycker själv på Sök (testat 13 dec 2026).
+  mav: p => { const c = s => s.mav || (s.uic ? "00"+s.uic : null); const a=c(p.sf), b=c(p.st);
+          return (a&&b) ? `https://jegy.mav.hu/#/?honnan=${a}&hova=${b}&idopont=${p.t.date.replace(/-/g,"")}&indulaserkezes=indulas` : null; },
+  // IDOS (Tjeckien) tar stationsnamn, datum och tid och visar priser för ČD och RegioJet direkt (testat 13 dec 2026).
+  idos: p => "https://idos.cz/vlaky/spojeni/vysledky/?" + new URLSearchParams({f:p.from.name, t:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time}).toString().replace(/\+/g,"%20"),
+  // vr.fi tar VR:s stationskoder (finns i Transitous stopId, t.ex. fi-digitraffic_HKI_10) och datum, och visar priser direkt.
+  vrfi: p => (vrCode(p.from.stopId)&&vrCode(p.to.stopId)) ? `https://www.vr.fi/en/single-ticket-outbound-search-results?from=${encodeURIComponent(vrCode(p.from.stopId))}&to=${encodeURIComponent(vrCode(p.to.stopId))}&outboundDate=${p.t.date}` : null,
+  // LTG Link (Litauen, även Vilnius–Riga och Polen) tar egna stations-id, datum och antal vuxna; priser direkt.
+  ltg: p => { const a=ltgStop(p.from), b=ltgStop(p.to); return (a&&b) ? `https://bilietas.ltglink.lt/journeys?oStop=${a}&dStop=${b}&oDate=${p.t.date}&fareClasses=BONUS_SCHEME_GROUP.ADULT%2C1` : null; },
+  // cp.sk (samma system som IDOS) tar namn, datum och tid och visar ZSSK:s priser direkt (testat 13 dec 2026).
+  cpsk: p => "https://cp.sk/vlakbusmhd/spojenie/vysledky/?" + new URLSearchParams({f:p.from.name, t:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time}).toString().replace(/\+/g,"%20"),
+  // CFR Călători: sida per sträcka med datum; fälten fylls i men sajten visar Cloudflares robotkontroll först (testat 13 dec 2026).
+  cfr: p => `https://bilete.cfrcalatori.ro/en-GB/Train-itineraries/${roSlug(p.from.name)}/${roSlug(p.to.name)}?DepartureDate=${p.t.date.split("-").reverse().join(".")}`,
+  // Ferotrafic TFI (samma biljettsystem): vanlig GET-sökning med namn och datum, ingen robotkontroll (testat 13 dec 2026).
+  tfi: p => "https://bilete.ferotrafic.ro/en-GB/Itineraries?" + new URLSearchParams({DepartureStationName:roName(p.from.name), ArrivalStationName:roName(p.to.name),
+          DepartureDate:p.t.date.split("-").reverse().join("/")+" 00:00:00", AreOnlyTrainsWithReservation:"false", ArrivalTrainRunningNumber:"", DepartureTrainRunningNumber:"",
+          ConnectionsTypeId:"1", MinutesInDay:"0", OrderingTypeId:"0", TimeSelectionId:"0", ChangeStationName:"", BetweenTrainsMinimumMinutes:"", IsOnlineBuyingRequired:"false",
+          IsOnlySearchBox:"false", IsBikesServiceRequired:"false", IsBarRestaurantServiceRequired:"false", "SelectionNumberOfPassengers[0]":"1", "SelectionNumberOfPassengers[1]":"0",
+          "SelectionNumberOfPassengers[2]":"0", "SelectionNumberOfPassengers[3]":"0", "SelectionNumberOfPassengers[4]":"0", IsSleeperCouchetteServiceRequired:"false"}).toString(),
+  // BDŽ:s biljettsajt (bileti.bdz.bg) sparar sökningen i sessionStorage. bdz.bg:s egen sökning skickar till tidtabellen
+  // razpisanie.bdz.bg/en/{id}/{id}/{dd.mm.åååå} (format ur bdz.bg:s kod 13 dec 2026; sidan kunde inte öppnas i testet).
+  bdz: p => (bdzId(p.from.stopId)&&bdzId(p.to.stopId)) ? `https://razpisanie.bdz.bg/en/${bdzId(p.from.stopId)}/${bdzId(p.to.stopId)}/${p.t.date.split("-").reverse().join(".")}` : null,
+  // SŽ (Slovenien): tidtabellen tar SŽ:s stationskoder = UIC utan landsprefix 79 (Ljubljana 7942300 -> 42300) och datum.
+  // Sidan stoppades av Cloudflares robotkontroll i testet 13 dec 2026; om den visar pris är okänt.
+  sz: p => { const c = s => (s.uic && String(s.uic).startsWith("79")) ? String(s.uic).slice(2) : null; const a=c(p.sf), b=c(p.st);
+          return (a&&b) ? `https://potniski.sz.si/en/timetable-results/?action=timetables_search&current-language=en&departure-date=${p.t.date.split("-").reverse().join(".")}&entry-station=${a}&exit-station=${b}` : null; },
+  // ŽPCG (Montenegro, även Bar–Belgrad): tidtabell med stationsnamn och datum, köpknapp per tåg till tickets-zpcg.me (testat 13 dec 2026).
+  georail: p => { const a=GR_CODES[kaukId(p.from.stopId)], b=GR_CODES[kaukId(p.to.stopId)];
+    return (a&&b) ? "https://gr.com.ge/en/search?" + new URLSearchParams({startStationCode:a, endStationCode:b, departureDateFrom:p.t.date, standard_passengers:"1", child_passengers:"0", disabled_passengers:"0"}) : null; },
+  scr: p => { const a=SCR_IDS[kaukId(p.from.stopId)], b=SCR_IDS[kaukId(p.to.stopId)], lo=Date.parse(p.t.date+"T00:00:00+04:00");
+    return (a&&b) ? `https://pass.railway.am/search?startStation=${a}&endStation=${b}&lowDate=${lo}&highDate=${lo+864e5-1}` : null; },
+  zpcg: p => "https://www.zpcg.me/me/red-voznje?" + new URLSearchParams({od:p.from.name, do:p.to.name, datum:p.t.date}).toString(),
+  // Irish Rail: reseplaneraren (HAFAS) tar stationsnamn och datum i adressen och visar pris per avgång (Low/Medium/Full/First),
+  // även för Enterprise Dublin–Belfast. Tiden ignoreras. Testat 13 dec 2026: Dublin Heuston–Cork från €21.49, Connolly–Belfast från €13.99.
+  irishrail: p => "https://journeyplanner.irishrail.ie/?" + new URLSearchParams({S:p.from.name, Z:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time, timesel:"depart", start:"1"}).toString().replace(/\+/g,"%20"),
+  // National Rail (Storbritannien): CRS-koder, datum och tid i adressen; visar pris per avgång för alla brittiska bolag
+  // (testat 13 dec 2026: London Kings Cross–Edinburgh 20 dec, Standard från £90.90, First från £181.00).
+  nre: p => (p.sf.crs&&p.st.crs) ? `https://www.nationalrail.co.uk/journey-planner/?type=single&origin=${p.sf.crs}&destination=${p.st.crs}&leavingType=departing&leavingDate=${p.t.date.slice(8,10)}${p.t.date.slice(5,7)}${p.t.date.slice(2,4)}&leavingHour=${p.t.time.slice(0,2)}&leavingMin=${p.t.time.slice(3,5)}&adults=1&extraTime=0#O` : null,
+  // Hellenic Train: handoff-adressen som hellenictrain.gr:s sökformulär använder; namn, datum (dd-mm-åååå) och timme.
+  // Visar pris direkt (testat 13 dec 2026: Athens–Thessaloniki 20 dec, € 43,00).
+  hellenic: p => { const a=htLabel(p.from,p.sf), b=htLabel(p.to,p.st); return (a&&b) ? "https://newtickets.hellenictrain.gr/Channels.HellenicTrainWeb/website/auth/handoff?" + new URLSearchParams({action:"searchTickets", lang:"en", noOfAdults:"1", noOfChildren:"0", departureStation:a, arrivalStation:b, departureDate:p.t.date.split("-").reverse().join("-"), departureTime:p.t.time.slice(0,2)}).toString() : null; },
+  vy: p => (nsr(p.from.stopId)&&nsr(p.to.stopId)) ? "https://www.vy.no/se-reiseforslag?" + new URLSearchParams({fromDateTime:new Date(new Date(p.start).getTime()-10*60000).toISOString(),
+          from:p.from.name, fromExternalId:"NSR:"+nsr(p.from.stopId), fromPosition:`${p.from.lat},${p.from.lon}`,
+          to:p.to.name, toExternalId:"NSR:"+nsr(p.to.stopId), toPosition:`${p.to.lat},${p.to.lon}`, includeModes:"train"}).toString() : null,
+};
+// Vem som visar priset: först bolaget, sedan land. DB säljer även många gränsöverskridande tåg (DSB, ÖBB, SNCF mot Tyskland).
+function sellerFor(p){
+  const op=p.op, cs=[p.sf.c,p.st.c];
+  const both = c => cs.every(x=>x===c), any = c => cs.includes(c);
+  if(/^SJ\b/i.test(op)) return {seller:"SJ", url:LINK.sj(p)};
+  if(/^VR\b|VR Snabbtåg/i.test(op) && (any("FI") || vrCode(p.from.stopId))){ const u=LINK.vrfi(p); if(u) return {seller:"VR Finland", url:u}; return {seller:"VR Finland", url:"https://www.vr.fi/en", note:t("n_noprefill")}; }
+  if(/^VR\b|VR Snabbtåg/i.test(op)) return {seller:"VR", url:"https://vrresa.se/boka-resa", note:t("n_noprefill")};
+  if(/LTG/i.test(op)){ const u=LINK.ltg(p); if(u) return {seller:"LTG Link", url:u}; }
+  // CP:s nya sajt sparar sökningen i webbläsaren, inte i adressen; varken SBB eller Trainline visar CP-priser (testat 13 dec 2026).
+  if(/Comboios de Portugal|^CP\b/i.test(op)) return {seller:"CP", url:"https://www.cp.pt/en", note:t("n_noprefill")};
+  if(/Elron/i.test(op)) return {seller:"Elron", url:"https://elron.ee/en", note:t("n_noprefill")};
+  if(/CFR/i.test(op) || (both("RO") && !/ferotrafic|TFI|regio|astra|softrans/i.test(op))) return {seller:"CFR Călători", url:LINK.cfr(p), note:t("n_cfr")};
+  if(/Ferotrafic|\bTFI\b/i.test(op)) return {seller:"Ferotrafic", url:LINK.tfi(p), note:t("n_ferotrafic")};
+  if(/Calea Ferat|\bCFM\b/i.test(op)) return {seller:"CFM", url:null, note:t("n_cfm")};
+  if(/БДЖ|BDZ|BDŽ/i.test(op)){ const u=LINK.bdz(p); return {seller:"BDŽ", url:u||"https://bileti.bdz.bg/", note:t(u?"n_bdz":"n_noprefill")}; }
+  if(both("GB") && !/eurostar/i.test(op)){ const u=LINK.nre(p); if(u) return {seller:"National Rail", url:u, note:t("n_nre")}; }
+  if(/Iarnród|Irish Rail/i.test(op)) return {seller:"Irish Rail", url:LINK.irishrail(p), note:t("n_pickDep")};
+  // Ukraina: Transitous anger ofta PKP Intercity eller MÁV även för tåg inom Ukraina (t.ex. Kyiv–Kharkiv), så landet avgör.
+  // booking.uz.gov.ua visade Cloudflares robotkontroll och app.uz.gov.ua hänvisar till appen (testat 13 dec 2026).
+  if(both("UA") || /Ukrzaliznyts|Укрзалізниц/i.test(op)) return {seller:"Ukrzaliznytsia", url:"https://booking.uz.gov.ua/en/", note:t("n_uz")};
+  if(/Hellenic Train/i.test(op)){ const u=LINK.hellenic(p); return {seller:"Hellenic Train", url:u||"https://www.hellenictrain.gr/en/", note:u?null:t("n_noprefill")}; }
+  if(/TCDD/i.test(op)) return {seller:"TCDD", url:"https://ebilet.tcddtasimacilik.gov.tr/", note:t("n_noprefill")};
+  // Balkan (testat 13 dec 2026)
+  if(/SŽ|Slovenske železnice|Potniški promet/i.test(op)){ const u=LINK.sz(p); return {seller:"SŽ", url:u||"https://potniski.sz.si/en/", note:t(u?"n_sz":"n_noprefill")}; }
+  if(/HŽ|HZ Putnički|Putnički prijevoz/i.test(op)) return {seller:"HŽ", url:"https://prodaja.hzpp.hr/", note:t("n_noprefill")};
+  if(/Crne Gore|ZPCG|ŽPCG/i.test(op)) return {seller:"ŽPCG", url:LINK.zpcg(p), note:t("n_zpcg")};
+  if(/Željeznice FBiH|ŽFBiH|ZFBiH/i.test(op)) return {seller:"ŽFBiH", url:"https://www.zfbh.ba/", note:t("n_zfbih")};
+  if(/Македонски Железници|Makedonski|MŽ Transport|mzt/i.test(op)) return {seller:"MŽT", url:"https://mzt.mk/%d1%86%d0%b5%d0%bd%d0%b8-%d0%bf%d0%be-%d1%80%d0%b5%d0%bb%d0%b0%d1%86%d0%b8%d0%b8/", note:t("n_mzt")};
+  if(/Trainkos/i.test(op)) return {seller:"Trainkos", url:"https://trainkos.com/orari", note:t("n_trainkos")};
+  // Kaukasus (testat 13 dec 2026). Georgian Railway säljer inrikes Georgien och nattåget Tbilisi–Jerevan (båda riktningarna).
+  if(/Georgian Railway/i.test(op) || both("GE") || (any("GE") && any("AM"))){ const u=LINK.georail(p); return {seller:"Georgian Railway", url:u||"https://gr.com.ge/en", note:t(u?"n_filledPrice":"n_noprefill")}; }
+  if(/South Caucasus Railway/i.test(op) && both("AM")){ const u=LINK.scr(p); return {seller:"South Caucasus Railway", url:u||"https://pass.railway.am/", note:t(u?"n_scr":"n_noprefill")}; }
+  if(/South Caucasus Railway/i.test(op)) return {seller:"South Caucasus Railway", url:"https://ticket.railway.am/en", note:t("n_noprefill")};
+  if(/Azerbaijan Railways|ADY/i.test(op)) return {seller:"ADY", url:"https://ticket.ady.az/en", note:t("n_robot")};
+  // Liechtenstein: SBB säljer och visar pris (Schaan-Vaduz–Zürich HB från CHF 26,20, –Feldkirch från CHF 5,00, testat 13 dec 2026).
+  if(any("LI")){ const u=LINK.sbb(p); if(u) return {seller:SBB_NAME, url:u}; }
+  if(/eurostar/i.test(op)) return {seller:"Eurostar", url:LINK.eurostar(p)};
+  if(/SBB|Schweizerische Bundesbahnen/i.test(op) || both("CH")) return {seller:SBB_NAME, url:LINK.sbb(p)};
+  if(any("CH") && !any("DE")) return {seller:SBB_NAME, url:LINK.sbb(p), note:t("n_sbbIntl",{op:latinTxt(op)})};
+  if(both("NO") || (/^Vy\b/i.test(op) && any("NO"))) return {seller:"Vy", url:LINK.vy(p)};
+  if(both("SE") && !/snälltåget/i.test(op)) return {seller:"SJ", url:LINK.sj(p), note:t("n_sj")};
+  if(/Renfe|RENFE/.test(op) && !/Cercan/i.test(op)) { const u=LINK.renfe(p); if(u) return {seller:"Renfe", url:u}; }
+  if(/SNCF/i.test(op) && !any("DE") || (both("FR") && !/ouigo|eurostar|trenitalia|renfe/i.test(op)))
+    return {seller:"SNCF Connect", url:LINK.sncf(p), note:t("n_sncf")};
+  if(both("NL") && !/international|eurostar/i.test(op)) return {seller:"NS", url:LINK.ns(p)};
+  if(both("DK") && !/öresund|oresund/i.test(op)) return {seller:"DSB via Rejseplanen", url:LINK.rejseplanen(p), note:t("n_rejseplanen")};
+  if(/SNCB|NMBS/i.test(op) || both("BE")) return {seller:"SNCB", url:"https://www.belgiantrain.be/", note:t("n_noprefill")};
+  // Trenitalias egen sökning går inte att länka till; SBB visar pris för Frecciarossa/-argento/-bianca inom Italien, men inte för regionaltåg (testat 13 dec 2026).
+  if((/Trenitalia/i.test(op) || both("IT")) && !/Italo|NTV/i.test(op) && p.allHs && both("IT")){ const u=LINK.sbb(p); if(u) return {seller:SBB_NAME, url:u, note:t("n_sbbFreccia")}; }
+  if(/Trenitalia/i.test(op) || (both("IT") && !/Italo|NTV/i.test(op))) return {seller:"Trenitalia", url:"https://www.trenitalia.com/", note:t("n_noprefill")};
+  if(!any("DE")){
+    if(both("PL") || (/PKP|Intercity/i.test(op) && any("PL"))){ const u=LINK.pkp(p); if(u) return {seller:"PKP Intercity", url:u}; }
+    if(any("HU")){ const u=LINK.mav(p); if(u) return {seller:"MÁV", url:u, note:t("n_mav")}; }
+    if(any("CZ") && cs.every(c=>c==="CZ"||c==="SK")) return {seller:"IDOS", url:LINK.idos(p), note:t("n_idos")};
+    if(both("SK")) return {seller:"ZSSK via cp.sk", url:LINK.cpsk(p), note:t("n_cpsk")};
+    if(both("AT")){ const u=LINK.sbb(p); if(u) return {seller:SBB_NAME, url:u, note:t("n_sbbAT")}; }
+    if(any("AT")) return {seller:"DB (bahn.de)", url:LINK.db(p), note:t("n_dbAT")};
+  }
+  if(/^DB\b|DB Fernverkehr|DB Regio/i.test(op) || both("DE") || (any("DE") && /DSB|Österreichische|ÖBB|SNCF|NS\b|Nederlandse Spoorwegen|SNCB|PKP|České/i.test(op)))
+    return {seller:"DB (bahn.de)", url:LINK.db(p), note: both("DE")||/^DB/i.test(op) ? null : t("n_dbAlso",{op:latinTxt(op)})};
+  return null;
+}
+// Bolagens webbplatser när Transitous inte har någon adress eller när länken inte kan fyllas i.
+const SITES = [[/SNCF/i,"https://www.sncf-connect.com/"],[/European Sleeper/i,"https://www.europeansleeper.eu/"],[/Österreichische|ÖBB/i,"https://www.oebb.at/"],
+  [/Snälltåget/i,"https://www.snalltaget.se/"],[/Trenitalia/i,"https://www.trenitalia.com/"],[/Italo|NTV/i,"https://www.italotreno.com/"],[/NS International/i,"https://www.nsinternational.com/"],[/^NS$|Nederlandse Spoorwegen/i,"https://www.ns.nl/"],
+  [/SNCB|NMBS/i,"https://www.belgiantrain.be/"],[/PKP|Intercity/i,"https://www.intercity.pl/"],[/České|ČD/i,"https://www.cd.cz/"],[/^DSB/i,"https://www.dsb.dk/"],[/Renfe/i,"https://www.renfe.com/"],[/Iryo/i,"https://iryo.eu/"],[/Ouigo/i,"https://www.ouigo.com/"]];
+// Delar upp resan i biljettdelar: tåg i följd hos samma bolag blir en del.
+// Lokaltrafik (RER, tunnelbana, spårvagn, pendeltåg) har fasta priser och köps på plats, så den får en informationsrad i stället för prissökning.
+function localInfo(p){
+  const line = [...new Set(p.lines)].join(", ");
+  const paris = km(p.from.lat,p.from.lon,48.857,2.352) < 60;
+  if(paris) return {local:true, op:p.op, line, from:p.from.name, to:p.to.name, seller:"Île-de-France Mobilités", url:"https://www.iledefrance-mobilites.fr/",
+    note:t("n_localParis")};
+  return {local:true, op:p.op, line, from:p.from.name, to:p.to.name, seller:latinTxt(p.op, p.from), url:p.agencyUrl||null,
+    note:t("n_local")};
+}
+// bahn.de visar pris direkt (inte "Determine price") för genomgående resor till och från Tyskland. Testat 13 dec 2026:
+//   pris direkt: Stockholm–München (SJ + Snälltåget + ICE), Hamburg–Wien (ICE + ÖBB Railjet), Hamburg–Paris Est, Köln–London (Eurostar)
+//   inget pris direkt: Hamburg–Lyon och Linköping–Lyon (fortsättning inom Frankrike efter gränståget)
+// Följder av sådana delar slås ihop till ett köp hos bahn.de, enligt principen om så få köp som möjligt.
+const DB_ZONE = ["DE","AT","CH","NL","BE","LU","FR","DK","SE","PL","CZ","GB"];
+function dbCoverable(p){
+  const [a,b] = [p.sf.c, p.st.c];
+  if(!a || !b || !DB_ZONE.includes(a) || !DB_ZONE.includes(b)) return false;
+  if(a==="DE" || b==="DE" || /eurostar/i.test(p.op)) return true;
+  if(a===b) return a==="SE" || a==="DK";        // inrikes före/efter Tyskland: bara Sverige och Danmark är testade
+  return a!=="FR" && b!=="FR";                  // gränståg utan Tyskland, men inte vidare in i Frankrike
+}
+function priceParts(a){
+  const parts=[];
+  a.legs.forEach(l=>{
+    const op = /eurostar/i.test(l.routeShortName||l.displayName||"") ? "Eurostar" : (l.agencyName||t("unknownOp"));   // Transitous listar vissa Eurostar-tåg under "NS International"
+    const local=isLocalLeg(l), last=parts[parts.length-1];
+    const line = [l.mode==="SUBWAY"?t("metro"):l.mode==="TRAM"?t("tram"):"", l.routeShortName||l.displayName||""].join(" ").trim();
+    const hs = l.mode==="HIGHSPEED_RAIL" || /^(FR|FA|FB|Frecci)/i.test(l.routeShortName||l.displayName||"");
+    if(last && last.op===op && last.local===local){ last.to=l.to; last.lines.push(line); last.allHs = last.allHs && hs; return; }
+    parts.push({op, from:l.from, to:l.to, start:l.startTime, t:localDT(l.startTime,l.from.tz), local, lines:[line], agencyUrl:l.agencyUrl, allHs:hs});
+  });
+  parts.forEach(p=>{ if(!p.local){ p.sf=stationAt(p.from); p.st=stationAt(p.to); } });
+  // Inom Storbritannien gäller en biljett hela resan oavsett bolag, så följande brittiska tågdelar blir ett köp hos National Rail.
+  const isGB = p => !p.local && p.sf.c==="GB" && p.st.c==="GB" && !/eurostar/i.test(p.op);
+  for(let k=parts.length-1; k>0; k--){
+    const a=parts[k-1], b=parts[k];
+    if(isGB(a) && isGB(b)){ a.to=b.to; a.st=b.st; a.op=a.op===b.op?a.op:`${a.op} + ${b.op}`; a.lines.push(...b.lines); a.allHs=a.allHs&&b.allHs; parts.splice(k,1); }
+  }
+  // Delar som rör Liechtenstein och säljs av SBB slås ihop med intilliggande SBB-delar till ett köp (t.ex. Schaan-Vaduz–Buchs–Zürich).
+  const sbbSeller = p => !p.local && (sellerFor(p)||{}).seller===SBB_NAME;
+  for(let k=parts.length-1; k>0; k--){
+    const a=parts[k-1], b=parts[k];
+    if([a.sf,a.st,b.sf,b.st].some(x=>x&&x.c==="LI") && sbbSeller(a) && sbbSeller(b)){
+      const m={...a, to:b.to, st:b.st, op:a.op===b.op?a.op:`${a.op} + ${b.op}`, lines:[...a.lines,...b.lines], allHs:a.allHs&&b.allHs};
+      if(sbbSeller(m)){ parts.splice(k-1,2,m); }
+    }
+  }
+  const single = p => {
+    const s=sellerFor(p);
+    const out={op:p.op, from:p.from.name, to:p.to.name, c:p.sf&&p.sf.c};
+    if(s && (s.url || (s.url===null && s.note))) return {...out, ...s};   // url:null + note = medvetet ingen länk (t.ex. CFM)
+    const site = (SITES.find(([re])=>re.test(p.op))||[])[1] || p.agencyUrl;
+    return {...out, seller:latinTxt(p.op, p.from), url:site||null, note:site?t("n_site"):null};
+  };
+  const out=[];
+  for(let k=0;k<parts.length;){
+    const p=parts[k];
+    if(p.local){ out.push(localInfo(p)); k++; continue; }
+    // längsta följd av delar som bahn.de troligen säljer, med minst en del som rör Tyskland
+    let e=k; while(e<parts.length && !parts[e].local && dbCoverable(parts[e])) e++;
+    // bahn.de behöver DB:s stationsnummer i båda ändar; delar utan nummer (station saknas i Trainlines data) köps separat
+    while(e>k && !parts[e-1].st.eva) e--;
+    let s0=k; while(s0<e && !parts[s0].sf.eva) s0++;
+    for(; k<s0; k++) out.push(single(parts[k]));
+    const run=parts.slice(k,e);
+    if(run.length>=2 && run.some(r=>r.sf.c==="DE"||r.st.c==="DE")){
+      const m={op:[...new Set(run.map(r=>r.op))].join(" + "), from:run[0].from, to:run[run.length-1].to, sf:run[0].sf, st:run[run.length-1].st, t:run[0].t, start:run[0].start};
+      out.push({op:m.op, from:m.from.name, to:m.to.name, seller:"DB (bahn.de)", url:LINK.db(m), merged:run.length,
+        note:t("n_merged",{n:run.length}),
+        alts: run.map(single)});
+      k=e; continue;
+    }
+    if(k<parts.length){ out.push(parts[k].local ? localInfo(parts[k]) : single(parts[k])); k++; }
+  }
+  return out;
+}
+
+// ---------- Interrail för riktiga resor ----------
+// Passpriser: ordinarie 2026 från interrail.com (PASSES ovan). Resdagar och platskrav räknas ur resplanen.
+// Platsavgifter per tåg finns inte i appen, så de visas som "tillkommer" – aldrig som påhittade belopp.
+const IR_URL = "https://www.interrail.com/en/interrail-passes/global-pass";
+const IR_RES_URL = "https://www.interrail.com/en/plan-your-trip/reservations";
+// Länder med tåg i appen där Interrail inte gäller (Interrails 33 länder, kontrollerat 13 dec 2026).
+const IR_OUT = {UA:"Ukraina", MD:"Moldavien", GE:"Georgien", AM:"Armenien", AZ:"Azerbajdzjan", BY:"Belarus", RU:"Ryssland"};
+const isNight = l => l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19);
+const shortName = n => n.replace(/\s+(Centralstation|Centraal|Central|stasjon|Hauptbahnhof|Hbf|C)$/i,"").replace(/^Estación de tren\s+/i,"").trim();
+function liveInterrail(a){
+  if(a._ir) return a._ir;
+  const legs = a.legs.filter(l=>!isLocalLeg(l));
+  // Interrail: ett nattåg som avgår efter 19:00 räknas bara på ankomstdagen; övriga tåg räknas på avgångsdagen.
+  const days = new Set(legs.map(l=> isNight(l) && hourIn(l.startTime,l.from.tz)>=19 ? dayKey(l.endTime,l.to.tz) : dayKey(l.startTime,l.from.tz)));
+  const res = [];
+  const segs = legs.map(l=>{
+    const x=stationAt(l.from).c, y=stationAt(l.to).c, op=(l.agencyName||"")+(/eurostar/i.test(l.routeShortName||l.displayName||"")?" Eurostar":"");
+    const name = `${[l.displayName||l.routeShortName, op].filter(Boolean).join(" · ")}: ${shortName(l.from.name)}–${shortName(l.to.name)}`;
+    // Interrail: "för nattåg och de flesta höghastighetståg är platsbiljett obligatorisk", ofta i Frankrike, Italien och Spanien.
+    if(isNight(l)) res.push({name, need:"req", why:t("whyNight")});
+    else if(/eurostar/i.test(op)) res.push({name, need:"req", why:"Eurostar"});
+    else if(l.mode==="HIGHSPEED_RAIL" && [x,y].some(c=>["FR","IT","ES"].includes(c))) res.push({name, need:"req", why:t("whyHs3")});
+    else if(l.mode==="HIGHSPEED_RAIL" && ![x,y].every(c=>["DE","AT","CH","NL","BE","DK","LU"].includes(c))) res.push({name, need:"may", why:t("whyHs")});
+    return [x||"?", y||"?", `${shortName(l.from.name)}–${shortName(l.to.name)}`];
+  });
+  const n = days.size, pass = PASSES.find(p=>p.days>=n) || null;
+  const calc = pass ? interrailFor({interrail:{travelDays:n, reservations:[]}}) : null;
+  const outside = [...new Set(segs.flatMap(([x,y])=>[x,y]).filter(c=>IR_OUT[c]).map(c=>regionName(c)))];
+  return a._ir = {days:[...days].sort(), n, pass, calc, res, need:res.filter(r=>r.need==="req").length, segs, outside};
+}
+// Resultatkortet visar Interrail bara för den som reser med pass, och då det som skiljer alternativen åt:
+// om passet gäller, hur många resdagar som går åt och om platsbiljett krävs.
+function irCardLine(a){
+  const ir = liveInterrail(a);
+  if(ir.outside.length) return `🎫 ${t("irNotValid",{list:listFmt(ir.outside)})}`;
+  const days = t("travelDaysN",{n:ir.n});
+  if(ir.need) return `🎫 ${days} · ${t("resReqOn",{n:ir.need, why:[...new Set(ir.res.filter(r=>r.need==="req").map(r=>r.why))].join(", ")})}`;
+  if(ir.res.length) return `🎫 ${days} · ${t("resMayOn",{n:ir.res.length})}`;
+  return `🎫 ${days} · ${t("inPass")}`;
+}
+
+// "Fyll i priset du såg": användarens egna, riktiga priser per biljettdel (bara i minnet, för den här sessionen).
+// När man kommer tillbaka från en säljarsajt markeras och fokuseras rutan för det köp man öppnade.
+// Förvald valuta i prisrutan: den valuta säljarens sajt visar, annars landets valuta.
+const SEEN_CUR = [[/^VR Finland/,"EUR"],[/^SJ|^VR/,"SEK"],[/^Vy/,"NOK"],[/SBB/,"CHF"],[/Eurostar/,"GBP"],[/DSB|Rejseplanen/,"DKK"],[/PKP/,"PLN"],
+  [/National Rail/,"GBP"],[/MÁV/,"HUF"],[/IDOS|ČD|RegioJet/,"CZK"],[/CFR|Ferotrafic/,"RON"],[/TCDD/,"TRY"],[/Georgian Railway/,"GEL"],
+  [/South Caucasus/,"AMD"],[/Ukrzaliznytsia/,"UAH"],[/MŽT/,"MKD"],[/ŽFBiH/,"BAM"],[/CFM/,"MDL"],[/ADY/,"AZN"]];
+const COUNTRY_CUR = {SE:"SEK",NO:"NOK",DK:"DKK",GB:"GBP",CH:"CHF",LI:"CHF",PL:"PLN",CZ:"CZK",HU:"HUF",RO:"RON",TR:"TRY",IS:"ISK",
+  GE:"GEL",AM:"AMD",UA:"UAH",RS:"RSD",MK:"MKD",BA:"BAM",MD:"MDL",AZ:"AZN",AL:"ALL"};
+const defaultCur = p => (SEEN_CUR.find(([re])=>re.test(p.seller||""))||[])[1] || COUNTRY_CUR[p.c] || "EUR";
+const seenFor = a => (state.seen = state.seen || {}, state.seen[a.key] = state.seen[a.key] || {});
+function seenInput(a, p, idx){
+  const s = seenFor(a)[idx] || {amount:"", cur:defaultCur(p)};
+  return `<div class="seen"><label>${t("seenLabel")} <input type="number" min="0" step="0.01" inputmode="decimal" data-seen="${idx}" value="${s.amount}" aria-label="${t("seenAria",{from:p.from,to:p.to})}"></label>
+    <select data-seencur="${idx}" aria-label="${t("currency")}">${SEEN_CURS.map(c=>`<option ${c===s.cur?'selected':''}>${c}</option>`).join("")}</select></div>`;
+}
+// ---------- Prislistan: användarens egna priser per köp, summerade i användarens valuta ----------
+function priceSum(a, parts){
+  const seen = seenFor(a), buy = parts.map((p,i)=>[p,i]).filter(([p])=>!p.local);
+  const rows = buy.map(([p,i])=>({p, i, m: seen[i] && seen[i].amount>0 ? seen[i] : null}));
+  const filled = rows.filter(r=>r.m), fresh = ratesFresh();
+  const conv = filled.filter(r=>fresh && toEUR(r.m)!=null), noRate = filled.filter(r=>!fresh || toEUR(r.m)==null);
+  return {rows, filled, conv, noRate, all: filled.length===rows.length && rows.length>0,
+    eur: conv.reduce((s,r)=>s+toEUR(r.m),0), complete: filled.length===rows.length && rows.length>0 && !noRate.length};
+}
+function priceListHTML(a, parts){
+  const ps = priceSum(a, parts), cur = state.currency;
+  if(!ps.rows.length) return "";
+  const byCur = {}; ps.filled.forEach(r=>{ byCur[r.m.cur] = (byCur[r.m.cur]||0) + r.m.amount; });
+  const rows = ps.rows.map(r=>{
+    const right = !r.m ? `<span class="orig">${t("notFilled")}</span>`
+      : (ratesFresh() && toEUR(r.m)!=null && r.m.cur!==cur) ? `≈ ${fmt(fromEUR(toEUR(r.m),cur),cur)} <span class="orig">(${fmtExact(r.m.amount,r.m.cur)})</span>`
+      : fmtExact(r.m.amount, r.m.cur);
+    return `<li data-goto="${r.i}" style="cursor:pointer"><span>${r.p.from} → ${r.p.to}<br><span class="orig">${r.p.seller||latinTxt(r.p.op)}</span></span><span style="text-align:end">${right}</span></li>`;
+  }).join("");
+  const label = t(ps.complete ? "total" : "soFar");
+  const total = ps.conv.length ? `≈ ${fmt(fromEUR(ps.eur,cur),cur)}` : "–";
+  const reasons = [...[...new Set(ps.noRate.map(r=>r.m.cur))].map(c=>!RATES[c]?t("noRate",{cur:curName(c)}):t("oldRate",{cur:c, date:rateDate(c)})), ...(!ratesFresh()?[t("oldRate",{cur, date:rateDate(cur)})]:[])];
+  const extra = ps.noRate.length ? `<p class="why">${t("notConv",{amounts:listFmt(Object.entries(ps.noRate.reduce((o,r)=>(o[r.m.cur]=(o[r.m.cur]||0)+r.m.amount,o),{})).map(([c,v])=>fmtExact(v,c))), reasons:reasons.join("; ")})}</p>` : "";;
+  const curs = Object.keys(byCur);
+  const mix = curs.length>1 ? `<p class="why">${t("mixCur",{n:curs.length, list:curs.map(c=>t("buysIn",{n:ps.filled.filter(r=>r.m.cur===c).length, cur:c})).join(", ")})}</p>` : "";
+  return `<h4>🧾 ${t("plTitle")}</h4>
+    <p class="why">${t("plWhy",{cur:`${curName(cur)} (${cur})`})}</p>
+    <ul class="irlist">${rows}</ul>
+    <div class="cmp" style="grid-template-columns:1fr"><div class="${ps.complete?'win':''}"><small>${label}, ${t("xOfYBuys",{a:ps.filled.length, b:ps.rows.length})}</small><div class="price">${total}</div></div></div>
+    ${extra}${mix}
+    ${ps.conv.some(r=>r.m.cur!==cur)?`<p class="why">${t("convWith",{list:[...new Set([...ps.conv.map(r=>r.m.cur), cur].filter(c=>c!=="EUR").map(c=>`${rateSrc(c)}${rateDate(c)==="fast"?"":" "+rateDate(c)}`))].join("; ")})}</p>`:""}`;
+}
+function irBoxHTML(a, parts){
+  const ir = liveInterrail(a), cur = state.currency;
+  if(ir.outside.length) return `<h4>🎫 Interrail</h4><div class="verdict">${t("irNotValidBox",{list:listFmt(ir.outside)})}</div>`;
+  const ps = priceSum(a, parts), buy = ps.rows, filled = ps.filled;
+  const ticketsEUR = ps.eur;
+  const all = ps.complete;
+  const passEUR = ir.calc ? ir.calc.passEUR : null;
+  let verdict, win=null;
+  if(!ir.pass) verdict = t("vLong",{n:ir.n});
+  else if(ps.all && ps.noRate.length) verdict = t("vNoRate",{list:listFmt([...new Set(ps.noRate.map(r=>r.m.cur))])});
+  else if(!all) verdict = t("vFill",{a:filled.length, b:buy.length});
+  else if(ticketsEUR <= passEUR*0.95){ verdict = t("vTix"); win="tix"; }
+  else if(passEUR < ticketsEUR*0.95){
+    const diff = fmt(fromEUR(ticketsEUR-passEUR,cur),cur);
+    verdict = ir.res.length
+      ? t("vIrRes",{diff, res: ir.need ? t("resReqN",{n:ir.need}) : t("resMayN",{n:ir.res.length})})
+      : t("vIr",{diff});
+    win = "ir";
+  } else verdict = t("vEqual");
+  const c = ir.calc;
+  return `<h4>🎫 ${t("cmpTitle")}</h4>
+    <div class="cmp">
+      <div class="${win==='tix'?'win':''}"><small>${t("regTix")}</small><div class="price">${ps.conv.length?`≈ ${fmt(fromEUR(ticketsEUR,cur),cur)}`:'–'}</div><small>${all?t("yourPrices",{n:buy.length}):t("pricesFilled",{a:filled.length, b:buy.length})}</small></div>
+      <div class="${win==='ir'?'win':''}"><small>${t("irCls",{cls:clsTxt()})}</small><div class="price">${c?`≈ ${fmt(fromEUR(passEUR,cur),cur)}`:'–'}</div><small>${ir.pass&&ir.pass.days>ir.n?t("passFor",{p:ir.pass.days, n:ir.n}):t("travelDaysN",{n:ir.n})}${ir.res.length?` ${t("resFee",{n:ir.res.length})}`:''}</small></div>
+    </div>
+    <div class="verdict">${verdict}</div>
+    <details style="background:var(--phone)" ${state.openIR?'open':''} id="irDetails"><summary>${t("howCalc")}</summary>
+      ${c?`<ul class="irlist"><li><span><strong>${ir.pass.label}</strong></span><span></span></li>
+        ${Object.entries(c.lines).map(([k,l])=>`<li><span>${l.n} × ${IR_NAMES[k]}${l.eur===0?` <span class="orig">(${t("free")})</span>`:''}</span><span>${l.eur?priceHTML({amount:l.eur,cur:"EUR"}):'0'}</span></li>`).join("")}</ul>`:''}
+      <p><strong>${t("travelDays")}:</strong> ${ir.days.map(d=>dayLabel(d+"T12:00:00Z")).join(", ")}. ${t("nightRule")}${c&&c.leftover>0?` ${t("leftover",{n:c.leftover})}`:''}</p>
+      ${ir.res.length?`<p><strong>${t("resTitle")}:</strong></p><ul class="irlist">${ir.res.map(r=>`<li><span>${r.name}</span><span class="orig">${t(r.need==="req"?"required":"mayRequired")} (${r.why})</span></li>`).join("")}</ul>
+        <p>${t("resFeeTxt",{fee:IR_BOOKING_FEE})}</p>`:`<p>${t("noRes")}</p>`}
+      ${c&&c.extraChildPasses?`<p>${t("childPasses",{n:c.extraChildPasses})}</p>`:''}
+      ${c&&c.noAdult?`<p>${t("noAdult")}</p>`:''}
+      <p>${homeRuleHTML({interrail:{segs:ir.segs}})}</p>
+      <p>${t("passNote")}</p>
+    </details>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <a class="btn" style="flex:1;text-align:center;text-decoration:none" href="${IR_URL}" target="_blank" rel="noopener">${t("buyPass")} ›</a>
+      ${ir.res.length?`<a class="btn secondary" style="flex:1;text-align:center;text-decoration:none" href="${IR_RES_URL}" target="_blank" rel="noopener">${t("resLink")} ›</a>`:''}
+    </div>`;
+}
+
+function focusSeen(i, ask){
+  const inp = document.querySelector(`[data-seen="${i}"]`); if(!inp) return;
+  document.querySelectorAll(".seenask").forEach(x=>x.hidden=true);
+  if(ask){ const q=$("ask"+i); if(q) q.hidden=false; }
+  inp.scrollIntoView({block:"center"}); inp.focus({preventScroll:true});
+}
+// Tillbaka från säljarens sajt (ny flik): fråga efter priset för just det köpet.
+const backFromSeller = ()=>{ if(document.visibilityState==="visible" && state.pendingBuy!=null && state.screen==="live"){ const i=state.pendingBuy; state.pendingBuy=null; setTimeout(()=>focusSeen(i, true), 50); } };
+document.addEventListener("visibilitychange", backFromSeller);
+window.addEventListener("focus", backFromSeller);
+function renderLiveDetail(){
+  const a = state.liveIt;
+  $("title").textContent = `${a.first.from.name} → ${a.last.to.name}`;
+  let html = `<div class="chips" style="margin-top:0"><span class="chip">${durTxt(a.minutes)}</span><span class="chip">${a.changes.length ? t("changesN",{n:a.changes.length}) : t("direct")}</span>${a.nightTrain?`<span class="chip night">🌙 ${t("nightTrain")}</span>`:''}${a.stationNight?`<span class="chip warn">${t("stationNight")}</span>`:''}</div>`;
+  let day = null;
+  a.legs.forEach((l,i)=>{
+    const d = dayKey(l.startTime,l.from.tz);
+    if(d!==day){ if(day) html += `</div>`; day=d; html += `<div class="day">${dayLabel(l.startTime,l.from.tz)}</div><div class="tl">`; }
+    if(i>0){
+      const c = a.changes[i-1];
+      const where = c.same ? t("changeAt",{at:c.at}) : `${t("changeTo",{at:c.at})}${c.walk?`, ${t("walk",{n:Math.round(c.walk)})}`:''}`;
+      const cls = c.nightWait||c.shortX ? 'warn' : '';
+      const note = c.nightWait ? ` · ${t("nightWait")}` : c.shortX ? ` · ${t("shortXNote")}` : '';
+      html += `<div class="stop ${cls}">${where} · ${durTxt(c.wait)}${note}</div>`;
+    }
+    const night = l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19);
+    const train = [l.displayName||l.routeShortName||l.tripShortName, latinTxt(l.agencyName, l.from)].filter(Boolean).join(" · ");
+    html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div></div>`;
+  });
+  html += `</div>`;
+  const parts = priceParts(a);
+  html += `<div class="block" id="tix" style="margin-top:14px"><h4>${t("tixTitle")}</h4>
+    <p class="why">${t("tixWhy")}</p>
+    ${parts.map((p,idx)=> p.local
+      ? `<div class="stop" style="margin:10px 0"><div><strong>🚇 ${p.line?p.line+": ":""}${p.from} → ${p.to}</strong></div><div style="margin-top:2px">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent)">${p.seller} ›</a>`:""}</div></div>`
+      : `<div style="margin:10px 0"><div style="font-size:13px"><strong>${p.from} → ${p.to}</strong> <span class="orig">${latinTxt(p.op)}</span></div>
+      ${p.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:6px" href="${p.url}" target="_blank" rel="noopener" data-buy="${idx}">${t("seeAt",{seller:p.seller})} ›</a>${p.note?`<div class="orig" style="margin-top:4px">${p.note}</div>`:''}`:`<div class="orig">${p.note||t("noLink")}</div>`}
+      ${p.alts?`<div class="alts">${p.alts.map(x=>`${x.from} → ${x.to}: ${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${x.seller}</a>`:x.seller}`).join("<br>")}</div>`:''}
+      ${seenInput(a,p,idx)}<div class="seenask" id="ask${idx}" hidden>${t("askPrice",{seller:p.seller||latinTxt(p.op)})}</div></div>`).join("")}
+    ${parts.some(p=>p.local)?`<p class="why">${t("localNotIncl")}</p>`:""}
+  </div>` + `<div class="ir" id="plist">${priceListHTML(a,parts)}</div>` + `<div class="ir" id="irbox">${irBoxHTML(a,parts)}</div>` + SRC;
+  $("main").innerHTML = html;
+  const bindList = ()=>document.querySelectorAll("#plist [data-goto]").forEach(li=>li.onclick=()=>focusSeen(+li.dataset.goto));
+  const upd = ()=>{ const det=$("irDetails"); state.openIR = det ? det.open : false; $("plist").innerHTML = priceListHTML(a,parts); bindList(); $("irbox").innerHTML = irBoxHTML(a,parts); bindIr(); };
+  bindList();
+  document.querySelectorAll("[data-buy]").forEach(l=>l.addEventListener("click",()=>{ state.pendingBuy = +l.dataset.buy; }));
+  const bindIr = ()=>{ const det=$("irDetails"); if(det) det.ontoggle=()=>{ state.openIR=det.open; }; };
+  bindIr();
+  document.querySelectorAll("[data-seen]").forEach(inp=>inp.oninput=()=>{ const i=+inp.dataset.seen, sf=seenFor(a); sf[i]={amount:parseFloat(inp.value)||0, cur:document.querySelector(`[data-seencur="${i}"]`).value}; upd(); });
+  document.querySelectorAll("[data-seencur]").forEach(sel=>sel.onchange=()=>{ const i=+sel.dataset.seencur, sf=seenFor(a); sf[i]={amount:(sf[i]||{}).amount||0, cur:sel.value}; upd(); });
+  if(state.scrollIR){ state.scrollIR=false; setTimeout(()=>$("irbox").scrollIntoView({block:"start"}),0); }
+  if(state.scrollTix){ state.scrollTix=false; const b=document.getElementById("tix"); if(b) setTimeout(()=>b.scrollIntoView({block:"start"}),0); }
+}
+
+function renderDetail(){
+  const a=state.alt;
+  $("title").textContent=a.title;
+  const tabs=`<div class="tabs"><button data-t="plan" class="${state.tab==='plan'?'on':''}">Resplan</button><button data-t="tickets" class="${state.tab==='tickets'?'on':''}">Biljetter (${a.blocks.length} köp)</button></div>`;
+  let body="";
+  if(state.tab==="plan"){
+    body = `<div class="chips" style="margin-top:0"><span class="chip">${a.dur}</span><span class="chip">${a.changes} byten</span><span class="chip ${a.hotels?'warn':'night'}">${a.nights}</span></div>` +
+     a.days.map(d=>`<div class="day">${d.label}</div><div class="tl">`+
+       d.items.map(i=> i.k==="leg"
+         ? `<div class="leg ${i.night?'night':''}"><div class="t">${i.night?'🌙 ':''}${i.t}</div><div class="m">${i.m}</div></div>`
+         : `<div class="stop ${i.hotel?'hotel':''}">${i.t}</div>`).join("")+`</div>`).join("") +
+     `<button class="btn secondary" style="margin-top:12px" id="totickets">Visa biljetter (${a.blocks.length} köp)</button>`;
+  } else {
+    const c = compare(a), ir = c.ir, cur = state.currency;
+    const irBox = `<div class="ir">
+      <h4>🎫 Jämför med Interrail</h4>
+      <div class="cmp">
+        <div class="${c.win==='tix'?'win':''}" id="cmpTix" role="button" tabindex="0"><small>Vanliga biljetter</small><div class="price">${totalHTML(a)}</div><small>${a.blocks.length} köp</small><span class="more">Visa köpen ›</span></div>
+        <div class="${c.win==='ir'?'win':''}" id="cmpIr" role="button" tabindex="0"><small>Interrail, ${state.cls} klass</small><div class="price">≈ ${fmt(fromEUR(ir.totalEUR,cur),cur)}</div><small>pass + ${a.interrail.reservations.length} platsbiljetter${ir.needRes>1?` × ${ir.needRes}`:''}</small><span class="more">Visa uträkning ›</span></div>
+      </div>
+      <div class="verdict">${c.verdict}</div>
+      <details style="background:var(--phone)" id="irDetails" ${state.openIR?'open':''}><summary>Så räknar vi</summary>
+        <ul class="irlist">
+          <li><span><strong>${ir.pass.label}</strong></span><span></span></li>
+          ${Object.entries(ir.lines).map(([k,l])=>`<li><span>${l.n} × ${IR_NAMES[k]}${l.eur===0?' <span class="orig">(gratis)</span>':''}</span><span>${l.eur?priceHTML({amount:l.eur,cur:"EUR"}):'0'}</span></li>`).join("")}
+          ${a.interrail.reservations.map(r=>`<li><span>${r.what}${ir.needRes>1?` × ${ir.needRes}`:''}${r.est?' <span class="orig">(uppskattat)</span>':''}</span><span>${priceHTML({amount:r.p.amount*ir.needRes,cur:r.p.cur})}</span></li>`).join("")}
+          <li><span>Bokningsavgift Interrail, ${IR_BOOKING_FEE} € per tåg och person</span><span>${priceHTML({amount:ir.feeEUR,cur:"EUR"})}</span></li>
+        </ul>
+        ${ir.extraChildPasses?`<p>Varje vuxen, senior eller ungdom över 18 år får ta med högst två barn 4–11 år gratis, så ${ir.extraChildPasses} barn behöver eget pass (ungdomspris).</p>`:''}
+        <p>Ordinarie passpriser från interrail.com. Ibland finns kampanjpriser, och Global Plus Pass inkluderar platsavgiften på de flesta tåg. Det jämförs inte här än.</p>
+        ${ir.noAdult?`<p>⚠️ Barn under 12 år får inte resa med Interrail utan en vuxen, en senior eller en ungdom som är minst 18 år.</p>`:''}        <p>${a.interrail.daysNote} ${ir.leftover>0?`<strong>${ir.leftover} ${ir.leftover===1?'resdag blir':'resdagar blir'} över</strong> och räcker till hemresan inom samma månad.`:''}</p>
+        <p>${a.interrail.free}</p>
+        ${a.interrail.reservations.some(r=>r.quota)?'<p>⚠️ TGV mellan Frankrike och Spanien har få platser för passresenärer. Boka platsbiljetten tidigt.</p>':''}
+        <p>${homeRuleHTML(a)}</p>
+      </details>
+    </div>`;
+    body = `<div class="total"><div><strong>Hela resan</strong><small>${a.blocks.length} separata köp</small></div><div class="price">${totalHTML(a)}</div></div>` + irBox +
+      a.blocks.map((b,idx)=>{
+        const r=ranked(b), rec=r[0], rest=b.options.filter(o=>o!==rec);
+        const status = b.status==="open" ? `<span class="chip good">Bokning öppen</span>` : `<span class="chip warn">Öppnar ${b.opens}</span>`;
+        const btn = b.status==="open"
+          ? `<button class="btn" data-buy="${rec.s}">Köp hos ${SELLERS[rec.s].name}</button>`
+          : `<button class="btn secondary" data-remind="${idx}">🔔 Påminn mig när bokningen öppnar</button>`;
+        return `<div class="block">
+          <div class="head"><div><h4>${idx+1}. ${b.route}</h4><div class="m" style="color:var(--muted);font-size:13px">${b.trains}</div></div><div class="price">${priceHTML(P(rec))}</div></div>
+          <div class="chips">${status}${SELLERS[rec.s].type==='direct'?'<span class="chip">Direkt hos tågbolaget</span>':''}</div>
+          <div class="why">${rec===b.options[0] ? b.why : `Vald efter din inställning (${state.pref==='direct'?'direkt hos tågbolaget':SELLERS[state.pref].name}).${rec.p?'':' Priset syns först hos säljaren.'}`}</div>
+          ${btn}
+          ${rest.length?`<div class="alts">Jämför: ${rest.map(o=>`<a data-buy="${o.s}">${SELLERS[o.s].name}</a> ${P(o)?priceHTML(P(o)):''}${o.partial?` <span class="orig">(${o.partial})</span>`:''}`).join(" · ")}</div>`:''}
+        </div>`;}).join("") +
+      `<details><summary>Så väljer vi länk</summary>
+        <p>Vi rekommenderar i första hand den säljare som kan sälja flest av tågen i ett köp. Därefter jämför vi kända priser, omräknade till samma valuta, och tar hänsyn till din föredragna biljettsajt.</p>
+        <p>Vi kan få provision när du köper via Omio eller Trainline. Det avgör bara när allt annat är lika. Köp direkt hos tågbolaget visas alltid som alternativ.</p>
+        <p>Priser med ≈ är omräknade med dagens kurs. Betala i säljarens valuta om kassan frågar, eftersom kassans egen omräkning ofta är dyrare.</p>
+      </details>
+      <details><summary>Om du missar ett byte</summary>
+        <p>Biljetterna är separata, så tågbolagen har inget ansvar för byten mellan dem. Appen lägger in marginal vid varje byte och visar nästa möjliga avgång om du blir försenad.</p>
+      </details>`;
+  }
+  $("main").innerHTML = tabs + body;
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;render();});
+  const tt=$("totickets"); if(tt) tt.onclick=()=>{state.tab="tickets";render();};
+  const det=$("irDetails");
+  if(det){
+    det.ontoggle=()=>{ state.openIR=det.open; };
+    const showIr=()=>{ det.open=true; state.openIR=true; det.scrollIntoView({behavior:"smooth",block:"start"}); };
+    const showTix=()=>{ const b=document.querySelector(".block"); if(b) b.scrollIntoView({behavior:"smooth",block:"start"}); };
+    $("cmpIr").onclick=showIr; $("cmpTix").onclick=showTix;
+    $("cmpIr").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showIr(); } };
+    $("cmpTix").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showTix(); } };
+    if(state.scrollToIR){ state.scrollToIR=false; setTimeout(()=>det.scrollIntoView({block:"start"}),0); }
+  }
+  document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>toast(`Prototyp: här öppnas ${SELLERS[b.dataset.buy].name} med sökningen förifylld.`));
+  document.querySelectorAll("[data-remind]").forEach(b=>b.onclick=()=>toast("Prototyp: du får en notis när bokningen öppnar."));
+}
+
+let tt;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2600); }
+
+// ---------- Navigering och inställningar ----------
+$("back").onclick=()=>{ state.screen = (state.screen==="detail"||state.screen==="live") ? "results" : "search"; render(); };
+$("cur").innerHTML = DISPLAY_CURS.map(c=>`<option value="${c}">${curName(c)} (${c})</option>`).join("");
+$("lang").innerHTML = Object.keys(LANG_NAMES).filter(l=>I18N[l]).map(l=>`<option value="${l}" ${l===LANG?"selected":""}>${LANG_NAMES[l]}</option>`).join("");
+$("lang").onchange=e=>{ try{ localStorage.setItem("tagresa-lang", e.target.value); }catch(err){} location.reload(); };
+document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.ta)));
+if(LANG!=="sv") $("prefField").style.display="none";            // föredragen biljettsajt gäller bara exemplet med priser (svenska)
+function openSheet(){
+  $("cur").value=state.currency; $("pref").value=state.pref; $("home").value=state.home; $("irpass").value=state.irPass?"1":"0";
+  $("ratenote").textContent = t("rateNote",{date:RATE_DATE});
+  $("sheet").classList.add("open");
+}
+$("gear").onclick=openSheet;
+// välkomstrutan: visas första gången, öppnas igen med ⓘ
+function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); }catch(e){} }
+// ⓘ öppnar den längre informationstexten (iT1..iT13 rubriker, iB1..iB13 text; "- " = punkt, *x* = kursiv)
+function openInfo(){
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  let html="";
+  for(let i=1;i<=13;i++){
+    html+="<h3>"+esc(t("iT"+i))+"</h3>";
+    let list=false;
+    for(const line of t("iB"+i).split("\n")){
+      const li=line.startsWith("- ");
+      if(li && !list){ html+="<ul>"; list=true; }
+      if(!li && list){ html+="</ul>"; list=false; }
+      const x=esc(li?line.slice(2):line).replace(/\*([^*]+)\*/g,"<i>$1</i>")
+        .replace(/https:\/\/[^\s<]+/g,m=>'<a href="'+m+'" target="_blank" rel="noopener">'+m.slice(8)+'</a>')
+        .replace(/(^|[\s>])([\w.+-]+@[\w-]+\.[\w.]+)/g,(_,a,m)=>a+'<a href="mailto:'+m+'">'+m+'</a>');
+      html+= li ? "<li>"+x+"</li>" : "<p>"+x+"</p>";
+    }
+    if(list) html+="</ul>";
+  }
+  $("itext").innerHTML=html; $("isheet").scrollTop=0; $("isheet").querySelector(".panel").scrollTop=0;
+  $("isheet").classList.add("open");
+}
+$("info").onclick=openInfo;
+$("iclose").onclick=()=>$("isheet").classList.remove("open");
+$("isheet").onclick=e=>{ if(e.target.id==="isheet") $("isheet").classList.remove("open"); };
+$("wclose").onclick=closeWelcome;
+$("wsheet").onclick=e=>{ if(e.target.id==="wsheet") closeWelcome(); };
+try{ if(!localStorage.getItem("tagresa-welcomed")) $("wsheet").classList.add("open"); }catch(e){ $("wsheet").classList.add("open"); }
+$("close").onclick=()=>$("sheet").classList.remove("open");
+$("sheet").onclick=e=>{ if(e.target.id==="sheet") $("sheet").classList.remove("open"); };
+$("cur").onchange=e=>{ state.currency=e.target.value; save(); render(); };
+$("pref").onchange=e=>{ state.pref=e.target.value; save(); render(); };
+$("irpass").onchange=e=>{ state.irPass=e.target.value==="1"; save(); render(); };
+$("tsheet").onclick=e=>{ if(e.target.id==="tsheet"){ $("tsheet").classList.remove("open"); render(); } };
+$("home").innerHTML = Object.entries(COUNTRIES).sort((a,b)=> a[0]==="XX"?1:b[0]==="XX"?-1:a[1].localeCompare(b[1],LOCALE)).map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+$("home").onchange=e=>{ state.home=e.target.value; save(); render(); };
+
+render();
+</script>
+</body>
+</html>
