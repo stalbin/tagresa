@@ -1325,16 +1325,52 @@ function liveInterrail(a){
     const x=stationAt(l.from).c, y=stationAt(l.to).c, op=(l.agencyName||"")+(/eurostar/i.test(l.routeShortName||l.displayName||"")?" Eurostar":"");
     const name = `${[l.displayName||l.routeShortName, op].filter(Boolean).join(" · ")}: ${shortName(l.from.name)}–${shortName(l.to.name)}`;
     // Interrail: "för nattåg och de flesta höghastighetståg är platsbiljett obligatorisk", ofta i Frankrike, Italien och Spanien.
-    if(isNight(l)) res.push({name, need:"req", why:t("whyNight")});
-    else if(/eurostar/i.test(op)) res.push({name, need:"req", why:"Eurostar"});
-    else if(l.mode==="HIGHSPEED_RAIL" && [x,y].some(c=>["FR","IT","ES"].includes(c))) res.push({name, need:"req", why:t("whyHs3")});
-    else if(l.mode==="HIGHSPEED_RAIL" && ![x,y].every(c=>["DE","AT","CH","NL","BE","DK","LU"].includes(c))) res.push({name, need:"may", why:t("whyHs")});
+    if(isNight(l)) res.push({name, leg:l, need:"req", why:t("whyNight")});
+    else if(/eurostar/i.test(op)) res.push({name, leg:l, need:"req", why:"Eurostar"});
+    else if(l.mode==="HIGHSPEED_RAIL" && [x,y].some(c=>["FR","IT","ES"].includes(c))) res.push({name, leg:l, need:"req", why:t("whyHs3")});
+    else if(l.mode==="HIGHSPEED_RAIL" && ![x,y].every(c=>["DE","AT","CH","NL","BE","DK","LU"].includes(c))) res.push({name, leg:l, need:"may", why:t("whyHs")});
     return [x||"?", y||"?", `${shortName(l.from.name)}–${shortName(l.to.name)}`];
   });
   const n = days.size, pass = PASSES.find(p=>p.days>=n) || null;
   const calc = pass ? interrailFor({interrail:{travelDays:n, reservations:[]}}) : null;
   const outside = [...new Set(segs.flatMap(([x,y])=>[x,y]).filter(c=>IR_OUT[c]).map(c=>regionName(c)))];
   return a._ir = {days:[...days].sort(), n, pass, calc, res, need:res.filter(r=>r.need==="req").length, segs, outside};
+}
+// Var en passresenär bokar platsbiljetten för ett tåg (utredningen i platsbiljetter.md, kontrollerat 13 dec 2026).
+// DB: bahn.de:s flöde för passinnehavare (et=PASSZUSCHLAG) med sträcka och datum ifyllda; ar=true = bara platsbiljett
+// (t.ex. 5,50 € ICE Berlin–München), ar=false = passinnehavarpris (19 € ICE/TGV Frankfurt–Paris). Båda testade.
+// European Sleeper: passagerartyp 44 = "Interrail reservation". SJ, Nightjet och LTG: resenären väljer passet själv.
+// SNCF, Trenitalia, Renfe, iryo, Lyria och Eurostar säljer inte platsbiljetter för pass på egna sajter: Interrail, ofta även b-europe.
+const BEUROPE_URL = "https://www.b-europe.com/EN/Booking/Pass";
+function resWhere(l){
+  const op = `${l.agencyName||""} ${l.routeShortName||l.displayName||""}`;
+  const p = {op, from:l.from, to:l.to, sf:stationAt(l.from), st:stationAt(l.to), t:localDT(l.startTime,l.from.tz)};
+  const cs = [p.sf.c,p.st.c], any = c => cs.includes(c), night = isNight(l);
+  if(/European Sleeper/i.test(op)) return {seller:"European Sleeper", note:t("rw_es"), url: (p.sf.uic&&p.st.uic)
+    ? `https://booking.europeansleeper.eu/en?departureStation=${p.sf.uic}&arrivalStation=${p.st.uic}&departureDate=${p.t.date}&passengerTypes=44&bicycleCount=0`
+    : "https://www.europeansleeper.eu/"};
+  if(night && /Nightjet|EuroNight|Österreichische|ÖBB/i.test(op)) return {seller:"Nightjet", url:"https://www.nightjet.com/en", note:t("rw_nj")};
+  if(/^SJ\b/i.test(l.agencyName||"")) return {seller:"SJ", url:LINK.sj(p), note:t("rw_sj")};
+  if(/LTG/i.test(op)){ const u=LINK.ltg(p); if(u) return {seller:"LTG Link", url:u, note:t("rw_ltg")}; }
+  if(/eurostar/i.test(op)) return {seller:"Interrail", url:IR_RES_URL, alt:BEUROPE_URL, note:`${t("rw_ir")} ${t("rw_quota")}`};
+  if(!night && any("DE") && p.sf.eva && p.st.eva){
+    const fr = any("FR"), u = LINK.db(p);
+    if(u) return {seller:"DB (bahn.de)", url:`${u}&et=PASSZUSCHLAG&ar=${fr?"false":"true"}`, note:t(fr?"rw_dbFare":"rw_db")};
+  }
+  if(any("PT")) return {url:null, note:t("rw_station")};
+  if(any("GR")) return {url:null, note:t("rw_stationGr")};
+  if(any("FI") || /^VR\b/i.test(l.agencyName||"")) return {url:null, note:t("rw_phone")};
+  if(/SNCF|TGV|INOUI|Lyria|OUIGO|Trenitalia|Frecci|Renfe|iryo/i.test(op) || ["FR","IT","ES"].some(any))
+    return {seller:"Interrail", url:IR_RES_URL, note:t("rw_ir"), alt: /Renfe|iryo/i.test(op) || cs.every(c=>c==="ES") ? null : BEUROPE_URL};
+  return {seller:"Interrail", url:IR_RES_URL, note:t("rw_irOnly")};
+}
+function resWhereHTML(ir){
+  if(!ir.res.length) return "";
+  return `<h4 style="margin-top:14px">🎟️ ${t("rwTitle")}</h4><ul class="irlist">${ir.res.map(r=>{ const w=resWhere(r.leg);
+    return `<li style="display:block;padding:8px 0"><div><strong>${r.name}</strong> <span class="orig">${t(r.need==="req"?"required":"mayRequired")}</span></div>
+      <div class="orig" style="margin-top:2px">${w.note}</div>
+      ${w.url?`<a class="btn secondary" style="display:block;text-align:center;text-decoration:none;margin-top:6px" href="${w.url}" target="_blank" rel="noopener">${t("rwBookAt",{seller:w.seller})} ›</a>`:''}
+      ${w.alt?`<div class="orig" style="margin-top:4px"><a href="${w.alt}" target="_blank" rel="noopener" style="color:var(--accent)">${t("rwAlt")} ›</a></div>`:''}</li>`; }).join("")}</ul>`;
 }
 // Resultatkortet visar Interrail bara för den som reser med pass, och då det som skiljer alternativen åt:
 // om passet gäller, hur många resdagar som går åt och om platsbiljett krävs.
@@ -1420,6 +1456,7 @@ function irBoxHTML(a, parts){
       <div class="${win==='ir'?'win':''}"><small>${t("irCls",{cls:clsTxt()})}</small><div class="price">${c?`≈ ${fmt(fromEUR(passEUR,cur),cur)}`:'–'}</div><small>${ir.pass&&ir.pass.days>ir.n?t("passFor",{p:ir.pass.days, n:ir.n}):t("travelDaysN",{n:ir.n})}${ir.res.length?` ${t("resFee",{n:ir.res.length})}`:''}</small></div>
     </div>
     <div class="verdict">${verdict}${c&&c.leftover>0?`<p style="margin:8px 0 0">${t("leftover",{n:c.leftover})} ${t("leftUse")}</p>`:''}</div>
+    ${resWhereHTML(ir)}
     <details style="background:var(--phone)" ${state.openIR?'open':''} id="irDetails"><summary>${t("howCalc")}</summary>
       ${c?`<ul class="irlist"><li><span><strong>${ir.pass.label}</strong></span><span></span></li>
         ${Object.entries(c.lines).map(([k,l])=>`<li><span>${l.n} × ${IR_NAMES[k]}${l.eur===0?` <span class="orig">(${t("free")})</span>`:''}</span><span>${l.eur?priceHTML({amount:l.eur,cur:"EUR"}):'0'}</span></li>`).join("")}</ul>`:''}

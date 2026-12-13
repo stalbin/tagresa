@@ -60,6 +60,8 @@ Det går att låta passläget i Locomotion leda direkt till rätt ställe att bo
 3. **Eurostar:** varna att passplatserna är begränsade och att man bör boka tidigt (som vi redan gör för TGV Frankrike–Spanien).
 4. **Avgifterna** visas inte som belopp i appen, eftersom de ändras och ofta är rörliga. Vi hänvisar till priset hos bokningsstället och för DB syns det riktiga priset direkt i länken.
 
+**Inbyggt 13 december 2026:** jämförelserutan på resans sida har nu avsnittet "Boka platsbiljetterna" med en länk eller anvisning per tåg som kräver platsbiljett (funktionen `resWhere` i prototyp/index.html), på alla 35 språk. Punkt 2 (valfri DB-platsbiljett för tåg som inte kräver det) är inte gjord.
+
 Ordning: DB och European Sleeper först (fungerar redan med länk), därefter texterna för SJ, Nightjet, Interrail och stationsbolagen.
 Alla nya texter behöver översättas till de 35 språken.
 
