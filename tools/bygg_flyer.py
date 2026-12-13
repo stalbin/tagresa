@@ -57,7 +57,10 @@ tw = sx - M - 70
 
 y = para(M, y, "Locomotion är en gratis app för långa tågresor i Europa. Den hittar tågen, visar vilka biljetter du behöver och länkar till varje tågbolags egen sida. Du kan också jämföra med ett Interrailpass.", f(39), tw) + 25
 y = para(M, y, "För att appen ska få publiceras kräver Google att minst 12 personer testar den i 14 dagar i följd. Jag söker dig som har en Android-telefon.", f(39, True), tw) + 25
-y = para(M, y, "Jag som gör appen heter Staffan och har i många år varit en van interrailare. Vill du veta mer om mig, titta in på www.claraverba.com.", f(38), tw, MUTED) + 40
+y0 = y
+y = para(M, y, "Jag som gör appen heter Staffan och har i många år varit en van interrailare. Vill du veta mer om mig, titta in på www.claraverba.com.", f(38), tw, MUTED)
+LINKS.append((M - 10, y0 - 10, M + tw, y + 4, "https://www.claraverba.com"))   # hela stycket, lättare att träffa
+y += 40
 
 d.text((M, y), "Så här gör du", font=f(50, True), fill=DARK); y += 80
 steps = [
