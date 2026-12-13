@@ -19,7 +19,7 @@ import androidx.webkit.WebViewAssetLoader
 /**
  * Visar prototypen (assets/web) i en WebView.
  *
- * Filerna serveras från https://appassets.androidplatform.net/web/ via WebViewAssetLoader,
+ * Filerna ligger i assets/web och serveras från https://appassets.androidplatform.net/assets/web/ via WebViewAssetLoader,
  * så att localStorage och anrop till Transitous och Frankfurter fungerar som i en webbläsare.
  * Alla andra länkar (biljettsajter, policyn, mejl) öppnas utanför appen.
  */
@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val loader = WebViewAssetLoader.Builder()
-            .addPathHandler("/web/", WebViewAssetLoader.AssetsPathHandler(this))
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))   // /assets/x -> assets/x
             .build()
 
         web = WebView(this).apply {
@@ -69,7 +69,7 @@ class MainActivity : ComponentActivity() {
         })
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState)
-        else web.loadUrl("https://$ASSET_HOST/web/index.html")
+        else web.loadUrl("https://$ASSET_HOST/assets/web/index.html")
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
