@@ -9,6 +9,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -52,10 +53,16 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        setContentView(web)
+        // WebView bryr sig inte om sin egen padding (innehållet ritas ändå under statusfältet),
+        // så den ligger i en ram som får marginalerna i stället.
+        val root = FrameLayout(this).apply {
+            setBackgroundColor(0xFFFFFFFF.toInt())
+            addView(web, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        }
+        setContentView(root)
 
         // Kant till kant (Android 15+): håll innehållet fritt från status- och navigeringsfältet
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
