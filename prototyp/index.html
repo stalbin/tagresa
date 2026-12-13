@@ -616,7 +616,11 @@ const disp = s => !s ? "" : LANG==="sv" ? s.name : (s.ln && s.ln[LANG]!=null ? s
 const pickDefault = (q,c) => (searchStations(q,10).find(h=>h.s.c===c)||{}).s || null;
 state.from = state.from || pickDefault("Bergen","NO");
 state.to = state.to || pickDefault("Madrid","ES");
-const isDemoTrip = () => LANG==="sv" && state.from && state.to && state.from.c==="NO" && norm(state.from.name).startsWith("bergen") && state.to.c==="ES" && norm(state.to.name).startsWith("madrid");
+// Inne i Android- eller iOS-appen (sidan läses från appens egna filer): ingen prototyptext och inget exempel med påhittade priser,
+// eftersom butikerna inte godtar demoversioner. Webbprototypen visar dem som förut.
+const IN_APP = location.protocol==="file:" || location.hostname==="appassets.androidplatform.net";
+if(IN_APP) document.querySelectorAll(".dummy").forEach(e=>e.style.display="none");
+const isDemoTrip = () => !IN_APP && LANG==="sv" && state.from && state.to && state.from.c==="NO" && norm(state.from.name).startsWith("bergen") && state.to.c==="ES" && norm(state.to.name).startsWith("madrid");
 
 function render(){
   $("back").style.visibility = state.screen==="search" ? "hidden" : "visible";
@@ -641,7 +645,7 @@ function renderSearch(){
     <div class="field" id="travField" style="cursor:pointer"><small>${t("travellers")}</small><div>${travSummary()} <span style="color:var(--accent)">›</span></div></div>
     <div class="field"><small>${t("wish")}</small><select id="wish"><option value="night" ${state.wish==="night"?"selected":""}>${t("wishNight")}</option><option value="day" ${state.wish==="day"?"selected":""}>${t("wishDay")}</option><option value="few" ${state.wish==="few"?"selected":""}>${t("wishFew")}</option></select></div>
     <button class="btn" id="go">${t("search")}</button>
-    <p class="hint">${t("searchHint",{n:ST.length.toLocaleString(LOCALE), link:'<a href="https://transitous.org/" target="_blank" rel="noopener" style="color:var(--accent)">Transitous</a>'})}</p>`;
+    <p class="hint">${(h=>IN_APP?h.replace(/\s*[^.!?。]*Bergen[^.!?。]*[.!?。]?\s*$/,""):h)(t("searchHint",{n:ST.length.toLocaleString(LOCALE), link:'<a href="https://transitous.org/" target="_blank" rel="noopener" style="color:var(--accent)">Transitous</a>'}))}</p>`;
   $("date").onchange=e=>{ state.date=e.target.value; };
   $("wish").onchange=e=>{ state.wish=e.target.value; };
   ["from","to"].forEach(id=>{
