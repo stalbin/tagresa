@@ -39,13 +39,13 @@ def para(x, y, text_, font, width, fill=DARK, gap=1.35):
     return y
 
 # Sidhuvud
-d.rectangle([0, 0, W, 330], fill=BLUE)
+d.rectangle([0, 0, W, 310], fill=BLUE)
 icon = Image.open(os.path.join(root, "butik/play/grafik/ikon-512.png")).convert("RGBA").resize((210, 210))
-im.paste(icon, (110, 60), icon)
-d.text((360, 95), "Locomotion", font=f(110, True), fill="white")
-d.text((364, 225), "Långa tågresor genom Europa – enklare", font=f(46), fill="white")
+im.paste(icon, (110, 50), icon)
+d.text((360, 85), "Locomotion", font=f(110, True), fill="white")
+d.text((364, 212), "Långa tågresor genom Europa – enklare", font=f(46), fill="white")
 
-M, y = 110, 390
+M, y = 110, 360
 y = para(M, y, "Bli testare och hjälp Locomotion\nut i Google Play!", f(66, True), W - 2 * M, BLUE, 1.2) + 25
 
 shot = Image.open(os.path.join(root, "butik/play/skarmbilder/1-resultat.png")).convert("RGB")
@@ -55,7 +55,7 @@ d.rounded_rectangle([sx - 14, sy - 14, sx + sw + 14, sy + shot.height + 14], 36,
 im.paste(shot, (sx, sy))
 tw = sx - M - 70
 
-y = para(M, y, "Locomotion är en gratis app för långa tågresor i Europa. Den hittar tågen, visar vilka biljetter du behöver och länkar till varje tågbolags egen sida. Du kan också jämföra med ett Interrailpass.", f(39), tw) + 25
+y = para(M, y, "Du vet säkert hur krångligt det kan vara att boka en lång tågresa genom Europa, med flera biljetter från olika tågbolag. Locomotion är en gratis app som hjälper dig. Den hittar tågen, visar vilka biljetter du behöver och länkar till varje tågbolags egen sida. Du kan också jämföra med ett Interrailpass.", f(39), tw) + 25
 y = para(M, y, "För att appen ska få publiceras kräver Google att minst 12 personer testar den i 14 dagar i följd. Jag söker dig som har en Android-telefon.", f(39, True), tw) + 25
 y0 = y
 y = para(M, y, "Jag som gör appen heter Staffan och har i många år varit en van interrailare. Vill du veta mer om mig, titta in på www.claraverba.com.", f(38), tw, MUTED)
@@ -75,14 +75,14 @@ for i, (t, link) in enumerate(steps, 1):
     d.text((cx, cy), str(i), font=f(46, True), fill="white", anchor="mm")
     yy = para(M + 105, y, t, f(38), tw - 105)
     if link: yy = para(M + 105, yy + 4, link, f(40, True), tw - 105, BLUE)
-    y = max(yy, y + 80) + 22
+    y = max(yy, y + 80) + 16
 
-y = max(y, sy + shot.height) + 40
+y = max(y, sy + shot.height) + 30
 note = "Appen är gratis, har ingen reklam, kräver inget konto och samlar inte in några personuppgifter. Din Gmail-adress används bara för att ge dig tillgång till testet."
 bh = len(wrap(note, f(38), W - 2 * M - 100)) * int(38 * 1.35) + 70
 d.rounded_rectangle([M, y, W - M, y + bh], 30, fill=LIGHT)
 para(M + 50, y + 38, note, f(38), W - 2 * M - 100)
-y += bh + 50
+y += bh + 40
 text(M, y, f"Frågor: {MAIL} · www.claraverba.com", f(40, True), DARK)
 
 out = os.path.join(root, "butik", "flyer")
