@@ -1,7 +1,8 @@
 # Bygger Locomotion för Google Play: en signerad .aab att ladda upp i Play Console (t.ex. till det stängda testet).
 # Startas för hand: Actions → Android-Play → Run workflow. Färdig fil: under körningen, "Artifacts" → locomotion-aab.
 #
-# Kräver hemligheterna KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS och KEY_PASSWORD (uppladdningsnyckeln).
+# Kräver hemligheterna KEYSTORE_BASE64 och KEYSTORE_PASSWORD (uppladdningsnyckeln); KEY_ALIAS och KEY_PASSWORD behövs bara
+# om aliaset inte är "upload" eller nyckeln har ett eget lösenord.
 # Saknas de byggs en osignerad .aab (locomotion-aab-osignerad) som bara visar att bygget fungerar; den går inte att ladda upp.
 # Versionsnumret är körningens nummer, så varje körning ger ett nytt nummer som Play godtar.
 name: Android-Play
@@ -47,8 +48,10 @@ jobs:
       - name: Bygg .aab
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          # Saknas KEY_ALIAS används "upload" (aliaset i play-guide.md); saknas KEY_PASSWORD används nyckelfilens lösenord,
+          # som keytool ger nyckeln när det inte frågar efter ett eget.
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'upload' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
         run: |
           chmod +x gradlew
