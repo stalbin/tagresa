@@ -13,6 +13,7 @@ import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
@@ -22,7 +23,8 @@ import androidx.webkit.WebViewAssetLoader
  *
  * Filerna ligger i assets/web och serveras från https://appassets.androidplatform.net/assets/web/ via WebViewAssetLoader,
  * så att localStorage och anrop till Transitous och Frankfurter fungerar som i en webbläsare.
- * Alla andra länkar (biljettsajter, policyn, mejl) öppnas utanför appen.
+ * Webbsidor (biljettsajter, policyn) öppnas i en Custom Tab ovanpå appen, med en ✕ som tar resenären tillbaka till appen.
+ * Mejllänkar öppnas i mejlappen.
  */
 class MainActivity : ComponentActivity() {
 
@@ -85,9 +87,19 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openOutside(url: Uri) {
-        val intent = if (url.scheme == "mailto") Intent(Intent.ACTION_SENDTO, url) else Intent(Intent.ACTION_VIEW, url)
         try {
-            startActivity(intent)
+            if (url.scheme == "http" || url.scheme == "https") {
+                // Custom Tab: webbläsaren (oftast Chrome, med dess inloggningar och sparade kort) visas ovanpå appen.
+                // ✕ uppe till vänster stänger sidan och visar appen igen där resenären var.
+                CustomTabsIntent.Builder()
+                    .setShowTitle(true)
+                    .setShareState(CustomTabsIntent.SHARE_STATE_ON)
+                    .setColorScheme(CustomTabsIntent.COLOR_SCHEME_SYSTEM)   // ljust eller mörkt som telefonen
+                    .build()
+                    .launchUrl(this, url)
+            } else {
+                startActivity(if (url.scheme == "mailto") Intent(Intent.ACTION_SENDTO, url) else Intent(Intent.ACTION_VIEW, url))
+            }
         } catch (_: ActivityNotFoundException) {
             // Ingen app kan öppna länken; gör ingenting
         }

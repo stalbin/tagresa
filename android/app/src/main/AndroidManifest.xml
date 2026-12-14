@@ -3,8 +3,11 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Biljettlänkar och mejllänkar öppnas i andra appar -->
+    <!-- Biljettlänkar öppnas i en Custom Tab (webbläsare ovanpå appen), mejllänkar i mejlappen -->
     <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
