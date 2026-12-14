@@ -939,11 +939,24 @@ function latinizePlan(j){
     if(l.agencyName) l.agencyName = dsbName(l.agencyName); }));
   return j;
 }
-// DELFI (tysk källa) kallar DSB "Dänische Staatsbahnen" eller "DSB Dänische Staatsbahnen"; båda blir "DSB" (önskemål 14 dec 2026).
+// Bolagsnamn med tyska tillägg (DELFI m.fl.) visas med förkortningen (önskemål 14 dec 2026). Insamlat ur 35 sökningar:
+// "Dänische Staatsbahnen", "DSB Dänische Staatsbahnen", "OEBB Personenverkehr AG Kundenservice", "Schweizerische Südostbahn (sob)",
+// "DB Fernverkehr AG", "DB Regio AG Nord", "Deutsche Bahn AG", "WESTbahn Management GmbH", "VIAS Rail GmbH", "Bayerische Regiobahn".
+// "Schweizerische Bundesbahnen SBB" blir "SBB" (resultatkorten visar namnen orättade); övriga vyer visar SBB/CFF/FFS via latinTxt.
+// Kortnamnen träffar också säljarreglerna, t.ex. ÖBB:s nattåg -> Nightjet (förut missades "OEBB").
+const OP_SHORT = [
+  [/Dänische Staatsbahnen/i, "DSB"],
+  [/^(OEBB|ÖBB)\b.*|^Österreichische Bundesbahnen.*/i, "ÖBB"],
+  [/^Schweizerische Südostbahn.*/i, "SOB"],
+  [/^Schweizerische Bundesbahnen( SBB)?$/i, "SBB"],
+  [/^DB (Fernverkehr|Regio)\b.*|^Deutsche Bahn( AG)?$/i, "DB"],
+  [/^WESTbahn\b.*/i, "WESTbahn"],
+  [/^VIAS\b.*/i, "VIAS"],
+  [/^Bayerische Regiobahn.*/i, "BRB"],
+];
 function dsbName(n){
-  if(!/Dänische Staatsbahnen/i.test(n)) return n;
-  const rest = n.replace(/Dänische Staatsbahnen/ig,"").replace(/^[\s\-–·()]+|[\s\-–·()]+$/g,"").trim();
-  return /\bDSB\b/.test(rest) ? rest : "DSB";
+  const hit = OP_SHORT.find(([re])=>re.test(n));
+  return hit ? hit[1] : n;
 }
 // Bolagsnamn behålls original i data (säljarreglerna matchar på dem) och latiniseras bara när de visas.
 // Visningsnamn: SBB skrivs med alla tre språkens förkortningar (tyska, franska, italienska), inte "Schweizerische Bundesbahnen".
