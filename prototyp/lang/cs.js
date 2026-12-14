@@ -137,4 +137,5 @@ tkPass:"Interrail pas – jen místenky",
 tkPassHint:"Mějte po ruce číslo pasu. Několik dopravců, například SJ, se na něj ptá při rezervaci místa. Číslo je na pasu nebo v aplikaci Rail Planner.",
 optTitle:"Nepovinná místenka",
 optNote:"Není povinná, ale zaručí místo k sezení. bahn.de prodává samotnou místenku.",
+rw_pkp:"Přihlaste se, přidejte pas jako časovou jízdenku (Season tickets) a vyberte ho při hledání. V EIP je místenka povinná.",
 };

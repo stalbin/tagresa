@@ -137,4 +137,5 @@ tkPass:"Pass Interrail – riżervazzjonijiet tas-siġġu biss",
 tkPassHint:"Żomm in-numru tal-pass lest. Diversi kumpaniji, pereżempju SJ, jitolbuh meta tirriżerva s-siġġu. In-numru jinsab fuq il-pass jew fl-app Rail Planner.",
 optTitle:"Riżervazzjoni tas-siġġu fakultattiva",
 optNote:"Mhix obbligatorja, iżda tiggarantixxi siġġu. bahn.de tbigħ ir-riżervazzjoni biss.",
+rw_pkp:"Idħol, żid il-pass bħala biljett perjodiku (Season tickets) u agħżlu meta tfittex. Fuq l-EIP ir-riżervazzjoni hija obbligatorja.",
 };

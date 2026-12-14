@@ -137,4 +137,5 @@ tkPass:"Pass Interrail – solo prenotazioni del posto",
 tkPassHint:"Tieni a portata di mano il numero del pass. Diverse compagnie, per esempio SJ, lo chiedono quando prenoti il posto. Il numero è sul pass o nell'app Rail Planner.",
 optTitle:"Prenotazione del posto facoltativa",
 optNote:"Non obbligatoria, ma garantisce un posto. bahn.de vende la sola prenotazione.",
+rw_pkp:"Accedi, aggiungi il pass come abbonamento (Season tickets) e selezionalo nella ricerca. Sugli EIP la prenotazione è obbligatoria.",
 };

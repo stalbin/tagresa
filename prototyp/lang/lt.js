@@ -137,4 +137,5 @@ tkPass:"Interrail bilietas – tik vietų rezervacijos",
 tkPassHint:"Turėkite po ranka bilieto numerį. Kai kurie vežėjai, pavyzdžiui, SJ, jo prašo rezervuojant vietą. Numeris yra ant bilieto arba programėlėje Rail Planner.",
 optTitle:"Neprivaloma vietos rezervacija",
 optNote:"Neprivaloma, bet užtikrina sėdimą vietą. bahn.de parduoda vien rezervaciją.",
+rw_pkp:"Prisijunkite, pridėkite bilietą kaip abonementą (Season tickets) ir pasirinkite jį ieškodami. EIP traukiniuose vietos rezervacija privaloma.",
 };

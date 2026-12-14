@@ -137,4 +137,5 @@ tkPass:"Interrail-passi – vain paikkavaraukset",
 tkPassHint:"Pidä passin numero käsillä. Useat yhtiöt, esimerkiksi SJ, kysyvät sitä paikkavarausta tehdessä. Numero on passissa tai Rail Planner -sovelluksessa.",
 optTitle:"Vapaaehtoinen paikkavaraus",
 optNote:"Ei pakollinen, mutta takaa istumapaikan. bahn.de myy pelkän paikkavarauksen.",
+rw_pkp:"Kirjaudu sisään, lisää passi kausilipuksi (Season tickets) ja valitse se haussa. EIP-junissa paikkavaraus on pakollinen.",
 };

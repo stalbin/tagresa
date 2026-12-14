@@ -137,4 +137,5 @@ tkPass:"Permis Interrail – doar rezervări de loc",
 tkPassHint:"Ține la îndemână numărul permisului. Mai multe companii, de exemplu SJ, îl cer la rezervarea locului. Numărul este pe permis sau în aplicația Rail Planner.",
 optTitle:"Rezervare de loc opțională",
 optNote:"Nu este obligatorie, dar îți garantează un loc. bahn.de vinde doar rezervarea.",
+rw_pkp:"Autentifică-te, adaugă permisul ca abonament (Season tickets) și alege-l la căutare. Pe trenurile EIP rezervarea este obligatorie.",
 };

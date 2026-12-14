@@ -137,4 +137,5 @@ tkPass:"Interrail propusnica – samo rezervacije mjesta",
 tkPassHint:"Imajte pri ruci broj propusnice. Nekoliko prevoznika, na primjer SJ, traži ga pri rezervaciji mjesta. Broj je na propusnici ili u aplikaciji Rail Planner.",
 optTitle:"Neobavezna rezervacija mjesta",
 optNote:"Nije obavezna, ali garantuje sjedište. bahn.de prodaje samo rezervaciju.",
+rw_pkp:"Prijavite se, dodajte propusnicu kao pretplatnu kartu (Season tickets) i odaberite je pri pretrazi. U EIP vozovima rezervacija je obavezna.",
 };

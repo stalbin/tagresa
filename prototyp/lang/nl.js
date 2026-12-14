@@ -137,4 +137,5 @@ tkPass:"Interrail Pass – alleen zitplaatsreserveringen",
 tkPassHint:"Houd je passnummer bij de hand. Verschillende vervoerders, bijvoorbeeld SJ, vragen erom bij het reserveren van een zitplaats. Het nummer staat op de pass of in de app Rail Planner.",
 optTitle:"Vrijwillige zitplaatsreservering",
 optNote:"Niet verplicht, maar je bent zeker van een zitplaats. bahn.de verkoopt alleen de reservering.",
+rw_pkp:"Log in, voeg je pass toe als abonnement (Season tickets) en kies hem bij het zoeken. Reserveren is verplicht in EIP-treinen.",
 };

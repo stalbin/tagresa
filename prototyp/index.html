@@ -1385,7 +1385,12 @@ function resWhere(l){
   }
   // bahn.de säljer bara platsbiljett (5,50 €) även för tåg helt inom dessa länder (prövat 14 dec 2026: DSB, ÖBB, ČD, SBB, ZSSK, HŽ, SŽ,
   // Budapest–Wien, PKP EIC). Inte för PKP EIP, SJ, Vy, TGV, Frecciarossa eller Eurostar.
-  if(!night && cs.every(c=>DB_SEAT.includes(c)) && p.sf.eva && p.st.eva && !(any("PL") && /EIP|Premium/i.test(op)) && !/RegioJet|Leo Express/i.test(op)){
+  // PKP EIP: platsbiljett krävs och säljs på ebilet.intercity.pl när passet lagts in som periodbiljett (PKP:s anvisningar, 14 dec 2026).
+  if(any("PL") && /EIP|Premium/i.test(op)){ const u=LINK.pkp(p); if(u) return {seller:"PKP Intercity", url:u, note:t("rw_pkp")}; }
+  // MÁV inrikes saknar pris hos bahn.de (prövat 14 dec 2026), så Ungern bara tillsammans med ett annat land (t.ex. Budapest–Wien).
+  // Finland: bahn.de säljer platsbiljett för VR:s IC-tåg men inte för Pendolino (S).
+  const dbSeatOk = cs.every(c=>DB_SEAT.includes(c) || (c==="FI" && /\bIC\b|InterCity/i.test(op))) && !cs.every(c=>c==="HU");
+  if(!night && dbSeatOk && p.sf.eva && p.st.eva && !/RegioJet|Leo Express/i.test(op)){
     const u = LINK.db(p); if(u) return {seller:"DB (bahn.de)", url:`${u}&et=PASSZUSCHLAG&ar=true`, note:t("rw_db")};
   }
   if(any("PT")) return {url:null, note:t("rw_station")};

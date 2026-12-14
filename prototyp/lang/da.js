@@ -137,4 +137,5 @@ tkPass:"Interrail-pas – kun pladsbilletter",
 tkPassHint:"Hav passets nummer klar. Flere selskaber, for eksempel SJ, spørger efter det, når du bestiller pladsbillet. Nummeret står på passet eller i appen Rail Planner.",
 optTitle:"Frivillig pladsbillet",
 optNote:"Ikke påkrævet, men sikrer en siddeplads. bahn.de sælger kun pladsbilletten.",
+rw_pkp:"Log ind, tilføj passet som periodekort (Season tickets), og vælg det, når du søger. Pladsbillet er påkrævet i EIP.",
 };

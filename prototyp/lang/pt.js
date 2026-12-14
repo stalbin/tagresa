@@ -137,4 +137,5 @@ tkPass:"Passe Interrail – só reservas de lugar",
 tkPassHint:"Tenha à mão o número do passe. Várias companhias, por exemplo a SJ, pedem-no ao reservar lugar. O número está no passe ou na app Rail Planner.",
 optTitle:"Reserva de lugar opcional",
 optNote:"Não é obrigatória, mas garante um lugar. A bahn.de vende só a reserva.",
+rw_pkp:"Inicie sessão, adicione o passe como passe periódico (Season tickets) e escolha-o na pesquisa. A reserva é obrigatória nos EIP.",
 };

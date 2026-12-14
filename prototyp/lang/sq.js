@@ -137,4 +137,5 @@ tkPass:"Pasi Interrail – vetëm rezervime vendesh",
 tkPassHint:"Mbani gati numrin e pasit. Disa kompani, për shembull SJ, e kërkojnë kur rezervoni vendin. Numri është në pas ose në aplikacionin Rail Planner.",
 optTitle:"Rezervim vendi opsional",
 optNote:"Nuk është i detyrueshëm, por siguron një vend. bahn.de shet vetëm rezervimin.",
+rw_pkp:"Hyni, shtoni pasin si biletë periodike (Season tickets) dhe zgjidheni gjatë kërkimit. Në trenat EIP rezervimi është i detyrueshëm.",
 };

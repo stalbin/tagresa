@@ -137,4 +137,5 @@ tkPass:"Interrail-Pass – nur Platzreservierungen",
 tkPassHint:"Halte deine Passnummer bereit. Mehrere Bahnen, zum Beispiel SJ, fragen bei der Platzreservierung danach. Die Nummer steht auf dem Pass oder in der App Rail Planner.",
 optTitle:"Freiwillige Platzreservierung",
 optNote:"Nicht nötig, sichert aber einen Sitzplatz. bahn.de verkauft die Reservierung allein.",
+rw_pkp:"Melde dich an, füge den Pass als Zeitkarte (Season tickets) hinzu und wähle ihn bei der Suche. Auf EIP ist eine Reservierung Pflicht.",
 };

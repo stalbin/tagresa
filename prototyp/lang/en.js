@@ -137,4 +137,5 @@ tkPass:"Interrail Pass – seat reservations only",
 tkPassHint:"Have your pass number ready. Several rail companies, for example SJ, ask for it when you book a seat reservation. The number is on your pass or in the Rail Planner app.",
 optTitle:"Optional seat reservation",
 optNote:"Not required, but guarantees a seat. bahn.de sells the reservation on its own.",
+rw_pkp:"Log in, add your pass as a season ticket (Season tickets) and select it when you search. Seat reservation is required on EIP.",
 };

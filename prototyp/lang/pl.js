@@ -137,4 +137,5 @@ tkPass:"Bilet Interrail – tylko rezerwacje miejsc",
 tkPassHint:"Miej pod ręką numer biletu Interrail. Kilku przewoźników, na przykład SJ, prosi o niego przy rezerwacji miejsca. Numer jest na bilecie lub w aplikacji Rail Planner.",
 optTitle:"Dobrowolna rezerwacja miejsca",
 optNote:"Nieobowiązkowa, ale gwarantuje miejsce siedzące. bahn.de sprzedaje samą rezerwację.",
+rw_pkp:"Zaloguj się, dodaj bilet Interrail jako bilet okresowy (Season tickets) i wybierz go podczas wyszukiwania. W EIP rezerwacja jest obowiązkowa.",
 };

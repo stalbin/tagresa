@@ -137,4 +137,5 @@ tkPass:"Interraili pass – ainult kohareserveeringud",
 tkPassHint:"Hoia passi number käepärast. Mitu raudteefirmat, näiteks SJ, küsivad seda kohta broneerides. Number on passil või rakenduses Rail Planner.",
 optTitle:"Vabatahtlik kohareserveering",
 optNote:"Pole kohustuslik, kuid tagab istekoha. bahn.de müüb ainult reserveeringut.",
+rw_pkp:"Logi sisse, lisa pass perioodipiletina (Season tickets) ja vali see otsingul. EIP-rongides on kohareserveering kohustuslik.",
 };

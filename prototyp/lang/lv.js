@@ -137,4 +137,5 @@ tkPass:"Interrail caurlaide – tikai vietu rezervācijas",
 tkPassHint:"Turiet caurlaides numuru pa rokai. Vairāki pārvadātāji, piemēram, SJ, to prasa, rezervējot vietu. Numurs ir uz caurlaides vai lietotnē Rail Planner.",
 optTitle:"Brīvprātīga vietas rezervācija",
 optNote:"Nav obligāta, bet garantē sēdvietu. bahn.de pārdod tikai rezervāciju.",
+rw_pkp:"Piesakieties, pievienojiet caurlaidi kā abonementu (Season tickets) un izvēlieties to meklējot. EIP vilcienos vietas rezervācija ir obligāta.",
 };

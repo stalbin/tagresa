@@ -98,4 +98,19 @@ Inget köptes och ingen inloggning användes.
 Fjärrtåg utan krav på platsbiljett i de länderna visas som "Frivillig platsbiljett" med samma länk (punkt 2 i förslagen ovan).
 För SNCF, Trenitalia, Eurostar och Lyria visas Interrail och b-europe som två likvärdiga knappar, utan avgiftsuppgifter.
 
-Inte prövat: RegioJet och PKP EIP på egna sajter, Vy/Entur, MÁV inrikes, HŽ:s egen sajt, DSB:s app, bahn.de för Greklands, Portugals och Finlands tåg.
+### Fler prov samma dag
+
+| Vad | Resultat |
+|---|---|
+| bahn.de, Helsingfors–Tammerfors | **Ja, 5,50 €** för VR:s IC-tåg; inte för Pendolino (S) |
+| bahn.de, Budapest-Keleti–Szeged (MÁV inrikes) | Nej, "No price information available" (MÁV IC kräver platsbiljett) |
+| bahn.de, Aten–Thessaloniki | Inga tåg hittades |
+| bahn.de, Lissabon–Porto | Nej |
+| PKP EIP | PKP:s egna anvisningar: logga in på ebilet.intercity.pl eller i PKP:s app, lägg till passet under "Season tickets" och välj det vid sökningen. Kräver inloggning, så inte prövat hela vägen. |
+| MÁV, jegy.mav.hu | Cookierutan måste godkännas först, så inte prövat. Enligt resenärsforum finns valet "I only need seat reservation" eller rabatten "Bérlet (pl. InterRail)"; ingen officiell bekräftelse hittades. |
+| RegioJet | Interrails sidor: platsbiljett krävs, 30 % rabatt för passinnehavare inrikes; Interrails tjänst bokar bara 1 klass. regiojet.com:s eget flöde inte bekräftat. |
+| Vy/Entur | Inga uppgifter om platsbiljett för pass hittades. |
+| HŽ | Interrail: inrikes IC bara på stationen, men bahn.de säljer platsbiljett för HŽ IC (se ovan). |
+
+Inbyggt: VR:s IC-tåg via bahn.de, Ungern bara tillsammans med ett annat land, PKP EIP till ebilet.intercity.pl med anvisning om periodbiljetten.
+Inte prövat: DSB:s app, PKP IC/TLK hos bahn.de (bara EIC prövat).

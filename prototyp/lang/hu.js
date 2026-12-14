@@ -137,4 +137,5 @@ tkPass:"Interrail bérlet – csak helyjegyek",
 tkPassHint:"Tartsd kéznél a bérlet számát. Több vasúttársaság, például az SJ, kéri a helyfoglaláskor. A szám a bérleten vagy a Rail Planner alkalmazásban található.",
 optTitle:"Nem kötelező helyjegy",
 optNote:"Nem kötelező, de biztos ülőhelyet ad. A bahn.de önmagában árulja a helyjegyet.",
+rw_pkp:"Jelentkezz be, add hozzá a bérletet (Season tickets), és válaszd ki kereséskor. Az EIP vonatokon kötelező a helyjegy.",
 };

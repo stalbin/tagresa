@@ -137,4 +137,5 @@ tkPass:"Passi Interrail – només reserves de seient",
 tkPassHint:"Tingues a mà el número del passi. Diverses companyies, per exemple SJ, el demanen en reservar seient. El número és al passi o a l'app Rail Planner.",
 optTitle:"Reserva de seient opcional",
 optNote:"No és obligatòria, però garanteix un seient. bahn.de ven només la reserva.",
+rw_pkp:"Inicia la sessió, afegeix el passi com a abonament (Season tickets) i tria'l en cercar. Als EIP la reserva és obligatòria.",
 };

@@ -137,4 +137,5 @@ tkPass:"Vozovnica Interrail – samo rezervacije sedežev",
 tkPassHint:"Imejte pri roki številko vozovnice. Več prevoznikov, na primer SJ, jo zahteva pri rezervaciji sedeža. Številka je na vozovnici ali v aplikaciji Rail Planner.",
 optTitle:"Neobvezna rezervacija sedeža",
 optNote:"Ni obvezna, a zagotavlja sedež. bahn.de prodaja samo rezervacijo.",
+rw_pkp:"Prijavite se, dodajte vozovnico kot terminsko (Season tickets) in jo izberite pri iskanju. Na vlakih EIP je rezervacija obvezna.",
 };
