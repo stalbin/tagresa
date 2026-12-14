@@ -1311,7 +1311,8 @@ function sellerFor(p){
     if(both("AT")){ const u=LINK.sbb(p); if(u) return {seller:SBB_NAME, url:u, note:t("n_sbbAT")}; }
     if(any("AT")) return {seller:"DB (bahn.de)", url:LINK.db(p), note:t("n_dbAT")};
   }
-  if(/^DB\b|DB Fernverkehr|DB Regio/i.test(op) || both("DE") || (any("DE") && /DSB|Österreichische|ÖBB|SNCF|NS\b|Nederlandse Spoorwegen|SNCB|PKP|České|ČD/i.test(op)))
+  // Transitous anger ibland MÁV för EC-tåg Berlin–Praha (ungerska vagnar, 14 dec 2026); med Tyskland i resan säljer bahn.de.
+  if(/^DB\b|DB Fernverkehr|DB Regio/i.test(op) || both("DE") || (any("DE") && /DSB|Österreichische|ÖBB|SNCF|NS\b|Nederlandse Spoorwegen|SNCB|PKP|České|ČD|MÁV/i.test(op)))
     return {seller:"DB (bahn.de)", url:LINK.db(p), note: both("DE")||/^DB/i.test(op) ? null : t("n_dbAlso",{op:latinTxt(op)})};
   return null;
 }
