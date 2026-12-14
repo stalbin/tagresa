@@ -613,9 +613,7 @@ function stationSub(h){
 // Visningsnamn: på svenska appens svenska namn (Köpenhamn), på andra språk stationens lokala namn (København H).
 // Visningsnamn: svenska namnet på svenska, annars namnet på appspråket om stationsdatan har det (Trainline eller Wikidata), annars det lokala.
 const disp = s => !s ? "" : LANG==="sv" ? s.name : (s.ln && s.ln[LANG]!=null ? s.names[s.ln[LANG]] : (s.local || s.name));
-const pickDefault = (q,c) => (searchStations(q,10).find(h=>h.s.c===c)||{}).s || null;
-state.from = state.from || pickDefault("Bergen","NO");
-state.to = state.to || pickDefault("Madrid","ES");
+// Inga förvalda stationer: fälten är tomma när appen öppnas (ändrat 14 dec 2026; förut Bergen → Madrid).
 // Inne i Android- eller iOS-appen (sidan läses från appens egna filer): ingen prototyptext och inget exempel med påhittade priser,
 // eftersom butikerna inte godtar demoversioner. Webbprototypen visar dem som förut.
 const IN_APP = location.protocol==="file:" || location.hostname==="appassets.androidplatform.net";
