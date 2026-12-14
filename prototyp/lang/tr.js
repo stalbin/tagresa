@@ -140,4 +140,5 @@ optNote:"Zorunlu değil ama koltuk garantiler. bahn.de yalnızca rezervasyonu sa
 rw_pkp:"Giriş yapın, pass'inizi abonman olarak (Season tickets) ekleyin ve aramada seçin. EIP trenlerinde rezervasyon zorunludur.",
 rw_irBe:"Şirket kendi sitesinde pass rezervasyonu satmıyor. Interrail veya b-europe üzerinden ayırtın.",
 ferry:"Feribot", ferryTitle:"Yol üzerindeki feribotlar", ferryNote:"Feribot tarifeleri genellikle uygulamada yoktur. Kalkışları ve fiyatları denizcilik şirketinde görün. Liman istasyondan biraz uzakta olabilir.", ferryIr:"Birçok feribot şirketi Interrail pasıyla indirim yapar.", ferryIrLink:"Interrail avantajları", n_ferry:"Feribot bileti denizcilik şirketinden alınır. Liman istasyondan biraz uzakta olabilir.",
+scenic:"Manzaralı hat", sc_mtn:"dağlar", sc_coast:"kıyı ve deniz", sc_river:"nehir vadisi", sc_lake:"göller", sc_pano:"{train} panorama treni aynı yoldan gider; rezervasyon gerektirir ve ek ücretlidir. Normal trenler gerektirmez.",
 };

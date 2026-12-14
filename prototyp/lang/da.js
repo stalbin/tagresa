@@ -140,4 +140,5 @@ optNote:"Ikke påkrævet, men sikrer en siddeplads. bahn.de sælger kun pladsbil
 rw_pkp:"Log ind, tilføj passet som periodekort (Season tickets), og vælg det, når du søger. Pladsbillet er påkrævet i EIP.",
 rw_irBe:"Selskabet sælger ikke pladsbilletter til pas på sin egen hjemmeside. Bestil via Interrail eller b-europe.",
 ferry:"Færge", ferryTitle:"Færger på vejen", ferryNote:"Færgernes køreplaner findes som regel ikke i appen. Se afgange og priser hos rederiet. Havnen kan ligge et stykke fra stationen.", ferryIr:"Mange rederier giver rabat med et Interrail-pas.", ferryIrLink:"Interrails fordele", n_ferry:"Færgebilletten købes hos rederiet. Havnen kan ligge et stykke fra stationen.",
+scenic:"Smuk strækning", sc_mtn:"bjerge", sc_coast:"kyst og hav", sc_river:"floddal", sc_lake:"søer", sc_pano:"Panoramatoget {train} kører samme vej; det kræver pladsbillet og koster ekstra. Almindelige tog gør ikke.",
 };

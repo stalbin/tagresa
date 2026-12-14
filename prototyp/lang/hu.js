@@ -140,4 +140,5 @@ optNote:"Nem kötelező, de biztos ülőhelyet ad. A bahn.de önmagában árulja
 rw_pkp:"Jelentkezz be, add hozzá a bérletet (Season tickets), és válaszd ki kereséskor. Az EIP vonatokon kötelező a helyjegy.",
 rw_irBe:"A társaság a saját honlapján nem árul helyjegyet bérletekhez. Foglalj az Interrailen vagy a b-europe-on.",
 ferry:"Komp", ferryTitle:"Kompok az útvonalon", ferryNote:"A kompok menetrendje többnyire nincs az alkalmazásban. Az indulásokat és árakat a hajótársaságnál találod. A kikötő kissé messze lehet az állomástól.", ferryIr:"Sok hajótársaság kedvezményt ad Interrail bérlettel.", ferryIrLink:"Interrail kedvezmények", n_ferry:"A kompjegyet a hajótársaságnál veheted meg. A kikötő kissé messze lehet az állomástól.",
+scenic:"Festői útvonal", sc_mtn:"hegyek", sc_coast:"tengerpart", sc_river:"folyóvölgy", sc_lake:"tavak", sc_pano:"A(z) {train} panorámavonat ugyanazon az útvonalon jár; helyjegy kell hozzá, és felárat kell fizetni. A rendes vonatokra nem.",
 };

@@ -140,4 +140,5 @@ optNote:"Mhix obbligatorja, iżda tiggarantixxi siġġu. bahn.de tbigħ ir-riże
 rw_pkp:"Idħol, żid il-pass bħala biljett perjodiku (Season tickets) u agħżlu meta tfittex. Fuq l-EIP ir-riżervazzjoni hija obbligatorja.",
 rw_irBe:"Il-kumpanija ma tbigħx riżervazzjonijiet għall-pass fuq is-sit tagħha. Ibbukkja permezz ta' Interrail jew b-europe.",
 ferry:"Vapur", ferryTitle:"Vapuri fit-triq", ferryNote:"L-iskedi tal-vapuri normalment mhumiex fl-app. Ara t-tluq u l-prezzijiet għand il-kumpanija. Il-port jista’ jkun ftit ’il bogħod mill-istazzjon.", ferryIr:"Ħafna kumpaniji tal-vapuri jagħtu skont bil-pass Interrail.", ferryIrLink:"Il-vantaġġi ta’ Interrail", n_ferry:"Il-biljett tal-vapur jinxtara għand il-kumpanija. Il-port jista’ jkun ftit ’il bogħod mill-istazzjon.",
+scenic:"Rotta sabiħa", sc_mtn:"muntanji", sc_coast:"kosta u baħar", sc_river:"wied tax-xmara", sc_lake:"lagi", sc_pano:"Il-ferrovija panoramika {train} tagħmel l-istess rotta; teħtieġ riżerva u tiswa aktar. Il-ferroviji normali le.",
 };

@@ -140,4 +140,5 @@ optNote:"Nuk është i detyrueshëm, por siguron një vend. bahn.de shet vetëm 
 rw_pkp:"Hyni, shtoni pasin si biletë periodike (Season tickets) dhe zgjidheni gjatë kërkimit. Në trenat EIP rezervimi është i detyrueshëm.",
 rw_irBe:"Kompania nuk shet rezervime për pasa në faqen e saj. Rezervoni përmes Interrail ose b-europe.",
 ferry:"Traget", ferryTitle:"Tragete gjatë rrugës", ferryNote:"Oraret e trageteve zakonisht nuk janë në aplikacion. Shikoni nisjet dhe çmimet te kompania detare. Porti mund të jetë pak larg stacionit.", ferryIr:"Shumë kompani detare japin zbritje me kartën Interrail.", ferryIrLink:"Përfitimet e Interrail", n_ferry:"Bileta e tragetit blihet te kompania detare. Porti mund të jetë pak larg stacionit.",
+scenic:"Rrugë piktoreske", sc_mtn:"male", sc_coast:"bregdet dhe det", sc_river:"lugina e lumit", sc_lake:"liqene", sc_pano:"Treni panoramik {train} bën të njëjtën rrugë; kërkon rezervim dhe kushton më shumë. Trenat e zakonshëm jo.",
 };

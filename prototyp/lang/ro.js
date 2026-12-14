@@ -140,4 +140,5 @@ optNote:"Nu este obligatorie, dar îți garantează un loc. bahn.de vinde doar r
 rw_pkp:"Autentifică-te, adaugă permisul ca abonament (Season tickets) și alege-l la căutare. Pe trenurile EIP rezervarea este obligatorie.",
 rw_irBe:"Compania nu vinde rezervări pentru permise pe site-ul propriu. Rezervă prin Interrail sau b-europe.",
 ferry:"Feribot", ferryTitle:"Feriboturi pe traseu", ferryNote:"Orarele feriboturilor de obicei nu sunt în aplicație. Vezi plecările și prețurile la compania de navigație. Portul poate fi la oarecare distanță de gară.", ferryIr:"Multe companii de feriboturi oferă reducere cu permisul Interrail.", ferryIrLink:"Avantaje Interrail", n_ferry:"Biletul de feribot se cumpără de la compania de navigație. Portul poate fi la oarecare distanță de gară.",
+scenic:"Traseu pitoresc", sc_mtn:"munți", sc_coast:"coastă și mare", sc_river:"vale de râu", sc_lake:"lacuri", sc_pano:"Trenul panoramic {train} merge pe același traseu; necesită rezervare și costă în plus. Trenurile obișnuite nu.",
 };

@@ -140,4 +140,5 @@ optNote:"Pole kohustuslik, kuid tagab istekoha. bahn.de müüb ainult reserveeri
 rw_pkp:"Logi sisse, lisa pass perioodipiletina (Season tickets) ja vali see otsingul. EIP-rongides on kohareserveering kohustuslik.",
 rw_irBe:"Ettevõte ei müü passi kohareserveeringuid oma veebilehel. Broneeri Interraili või b-europe kaudu.",
 ferry:"Praam", ferryTitle:"Laevad teel", ferryNote:"Laevade sõiduplaane rakenduses enamasti ei ole. Väljumised ja hinnad leiad laevafirmast. Sadam võib olla jaamast mõne maa kaugusel.", ferryIr:"Paljud laevafirmad annavad Interrail-passiga allahindlust.", ferryIrLink:"Interraili soodustused", n_ferry:"Laevapilet ostetakse laevafirmast. Sadam võib olla jaamast mõne maa kaugusel.",
+scenic:"Kaunis lõik", sc_mtn:"mäed", sc_coast:"rannik ja meri", sc_river:"jõeorg", sc_lake:"järved", sc_pano:"Panoraamrong {train} sõidab sama teed; see nõuab kohareserveeringut ja maksab lisaks. Tavalised rongid ei nõua.",
 };

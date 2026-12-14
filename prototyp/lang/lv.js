@@ -140,4 +140,5 @@ optNote:"Nav obligāta, bet garantē sēdvietu. bahn.de pārdod tikai rezervāci
 rw_pkp:"Piesakieties, pievienojiet caurlaidi kā abonementu (Season tickets) un izvēlieties to meklējot. EIP vilcienos vietas rezervācija ir obligāta.",
 rw_irBe:"Uzņēmums savā vietnē nepārdod vietu rezervācijas caurlaidēm. Rezervējiet ar Interrail vai b-europe starpniecību.",
 ferry:"Prāmis", ferryTitle:"Prāmji ceļā", ferryNote:"Prāmju saraksti lietotnē parasti nav. Atiešanas laikus un cenas skatiet pārvadātāja vietnē. Osta var atrasties zināmā attālumā no stacijas.", ferryIr:"Daudzi prāmju pārvadātāji ar Interrail biļeti piešķir atlaidi.", ferryIrLink:"Interrail priekšrocības", n_ferry:"Prāmja biļeti pērk pie pārvadātāja. Osta var atrasties zināmā attālumā no stacijas.",
+scenic:"Skaists posms", sc_mtn:"kalni", sc_coast:"piekraste un jūra", sc_river:"upes ieleja", sc_lake:"ezeri", sc_pano:"Panorāmas vilciens {train} brauc pa to pašu ceļu; tam vajadzīga vietas rezervācija un tas maksā papildus. Parastajiem vilcieniem nevajag.",
 };

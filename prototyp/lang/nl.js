@@ -140,4 +140,5 @@ optNote:"Niet verplicht, maar je bent zeker van een zitplaats. bahn.de verkoopt 
 rw_pkp:"Log in, voeg je pass toe als abonnement (Season tickets) en kies hem bij het zoeken. Reserveren is verplicht in EIP-treinen.",
 rw_irBe:"De vervoerder verkoopt geen reserveringen voor passen op de eigen website. Boek via Interrail of b-europe.",
 ferry:"Veerboot", ferryTitle:"Veerboten onderweg", ferryNote:"De dienstregelingen van veerboten staan meestal niet in de app. Bekijk vertrektijden en prijzen bij de rederij. De haven kan een eind van het station liggen.", ferryIr:"Veel rederijen geven korting met een Interrail-pas.", ferryIrLink:"Interrail-voordelen", n_ferry:"Het veerbootticket koop je bij de rederij. De haven kan een eind van het station liggen.",
+scenic:"Mooie route", sc_mtn:"bergen", sc_coast:"kust en zee", sc_river:"rivierdal", sc_lake:"meren", sc_pano:"De panoramatrein {train} rijdt dezelfde route; daarvoor is een reservering nodig en die kost extra. Gewone treinen niet.",
 };

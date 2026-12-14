@@ -140,4 +140,5 @@ optNote:"Ekki skylda, en tryggir sæti. bahn.de selur sætapöntunina eina og s�
 rw_pkp:"Skráðu þig inn, bættu passanum við sem tímabilskorti (Season tickets) og veldu hann þegar þú leitar. Sætapöntun er skylda í EIP.",
 rw_irBe:"Félagið selur ekki sætapantanir fyrir passa á eigin vef. Pantaðu í gegnum Interrail eða b-europe.",
 ferry:"Ferja", ferryTitle:"Ferjur á leiðinni", ferryNote:"Áætlanir ferjanna eru yfirleitt ekki í appinu. Sjáðu brottfarir og verð hjá ferjufélaginu. Höfnin getur verið nokkuð frá lestarstöðinni.", ferryIr:"Mörg ferjufélög veita afslátt gegn Interrail-passa.", ferryIrLink:"Fríðindi Interrail", n_ferry:"Ferjumiðinn er keyptur hjá ferjufélaginu. Höfnin getur verið nokkuð frá lestarstöðinni.",
+scenic:"Fögur leið", sc_mtn:"fjöll", sc_coast:"strönd og haf", sc_river:"árdalur", sc_lake:"vötn", sc_pano:"Útsýnislestin {train} fer sömu leið; hún krefst sætisbókunar og kostar aukalega. Venjulegar lestir gera það ekki.",
 };
