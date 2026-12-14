@@ -52,3 +52,29 @@ Ukrzaliznytsia, ŽFBiH, MŽT, Trainkos, ADY och VR:s svenska sajt.
 - Zagreb–Split gav inga resor hos Transitous, så HŽ:s länk prövades inte.
 - Ferotrafic (Rumänien) har en parameter för minut på dygnet (`MinutesInDay`), men ingen Ferotrafic-resa ingick i proven.
 - Paris–Lyon med Trenitalias Frecciarossa går till trenitalia.com utan ifylld sökning.
+
+## Språk i länkarna (14 december 2026)
+
+Länken öppnar bolagets sajt på användarens språk om sajten har det, annars på engelska. Kontrollerat i webbläsaren:
+
+| Bolag | Språk som används | Hur |
+|---|---|---|
+| DB | de (bahn.de), en, fr, it, nl, pl, cs, da, es | int.bahn.de/{språk}/… |
+| SJ | sv, annars en | sj.se/en/search-journey/choose-journey/… |
+| SBB | de, fr, it, en | sbb.ch/{språk}?… |
+| Eurostar | fr, nl, de, annars en | search/fr-fr, nl-nl, de-de, uk-en |
+| NS | nl, annars en | ns.nl/en/journeyplanner/ |
+| Rejseplanen | da, de, en | query.exe/mn, dn, en |
+| IDOS | cs, de, sk, en | idos.cz/{språk}/… |
+| cp.sk | sk, de, en | cp.sk/{språk}/… |
+| VR | fi, sv, en | olika sökvägar per språk |
+| LTG Link | lt, annars en | `&lang=en` |
+| Vy | nb, annars en | vy.no/en/see-travel-suggestions |
+| Hellenic Train | el, annars en | `lang=el` |
+| Georgian Railway | ka, annars en | gr.com.ge/ka/… |
+| ŽPCG | sr, bs, hr får /me, annars en | zpcg.me/en/timetable |
+| BDŽ | bg, annars en | razpisanie.bdz.bg/bg/… |
+| PKP, MÁV | pl/hu, annars `lang=en` | sajterna visade engelska i provet, men de kan också följa webbläsarens språk |
+
+Oförändrat: Renfe (sajten stannade på spanska trots språkparameter), SNCF Connect och SŽ (spärrar automatiska besök), CFR och Ferotrafic (alltid engelska), National Rail och Irish Rail (engelska).
+Startsidorna (ÖBB, Trenitalia, Italo, SNCB, ČD, DSB, CP, Elron m.fl.) går till engelsk version om användarens språk inte är bolagets eget.

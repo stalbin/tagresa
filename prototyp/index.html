@@ -1113,38 +1113,41 @@ function htLabel(stop, st){
 }
 const vrCode = id => (/^fi-digitraffic_([A-Za-zÄÖÅäöå]+)_/.exec(id||"")||[])[1];
 
+// Bolagssajtens språk: användarens språk om sajten har det, annars engelska (kontrollerat i webbläsaren 14 dec 2026).
+const siteLang = (langs, def="en") => langs.includes(LANG) ? LANG : def;
+const L_EN = (native, path, en) => LANG===native ? path : en;
 // Länkformat, testade mot respektive sajt 13 dec 2026. p = biljettdel med from/to (hållplatser), sf/st (stationer), t (lokal tid).
 const LINK = {
-  sj: p => `https://www.sj.se/sok-resa/valj-resa/${encodeURIComponent(sjName(p.from.name))}/${encodeURIComponent(sjName(p.to.name))}/${p.t.date}`,
-  db: p => (p.sf.eva&&p.st.eva) ? "https://www.bahn.de/buchung/fahrplan/suche#" + new URLSearchParams({sts:"true", so:p.sf.name, zo:p.st.name,
+  sj: p => `https://www.sj.se/${L_EN("sv","sok-resa/valj-resa","en/search-journey/choose-journey")}/${encodeURIComponent(sjName(p.from.name))}/${encodeURIComponent(sjName(p.to.name))}/${p.t.date}`,
+  db: p => (p.sf.eva&&p.st.eva) ? (LANG==="de" ? "https://www.bahn.de" : "https://int.bahn.de/"+siteLang(["fr","it","nl","pl","cs","da","es"])) + "/buchung/fahrplan/suche#" + new URLSearchParams({sts:"true", so:p.sf.name, zo:p.st.name,
           soid:`A=1@L=${p.sf.eva}@`, zoid:`A=1@L=${p.st.eva}@`, hd:`${p.t.date}T${p.t.time}:00`, hza:"D", kl:String(state.cls), r:"13:16:KLASSENLOS:1"}).toString() : null,
-  sbb: p => (sbbId(p.sf,p.from)&&sbbId(p.st,p.to)) ? `https://www.sbb.ch/en?stops=${encodeURIComponent(p.sf.local+"_I"+sbbId(p.sf,p.from))}~${encodeURIComponent(p.st.local+"_I"+sbbId(p.st,p.to))}&day=${p.t.date}&time=${p.t.time.replace(":","_")}&moment=dep&reduction=none` : null,   // utan reduction=none visar SBB Halbtax-pris (halva priset)
+  sbb: p => (sbbId(p.sf,p.from)&&sbbId(p.st,p.to)) ? `https://www.sbb.ch/${siteLang(["de","fr","it"])}?stops=${encodeURIComponent(p.sf.local+"_I"+sbbId(p.sf,p.from))}~${encodeURIComponent(p.st.local+"_I"+sbbId(p.st,p.to))}&day=${p.t.date}&time=${p.t.time.replace(":","_")}&moment=dep&reduction=none` : null,   // utan reduction=none visar SBB Halbtax-pris (halva priset)
   // Eurostar trafikerar bara St Pancras i London; Transitous läge för St Pancras ligger närmast King's Cross i Trainlines data.
-  eurostar: p => { const u = s => s.c==="GB" ? 7015400 : s.uic; return (u(p.sf)&&u(p.st)) ? `https://www.eurostar.com/search/uk-en?adult=1&origin=${u(p.sf)}&destination=${u(p.st)}&outbound=${p.t.date}` : null; },
+  eurostar: p => { const u = s => s.c==="GB" ? 7015400 : s.uic; return (u(p.sf)&&u(p.st)) ? `https://www.eurostar.com/search/${({fr:"fr-fr",nl:"nl-nl",de:"de-de"})[LANG]||"uk-en"}?adult=1&origin=${u(p.sf)}&destination=${u(p.st)}&outbound=${p.t.date}` : null; },
   renfe: p => (renfeCode(p.from.stopId)&&renfeCode(p.to.stopId)) ? "https://venta.renfe.com/vol/buscarTren.do?" + new URLSearchParams({tipoBusqueda:"autocomplete", currenLocation:"menuBusqueda", vengoderenfecom:"SI",
           cdgoOrigen:renfeCode(p.from.stopId), cdgoDestino:renfeCode(p.to.stopId), idiomaBusqueda:"s", FechaIdaSel:p.t.date.split("-").reverse().join("/"), _fechaIdaVisual:p.t.date.split("-").reverse().join("/"),
           adultos_:"1", ninos_:"0", ninosMenores:"0", numJoven:"0", numDorada:"0", codPromocional:"", plazaH:"false", sinEnlace:"false", asistencia:"false", franjaHoraI:"", franjaHoraV:"", Idioma:"es", Pais:"ES"}).toString() : null,
   // SNCF Connect har ingen sökning med datum i adressen, men en sida per sträcka med lägsta pris per dag.
   sncf: p => `https://www.sncf-connect.com/train/trajet/${slug(p.sf.cityFr)}/${slug(p.st.cityFr)}`,
   // ns.nl:s reseplanerare tar stationsnamn och tid i adressen och visar priset direkt (testat 13 dec 2026)
-  ns: p => `https://www.ns.nl/reisplanner/#/?vertrek=${encodeURIComponent(p.from.name)}&vertrektype=treinstation&aankomst=${encodeURIComponent(p.to.name)}&aankomsttype=treinstation&type=vertrek&tijd=${p.t.date}T${p.t.time}`,
+  ns: p => `https://www.ns.nl/${L_EN("nl","reisplanner","en/journeyplanner")}/#/?vertrek=${encodeURIComponent(p.from.name)}&vertrektype=treinstation&aankomst=${encodeURIComponent(p.to.name)}&aankomsttype=treinstation&type=vertrek&tijd=${p.t.date}T${p.t.time}`,
   // DSB tar inte emot förifyllda sökningar (sparas bara i webbläsaren). Rejseplanen tar sträcka, datum och tid i adressen
   // och visar Rejsekort-priset under "Prisinfo & køb billet" (testat 13 dec 2026).
-  rejseplanen: p => "https://www.rejseplanen.dk/bin/query.exe/mn?" + new URLSearchParams({S:p.from.name, Z:p.to.name,
+  rejseplanen: p => "https://www.rejseplanen.dk/bin/query.exe/"+({da:"mn",de:"dn"}[LANG]||"en")+"?" + new URLSearchParams({S:p.from.name, Z:p.to.name,
           date:p.t.date.slice(2).split("-").reverse().join("."), time:p.t.time, timesel:"depart", start:"1"}).toString().replace(/\+/g,"%20"),
   // PKP Intercity (ebilet) tar stationskoder = DB:s EVA-nummer, datum och tid i adressen och visar priser direkt (testat 13 dec 2026).
-  pkp: p => (p.sf.eva&&p.st.eva) ? `https://ebilet.intercity.pl/wyszukiwanie?dwyj=${p.t.date}&swyj=${p.sf.eva}&sprzy=${p.st.eva}&time=${encodeURIComponent(p.t.time)}&przy=0&sprzez=&ticket100=1010&ticket50=&polbez=0` : null,
+  pkp: p => (p.sf.eva&&p.st.eva) ? `https://ebilet.intercity.pl/wyszukiwanie?dwyj=${p.t.date}&swyj=${p.sf.eva}&sprzy=${p.st.eva}&time=${encodeURIComponent(p.t.time)}&przy=0&sprzez=&ticket100=1010&ticket50=&polbez=0${LANG==="pl"?"":"&lang=en"}` : null,
   // MÁV (jegy.mav.hu) tar koden "00"+UIC och datum; tiden fylls inte i och man trycker själv på Sök (testat 13 dec 2026).
   mav: p => { const c = s => s.mav || (s.uic ? "00"+s.uic : null); const a=c(p.sf), b=c(p.st);
-          return (a&&b) ? `https://jegy.mav.hu/#/?honnan=${a}&hova=${b}&idopont=${p.t.date.replace(/-/g,"")}&indulaserkezes=indulas` : null; },
+          return (a&&b) ? `https://jegy.mav.hu/#/?honnan=${a}&hova=${b}&idopont=${p.t.date.replace(/-/g,"")}&indulaserkezes=indulas${LANG==="hu"?"":"&lang=en"}` : null; },
   // IDOS (Tjeckien) tar stationsnamn, datum och tid och visar priser för ČD och RegioJet direkt (testat 13 dec 2026).
-  idos: p => "https://idos.cz/vlaky/spojeni/vysledky/?" + new URLSearchParams({f:p.from.name, t:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time}).toString().replace(/\+/g,"%20"),
+  idos: p => "https://idos.cz/"+(LANG==="cs"?"":siteLang(["de","sk"])+"/")+"vlaky/spojeni/vysledky/?" + new URLSearchParams({f:p.from.name, t:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time}).toString().replace(/\+/g,"%20"),
   // vr.fi tar VR:s stationskoder (finns i Transitous stopId, t.ex. fi-digitraffic_HKI_10) och datum, och visar priser direkt.
-  vrfi: p => (vrCode(p.from.stopId)&&vrCode(p.to.stopId)) ? `https://www.vr.fi/en/single-ticket-outbound-search-results?from=${encodeURIComponent(vrCode(p.from.stopId))}&to=${encodeURIComponent(vrCode(p.to.stopId))}&outboundDate=${p.t.date}` : null,
+  vrfi: p => (vrCode(p.from.stopId)&&vrCode(p.to.stopId)) ? `https://www.vr.fi/${({fi:"kertalippu-menomatkan-hakutulokset",sv:"sv/enkelbiljett-utresans-sokresultat"})[LANG]||"en/single-ticket-outbound-search-results"}?from=${encodeURIComponent(vrCode(p.from.stopId))}&to=${encodeURIComponent(vrCode(p.to.stopId))}&outboundDate=${p.t.date}` : null,
   // LTG Link (Litauen, även Vilnius–Riga och Polen) tar egna stations-id, datum och antal vuxna; priser direkt.
-  ltg: p => { const a=ltgStop(p.from), b=ltgStop(p.to); return (a&&b) ? `https://bilietas.ltglink.lt/journeys?oStop=${a}&dStop=${b}&oDate=${p.t.date}&fareClasses=BONUS_SCHEME_GROUP.ADULT%2C1` : null; },
+  ltg: p => { const a=ltgStop(p.from), b=ltgStop(p.to); return (a&&b) ? `https://bilietas.ltglink.lt/journeys?oStop=${a}&dStop=${b}&oDate=${p.t.date}&fareClasses=BONUS_SCHEME_GROUP.ADULT%2C1&lang=${L_EN("lt","lt","en")}` : null; },
   // cp.sk (samma system som IDOS) tar namn, datum och tid och visar ZSSK:s priser direkt (testat 13 dec 2026).
-  cpsk: p => "https://cp.sk/vlakbusmhd/spojenie/vysledky/?" + new URLSearchParams({f:p.from.name, t:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time}).toString().replace(/\+/g,"%20"),
+  cpsk: p => "https://cp.sk/"+(LANG==="sk"?"":siteLang(["de"])+"/")+"vlakbusmhd/spojenie/vysledky/?" + new URLSearchParams({f:p.from.name, t:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time}).toString().replace(/\+/g,"%20"),
   // CFR Călători: sida per sträcka med datum; fälten fylls i men sajten visar Cloudflares robotkontroll först (testat 13 dec 2026).
   cfr: p => `https://bilete.cfrcalatori.ro/en-GB/Train-itineraries/${roSlug(p.from.name)}/${roSlug(p.to.name)}?DepartureDate=${p.t.date.split("-").reverse().join(".")}`,
   // Ferotrafic TFI (samma biljettsystem): vanlig GET-sökning med namn och datum, ingen robotkontroll (testat 13 dec 2026).
@@ -1155,17 +1158,17 @@ const LINK = {
           "SelectionNumberOfPassengers[2]":"0", "SelectionNumberOfPassengers[3]":"0", "SelectionNumberOfPassengers[4]":"0", IsSleeperCouchetteServiceRequired:"false"}).toString(),
   // BDŽ:s biljettsajt (bileti.bdz.bg) sparar sökningen i sessionStorage. bdz.bg:s egen sökning skickar till tidtabellen
   // razpisanie.bdz.bg/en/{id}/{id}/{dd.mm.åååå} (format ur bdz.bg:s kod 13 dec 2026; sidan kunde inte öppnas i testet).
-  bdz: p => (bdzId(p.from.stopId)&&bdzId(p.to.stopId)) ? `https://razpisanie.bdz.bg/en/${bdzId(p.from.stopId)}/${bdzId(p.to.stopId)}/${p.t.date.split("-").reverse().join(".")}` : null,
+  bdz: p => (bdzId(p.from.stopId)&&bdzId(p.to.stopId)) ? `https://razpisanie.bdz.bg/${L_EN("bg","bg","en")}/${bdzId(p.from.stopId)}/${bdzId(p.to.stopId)}/${p.t.date.split("-").reverse().join(".")}` : null,
   // SŽ (Slovenien): tidtabellen tar SŽ:s stationskoder = UIC utan landsprefix 79 (Ljubljana 7942300 -> 42300) och datum.
   // Sidan stoppades av Cloudflares robotkontroll i testet 13 dec 2026; om den visar pris är okänt.
   sz: p => { const c = s => (s.uic && String(s.uic).startsWith("79")) ? String(s.uic).slice(2) : null; const a=c(p.sf), b=c(p.st);
           return (a&&b) ? `https://potniski.sz.si/en/timetable-results/?action=timetables_search&current-language=en&departure-date=${p.t.date.split("-").reverse().join(".")}&entry-station=${a}&exit-station=${b}` : null; },
   // ŽPCG (Montenegro, även Bar–Belgrad): tidtabell med stationsnamn och datum, köpknapp per tåg till tickets-zpcg.me (testat 13 dec 2026).
   georail: p => { const a=GR_CODES[kaukId(p.from.stopId)], b=GR_CODES[kaukId(p.to.stopId)];
-    return (a&&b) ? "https://gr.com.ge/en/search?" + new URLSearchParams({startStationCode:a, endStationCode:b, departureDateFrom:p.t.date, standard_passengers:"1", child_passengers:"0", disabled_passengers:"0"}) : null; },
+    return (a&&b) ? "https://gr.com.ge/"+L_EN("ka","ka","en")+"/search?" + new URLSearchParams({startStationCode:a, endStationCode:b, departureDateFrom:p.t.date, standard_passengers:"1", child_passengers:"0", disabled_passengers:"0"}) : null; },
   scr: p => { const a=SCR_IDS[kaukId(p.from.stopId)], b=SCR_IDS[kaukId(p.to.stopId)], lo=Date.parse(p.t.date+"T00:00:00+04:00"), from=Math.max(lo, Date.parse(p.start)-10*60000);   // listan börjar strax före avgången
     return (a&&b) ? `https://pass.railway.am/search?startStation=${a}&endStation=${b}&lowDate=${from}&highDate=${lo+864e5-1}` : null; },
-  zpcg: p => "https://www.zpcg.me/me/red-voznje?" + new URLSearchParams({od:p.from.name, do:p.to.name, datum:p.t.date}).toString(),
+  zpcg: p => "https://www.zpcg.me/"+(["sr","bs","hr"].includes(LANG)?"me/red-voznje":"en/timetable")+"?" + new URLSearchParams({od:p.from.name, do:p.to.name, datum:p.t.date}).toString(),
   // Irish Rail: reseplaneraren (HAFAS) tar stationsnamn och datum i adressen och visar pris per avgång (Low/Medium/Full/First),
   // även för Enterprise Dublin–Belfast. Tiden ignoreras. Testat 13 dec 2026: Dublin Heuston–Cork från €21.49, Connolly–Belfast från €13.99.
   irishrail: p => "https://journeyplanner.irishrail.ie/?" + new URLSearchParams({S:p.from.name, Z:p.to.name, date:p.t.date.split("-").reverse().join("."), time:p.t.time, timesel:"depart", start:"1"}).toString().replace(/\+/g,"%20"),
@@ -1174,8 +1177,8 @@ const LINK = {
   nre: p => (p.sf.crs&&p.st.crs) ? `https://www.nationalrail.co.uk/journey-planner/?type=single&origin=${p.sf.crs}&destination=${p.st.crs}&leavingType=departing&leavingDate=${p.t.date.slice(8,10)}${p.t.date.slice(5,7)}${p.t.date.slice(2,4)}&leavingHour=${p.t.time.slice(0,2)}&leavingMin=${p.t.time.slice(3,5)}&adults=1&extraTime=0#O` : null,
   // Hellenic Train: handoff-adressen som hellenictrain.gr:s sökformulär använder; namn, datum (dd-mm-åååå) och timme.
   // Visar pris direkt (testat 13 dec 2026: Athens–Thessaloniki 20 dec, € 43,00).
-  hellenic: p => { const a=htLabel(p.from,p.sf), b=htLabel(p.to,p.st); return (a&&b) ? "https://newtickets.hellenictrain.gr/Channels.HellenicTrainWeb/website/auth/handoff?" + new URLSearchParams({action:"searchTickets", lang:"en", noOfAdults:"1", noOfChildren:"0", departureStation:a, arrivalStation:b, departureDate:p.t.date.split("-").reverse().join("-"), departureTime:p.t.time.slice(0,2)}).toString() : null; },
-  vy: p => (nsr(p.from.stopId)&&nsr(p.to.stopId)) ? "https://www.vy.no/se-reiseforslag?" + new URLSearchParams({fromDateTime:new Date(new Date(p.start).getTime()-10*60000).toISOString(),
+  hellenic: p => { const a=htLabel(p.from,p.sf), b=htLabel(p.to,p.st); return (a&&b) ? "https://newtickets.hellenictrain.gr/Channels.HellenicTrainWeb/website/auth/handoff?" + new URLSearchParams({action:"searchTickets", lang:L_EN("el","el","en"), noOfAdults:"1", noOfChildren:"0", departureStation:a, arrivalStation:b, departureDate:p.t.date.split("-").reverse().join("-"), departureTime:p.t.time.slice(0,2)}).toString() : null; },
+  vy: p => (nsr(p.from.stopId)&&nsr(p.to.stopId)) ? "https://www.vy.no/"+L_EN("nb","se-reiseforslag","en/see-travel-suggestions")+"?" + new URLSearchParams({fromDateTime:new Date(new Date(p.start).getTime()-10*60000).toISOString(),
           from:p.from.name, fromExternalId:"NSR:"+nsr(p.from.stopId), fromPosition:`${p.from.lat},${p.from.lon}`,
           to:p.to.name, toExternalId:"NSR:"+nsr(p.to.stopId), toPosition:`${p.to.lat},${p.to.lon}`, includeModes:"train"}).toString() : null,
 };
@@ -1184,33 +1187,33 @@ function sellerFor(p){
   const op=p.op, cs=[p.sf.c,p.st.c];
   const both = c => cs.every(x=>x===c), any = c => cs.includes(c);
   if(/^SJ\b/i.test(op)) return {seller:"SJ", url:LINK.sj(p)};
-  if(/^VR\b|VR Snabbtåg/i.test(op) && (any("FI") || vrCode(p.from.stopId))){ const u=LINK.vrfi(p); if(u) return {seller:"VR Finland", url:u}; return {seller:"VR Finland", url:"https://www.vr.fi/en", note:t("n_noprefill")}; }
-  if(/^VR\b|VR Snabbtåg/i.test(op)) return {seller:"VR", url:"https://vrresa.se/boka-resa", note:t("n_noprefill")};
+  if(/^VR\b|VR Snabbtåg/i.test(op) && (any("FI") || vrCode(p.from.stopId))){ const u=LINK.vrfi(p); if(u) return {seller:"VR Finland", url:u}; return {seller:"VR Finland", url:"https://www.vr.fi/"+({fi:"",sv:"sv"}[LANG]??"en"), note:t("n_noprefill")}; }
+  if(/^VR\b|VR Snabbtåg/i.test(op)) return {seller:"VR", url:L_EN("sv","https://vrresa.se/boka-resa","https://vrresa.se/en"), note:t("n_noprefill")};
   if(/LTG/i.test(op)){ const u=LINK.ltg(p); if(u) return {seller:"LTG Link", url:u}; }
   // CP:s nya sajt sparar sökningen i webbläsaren, inte i adressen; varken SBB eller Trainline visar CP-priser (testat 13 dec 2026).
-  if(/Comboios de Portugal|^CP\b/i.test(op)) return {seller:"CP", url:"https://www.cp.pt/en", note:t("n_noprefill")};
-  if(/Elron/i.test(op)) return {seller:"Elron", url:"https://elron.ee/en", note:t("n_noprefill")};
+  if(/Comboios de Portugal|^CP\b/i.test(op)) return {seller:"CP", url:"https://www.cp.pt/"+L_EN("pt","pt","en"), note:t("n_noprefill")};
+  if(/Elron/i.test(op)) return {seller:"Elron", url:"https://elron.ee/"+L_EN("et","","en"), note:t("n_noprefill")};
   if(/CFR/i.test(op) || (both("RO") && !/ferotrafic|TFI|regio|astra|softrans/i.test(op))) return {seller:"CFR Călători", url:LINK.cfr(p), note:t("n_cfr")};
   if(/Ferotrafic|\bTFI\b/i.test(op)) return {seller:"Ferotrafic", url:LINK.tfi(p), note:t("n_ferotrafic")};
   if(/Calea Ferat|\bCFM\b/i.test(op)) return {seller:"CFM", url:null, note:t("n_cfm")};
-  if(/БДЖ|BDZ|BDŽ/i.test(op)){ const u=LINK.bdz(p); return {seller:"BDŽ", url:u||"https://bileti.bdz.bg/", note:t(u?"n_bdz":"n_noprefill")}; }
+  if(/БДЖ|BDZ|BDŽ/i.test(op)){ const u=LINK.bdz(p); return {seller:"BDŽ", url:u||"https://bileti.bdz.bg/"+L_EN("bg","","en"), note:t(u?"n_bdz":"n_noprefill")}; }
   if(both("GB") && !/eurostar/i.test(op)){ const u=LINK.nre(p); if(u) return {seller:"National Rail", url:u, note:t("n_nre")}; }
   if(/Iarnród|Irish Rail/i.test(op)) return {seller:"Irish Rail", url:LINK.irishrail(p), note:t("n_pickDep")};
   // Ukraina: Transitous anger ofta PKP Intercity eller MÁV även för tåg inom Ukraina (t.ex. Kyiv–Kharkiv), så landet avgör.
   // booking.uz.gov.ua visade Cloudflares robotkontroll och app.uz.gov.ua hänvisar till appen (testat 13 dec 2026).
-  if(both("UA") || /Ukrzaliznyts|Укрзалізниц/i.test(op)) return {seller:"Ukrzaliznytsia", url:"https://booking.uz.gov.ua/en/", note:t("n_uz")};
-  if(/Hellenic Train/i.test(op)){ const u=LINK.hellenic(p); return {seller:"Hellenic Train", url:u||"https://www.hellenictrain.gr/en/", note:u?null:t("n_noprefill")}; }
-  if(/TCDD/i.test(op)) return {seller:"TCDD", url:"https://ebilet.tcddtasimacilik.gov.tr/", note:t("n_noprefill")};
+  if(both("UA") || /Ukrzaliznyts|Укрзалізниц/i.test(op)) return {seller:"Ukrzaliznytsia", url:"https://booking.uz.gov.ua/"+L_EN("uk","","en/"), note:t("n_uz")};
+  if(/Hellenic Train/i.test(op)){ const u=LINK.hellenic(p); return {seller:"Hellenic Train", url:u||"https://www.hellenictrain.gr/"+L_EN("el","","en/"), note:u?null:t("n_noprefill")}; }
+  if(/TCDD/i.test(op)) return {seller:"TCDD", url:"https://ebilet.tcddtasimacilik.gov.tr/"+L_EN("tr","","en"), note:t("n_noprefill")};
   // Balkan (testat 13 dec 2026)
   // Transitous anger ibland ÖBB för tåg inom Slovenien (Ljubljana–Maribor, kontrollerat 14 dec 2026), så landet avgör.
   if(/SŽ|Slovenske železnice|Potniški promet/i.test(op) || both("SI")){ const u=LINK.sz(p); return {seller:"SŽ", url:u||"https://potniski.sz.si/en/", note:t(u?"n_sz":"n_noprefill")}; }
-  if(/HŽ|HZ Putnički|Putnički prijevoz/i.test(op)) return {seller:"HŽ", url:"https://prodaja.hzpp.hr/", note:t("n_noprefill")};
+  if(/HŽ|HZ Putnički|Putnički prijevoz/i.test(op)) return {seller:"HŽ", url:"https://prodaja.hzpp.hr/"+L_EN("hr","","en"), note:t("n_noprefill")};
   if(/Crne Gore|ZPCG|ŽPCG/i.test(op)) return {seller:"ŽPCG", url:LINK.zpcg(p), note:t("n_zpcg")};
-  if(/Željeznice FBiH|ŽFBiH|ZFBiH/i.test(op)) return {seller:"ŽFBiH", url:"https://www.zfbh.ba/", note:t("n_zfbih")};
+  if(/Željeznice FBiH|ŽFBiH|ZFBiH/i.test(op)) return {seller:"ŽFBiH", url:"https://www.zfbh.ba/"+(["bs","hr","sr"].includes(LANG)?"":"en"), note:t("n_zfbih")};
   if(/Македонски Железници|Makedonski|MŽ Transport|mzt/i.test(op)) return {seller:"MŽT", url:"https://mzt.mk/%d1%86%d0%b5%d0%bd%d0%b8-%d0%bf%d0%be-%d1%80%d0%b5%d0%bb%d0%b0%d1%86%d0%b8%d0%b8/", note:t("n_mzt")};
   if(/Trainkos/i.test(op)) return {seller:"Trainkos", url:"https://trainkos.com/orari", note:t("n_trainkos")};
   // Kaukasus (testat 13 dec 2026). Georgian Railway säljer inrikes Georgien och nattåget Tbilisi–Jerevan (båda riktningarna).
-  if(/Georgian Railway/i.test(op) || both("GE") || (any("GE") && any("AM"))){ const u=LINK.georail(p); return {seller:"Georgian Railway", url:u||"https://gr.com.ge/en", note:t(u?"n_filledPrice":"n_noprefill")}; }
+  if(/Georgian Railway/i.test(op) || both("GE") || (any("GE") && any("AM"))){ const u=LINK.georail(p); return {seller:"Georgian Railway", url:u||"https://gr.com.ge/"+L_EN("ka","ka","en"), note:t(u?"n_filledPrice":"n_noprefill")}; }
   if(/South Caucasus Railway/i.test(op) && both("AM")){ const u=LINK.scr(p); return {seller:"South Caucasus Railway", url:u||"https://pass.railway.am/", note:t(u?"n_scr":"n_noprefill")}; }
   if(/South Caucasus Railway/i.test(op)) return {seller:"South Caucasus Railway", url:"https://ticket.railway.am/en", note:t("n_noprefill")};
   if(/Azerbaijan Railways|ADY/i.test(op)) return {seller:"ADY", url:"https://ticket.ady.az/en", note:t("n_robot")};
@@ -1226,10 +1229,10 @@ function sellerFor(p){
     return {seller:"SNCF Connect", url:LINK.sncf(p), note:t("n_sncf")};
   if(both("NL") && !/international|eurostar/i.test(op)) return {seller:"NS", url:LINK.ns(p)};
   if(both("DK") && !/öresund|oresund/i.test(op)) return {seller:"DSB via Rejseplanen", url:LINK.rejseplanen(p), note:t("n_rejseplanen")};
-  if(/SNCB|NMBS/i.test(op) || both("BE")) return {seller:"SNCB", url:"https://www.belgiantrain.be/", note:t("n_noprefill")};
+  if(/SNCB|NMBS/i.test(op) || both("BE")) return {seller:"SNCB", url:"https://www.belgiantrain.be/"+siteLang(["nl","fr","de"]), note:t("n_noprefill")};
   // Trenitalias egen sökning går inte att länka till; SBB visar pris för Frecciarossa/-argento/-bianca inom Italien, men inte för regionaltåg (testat 13 dec 2026).
   if((/Trenitalia/i.test(op) || both("IT")) && !/Italo|NTV/i.test(op) && p.allHs && both("IT")){ const u=LINK.sbb(p); if(u) return {seller:SBB_NAME, url:u, note:t("n_sbbFreccia")}; }
-  if(/Trenitalia/i.test(op) || (both("IT") && !/Italo|NTV/i.test(op))) return {seller:"Trenitalia", url:"https://www.trenitalia.com/", note:t("n_noprefill")};
+  if(/Trenitalia/i.test(op) || (both("IT") && !/Italo|NTV/i.test(op))) return {seller:"Trenitalia", url:"https://www.trenitalia.com/"+L_EN("it","it","en")+".html", note:t("n_noprefill")};
   if(!any("DE")){
     if(both("PL") || (/PKP|Intercity/i.test(op) && any("PL"))){ const u=LINK.pkp(p); if(u) return {seller:"PKP Intercity", url:u}; }
     if(any("HU")){ const u=LINK.mav(p); if(u) return {seller:"MÁV", url:u, note:t("n_mav")}; }
@@ -1243,9 +1246,9 @@ function sellerFor(p){
   return null;
 }
 // Bolagens webbplatser när Transitous inte har någon adress eller när länken inte kan fyllas i.
-const SITES = [[/SNCF/i,"https://www.sncf-connect.com/"],[/European Sleeper/i,"https://www.europeansleeper.eu/"],[/Österreichische|ÖBB/i,"https://www.oebb.at/"],
-  [/Snälltåget/i,"https://www.snalltaget.se/"],[/Trenitalia/i,"https://www.trenitalia.com/"],[/Italo|NTV/i,"https://www.italotreno.com/"],[/NS International/i,"https://www.nsinternational.com/"],[/^NS$|Nederlandse Spoorwegen/i,"https://www.ns.nl/"],
-  [/SNCB|NMBS/i,"https://www.belgiantrain.be/"],[/PKP|Intercity/i,"https://www.intercity.pl/"],[/České|ČD/i,"https://www.cd.cz/"],[/^DSB/i,"https://www.dsb.dk/"],[/Renfe/i,"https://www.renfe.com/"],[/Iryo/i,"https://iryo.eu/"],[/Ouigo/i,"https://www.ouigo.com/"]];
+const SITES = [[/SNCF/i,"https://www.sncf-connect.com/"],[/European Sleeper/i,"https://www.europeansleeper.eu/"],[/Österreichische|ÖBB/i,"https://www.oebb.at/"+L_EN("de","de/","en/")],
+  [/Snälltåget/i,"https://www.snalltaget.se/"],[/Trenitalia/i,"https://www.trenitalia.com/"+L_EN("it","it","en")+".html"],[/Italo|NTV/i,"https://www.italotreno.com/"+L_EN("it","it","en")],[/NS International/i,"https://www.nsinternational.com/"],[/^NS$|Nederlandse Spoorwegen/i,"https://www.ns.nl/"+L_EN("nl","","en")],
+  [/SNCB|NMBS/i,"https://www.belgiantrain.be/"+siteLang(["nl","fr","de"])],[/PKP|Intercity/i,"https://www.intercity.pl/"+L_EN("pl","pl/","en/")],[/České|ČD/i,"https://www.cd.cz/"+L_EN("cs","","en/")],[/^DSB/i,"https://www.dsb.dk/"+L_EN("da","","en/")],[/Renfe/i,"https://www.renfe.com/es/"+siteLang(["es","ca"])],[/Iryo/i,"https://iryo.eu/"+siteLang(["es"])],[/Ouigo/i,"https://www.ouigo.com/"+L_EN("fr","","en/")]];
 // Delar upp resan i biljettdelar: tåg i följd hos samma bolag blir en del.
 // Lokaltrafik (RER, tunnelbana, spårvagn, pendeltåg) har fasta priser och köps på plats, så den får en informationsrad i stället för prissökning.
 function localInfo(p){
