@@ -1422,8 +1422,11 @@ function seenInput(a, p, idx){
 }
 // ---------- Prislistan: användarens egna priser per köp, summerade i användarens valuta ----------
 function priceSum(a, parts){
-  const seen = seenFor(a), buy = parts.map((p,i)=>[p,i]).filter(([p])=>!p.local);
-  const rows = buy.map(([p,i])=>({p, i, m: seen[i] && seen[i].amount>0 ? seen[i] : null}));
+  const seen = seenFor(a), got = k => seen[k] && seen[k].amount>0 ? seen[k] : null, rows = [];
+  // bahn.de-köp med flera tåg: bahn.de-priset om det är ifyllt, annars priserna per tåg om något av dem är ifyllt.
+  parts.forEach((p,i)=>{ if(p.local) return;
+    if(p.alts && !got(i) && p.alts.some((x,j)=>got(i+"-"+j))) p.alts.forEach((x,j)=>rows.push({p:x, i:i+"-"+j, m:got(i+"-"+j)}));
+    else rows.push({p, i, m:got(i)}); });
   const filled = rows.filter(r=>r.m), fresh = ratesFresh();
   const conv = filled.filter(r=>fresh && toEUR(r.m)!=null), noRate = filled.filter(r=>!fresh || toEUR(r.m)==null);
   return {rows, filled, conv, noRate, all: filled.length===rows.length && rows.length>0,
@@ -1533,19 +1536,20 @@ function renderLiveDetail(){
       ? `<div class="stop" style="margin:10px 0"><div><strong>🚇 ${p.line?p.line+": ":""}${p.from} → ${p.to}</strong></div><div style="margin-top:2px">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent)">${p.seller} ›</a>`:""}</div></div>`
       : `<div style="margin:10px 0"><div style="font-size:13px"><strong>${p.dep?p.dep+" ":""}${p.from} → ${p.to}</strong> <span class="orig">${latinTxt(p.op)}</span></div>
       ${p.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:6px" href="${p.url}" target="_blank" rel="noopener" data-buy="${idx}">${t("seeAt",{seller:p.seller})} ›</a>${p.note?`<div class="orig" style="margin-top:4px">${p.note}</div>`:''}${p.noTime?`<div class="orig" style="margin-top:4px"><strong>${t("tixPickDep",{time:p.dep})}</strong></div>`:''}`:`<div class="orig">${p.note||t("noLink")}</div>`}
-      ${p.alts?`<div class="alts"><div style="margin-top:6px;color:var(--text)">${t("n_mergedAlt",{n:p.merged})}</div>${p.alts.map(x=>`<div style="margin-top:8px"><div style="font-size:13px;color:var(--text)">${x.dep?x.dep+" ":""}${x.from} → ${x.to} <span class="orig">${latinTxt(x.op)}</span></div>${x.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:4px" href="${x.url}" target="_blank" rel="noopener">${t("seeAt",{seller:x.seller})} ›</a>${x.noTime?`<div class="orig" style="margin-top:4px"><strong>${t("tixPickDep",{time:x.dep})}</strong></div>`:''}`:`<div class="orig">${x.note||t("noLink")}</div>`}</div>`).join("")}</div>`:''}
+      ${p.alts?`<div class="alts"><div style="margin-top:6px;color:var(--text)">${t("n_mergedAlt",{n:p.merged})}</div>${p.alts.map((x,j)=>`<div style="margin-top:8px"><div style="font-size:13px;color:var(--text)">${x.dep?x.dep+" ":""}${x.from} → ${x.to} <span class="orig">${latinTxt(x.op)}</span></div>${x.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:4px" href="${x.url}" target="_blank" rel="noopener" data-buy="${idx}-${j}">${t("seeAt",{seller:x.seller})} ›</a>${x.noTime?`<div class="orig" style="margin-top:4px"><strong>${t("tixPickDep",{time:x.dep})}</strong></div>`:''}`:`<div class="orig">${x.note||t("noLink")}</div>`}
+        ${seenInput(a,x,idx+"-"+j)}<div class="seenask" id="ask${idx}-${j}" hidden>${t("askPrice",{seller:x.seller||latinTxt(x.op)})}</div></div>`).join("")}</div>`:''}
       ${seenInput(a,p,idx)}<div class="seenask" id="ask${idx}" hidden>${t("askPrice",{seller:p.seller||latinTxt(p.op)})}</div></div>`).join("")}
     ${parts.some(p=>p.local)?`<p class="why">${t("localNotIncl")}</p>`:""}
   </div>` + `<div class="ir" id="plist">${priceListHTML(a,parts)}</div>` + `<div class="ir" id="irbox">${irBoxHTML(a,parts)}</div>` + SRC;
   $("main").innerHTML = html;
-  const bindList = ()=>document.querySelectorAll("#plist [data-goto]").forEach(li=>li.onclick=()=>focusSeen(+li.dataset.goto));
+  const bindList = ()=>document.querySelectorAll("#plist [data-goto]").forEach(li=>li.onclick=()=>focusSeen(li.dataset.goto));
   const upd = ()=>{ const det=$("irDetails"); state.openIR = det ? det.open : false; $("plist").innerHTML = priceListHTML(a,parts); bindList(); $("irbox").innerHTML = irBoxHTML(a,parts); bindIr(); };
   bindList();
-  document.querySelectorAll("[data-buy]").forEach(l=>l.addEventListener("click",()=>{ state.pendingBuy = +l.dataset.buy; }));
+  document.querySelectorAll("[data-buy]").forEach(l=>l.addEventListener("click",()=>{ state.pendingBuy = l.dataset.buy; }));
   const bindIr = ()=>{ const det=$("irDetails"); if(det) det.ontoggle=()=>{ state.openIR=det.open; }; };
   bindIr();
-  document.querySelectorAll("[data-seen]").forEach(inp=>inp.oninput=()=>{ const i=+inp.dataset.seen, sf=seenFor(a); sf[i]={amount:parseFloat(inp.value)||0, cur:document.querySelector(`[data-seencur="${i}"]`).value}; upd(); });
-  document.querySelectorAll("[data-seencur]").forEach(sel=>sel.onchange=()=>{ const i=+sel.dataset.seencur, sf=seenFor(a); sf[i]={amount:(sf[i]||{}).amount||0, cur:sel.value}; upd(); });
+  document.querySelectorAll("[data-seen]").forEach(inp=>inp.oninput=()=>{ const i=inp.dataset.seen, sf=seenFor(a); sf[i]={amount:parseFloat(inp.value)||0, cur:document.querySelector(`[data-seencur="${i}"]`).value}; upd(); });
+  document.querySelectorAll("[data-seencur]").forEach(sel=>sel.onchange=()=>{ const i=sel.dataset.seencur, sf=seenFor(a); sf[i]={amount:(sf[i]||{}).amount||0, cur:sel.value}; upd(); });
   if(state.scrollIR){ state.scrollIR=false; setTimeout(()=>$("irbox").scrollIntoView({block:"start"}),0); }
   if(state.scrollTix){ state.scrollTix=false; const b=document.getElementById("tix"); if(b) setTimeout(()=>b.scrollIntoView({block:"start"}),0); }
 }
