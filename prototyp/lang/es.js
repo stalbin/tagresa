@@ -129,4 +129,6 @@ iB10:"Todas las horas son locales. Los transbordos cortos entre compañías dist
 iB11:"La app no tiene cuentas ni guarda datos sobre ti. Tus opciones y precios se guardan solo en tu dispositivo. La búsqueda se envía a Transitous. Los tipos de cambio se obtienen de Frankfurter (frankfurter.dev), que reproduce los tipos del BCE. Ambos solo ven lo que acompaña a cualquier petición en internet, por ejemplo la dirección IP.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"La app es gratuita y de código abierto. Si se hace popular, puede necesitar ingresos para facilitar más compras de billetes. Las traducciones están hechas con IA y pueden contener errores. Las correcciones son bienvenidas.\n✉ kontakt@claraverba.com",
 iB13:"Horarios: Transitous y sus fuentes de datos. Datos de mapa: OpenStreetMap. Estaciones: Trainline (ODbL), TCDD, Georgian Railway y South Caucasus Railway. Nombres de ciudades: Wikidata. Tipos de cambio: BCE y bancos centrales.",
+tixTime:"Anota la hora de salida junto a cada botón. La mayoría de las webs solo rellenan la fecha, así que elige la misma salida en su lista.",
+xfer:"Transbordos", xferShort:"Los transbordos cortos están bien", xferMin:"Al menos {m} min entre trenes",
 };

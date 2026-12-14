@@ -129,4 +129,6 @@ iB10:"Wszystkie godziny są lokalne. Krótkie przesiadki między różnymi przew
 iB11:"Aplikacja nie ma konta i nie zapisuje danych o tobie. Twoje wybory i ceny są zapisywane tylko na twoim urządzeniu. Wyszukiwanie jest wysyłane do Transitous. Kursy walut pobierane są z Frankfurter (frankfurter.dev), który podaje kursy EBC. Obie usługi widzą tylko to, co towarzyszy każdemu zapytaniu w internecie, na przykład adres IP.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"Aplikacja jest bezpłatna i ma otwarty kod. Jeśli stanie się popularna, może potrzebować przychodów, by ułatwić więcej zakupów biletów. Tłumaczenia wykonano za pomocą AI i mogą zawierać błędy. Poprawki są mile widziane.\n✉ kontakt@claraverba.com",
 iB13:"Rozkłady: Transitous i jego źródła danych. Dane mapowe: OpenStreetMap. Stacje: Trainline (ODbL), TCDD, Georgian Railway i South Caucasus Railway. Nazwy miast: Wikidata. Kursy walut: EBC i banki centralne.",
+tixTime:"Zapamiętaj godzinę odjazdu przy każdym przycisku. Większość stron przewoźników uzupełnia tylko datę, więc wybierz ten sam odjazd z ich listy.",
+xfer:"Przesiadki", xferShort:"Krótkie przesiadki są w porządku", xferMin:"Co najmniej {m} min między pociągami",
 };

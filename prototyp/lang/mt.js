@@ -129,4 +129,6 @@ iB10:"Il-ħinijiet kollha huma lokali. Bidliet qosra bejn kumpaniji differenti h
 iB11:"L-app m’għandhiex kont u ma żżomm l-ebda dejta dwarek. L-għażliet u l-prezzijiet tiegħek jinżammu biss fuq l-apparat tiegħek. It-tfittxija tintbagħat lil Transitous. Ir-rati tal-kambju jinġiebu minn Frankfurter (frankfurter.dev), li jerġa’ jippubblika r-rati tal-BĊE. It-tnejn jaraw biss dak li jiġi ma’ kull talba fuq l-internet, pereżempju l-indirizz IP.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"L-app hija b’xejn u b’kodiċi miftuħ. Jekk issir popolari, tista’ teħtieġ dħul biex tagħmel aktar xiri ta’ biljetti eħfef. It-traduzzjonijiet saru bl-IA u jista’ jkun fihom żbalji. Il-korrezzjonijiet huma milqugħa.\n✉ kontakt@claraverba.com",
 iB13:"Skedi: Transitous u s-sorsi tad-dejta tiegħu. Dejta tal-mapep: OpenStreetMap. Stazzjonijiet: Trainline (ODbL), TCDD, Georgian Railway u South Caucasus Railway. Ismijiet tal-bliet: Wikidata. Rati tal-kambju: BĊE u l-banek ċentrali.",
+tixTime:"Innota l-ħin tat-tluq ħdejn kull buttuna. Ħafna siti tal-kumpaniji jimlew id-data biss, allura agħżel l-istess tluq fil-lista tagħhom.",
+xfer:"Bidliet", xferShort:"Bidliet qosra huma tajbin", xferMin:"Mill-inqas {m} min bejn il-ferroviji",
 };

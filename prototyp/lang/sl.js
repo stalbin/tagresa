@@ -129,4 +129,6 @@ iB10:"Vsi časi so lokalni. Kratki prestopi med različnimi prevozniki so označ
 iB11:"Aplikacija nima računa in ne shranjuje podatkov o vas. Vaše izbire in cene se shranijo le na vaši napravi. Iskanje se pošlje Transitousu. Menjalni tečaji se prenesejo s Frankfurterja (frankfurter.dev), ki povzema tečaje ECB. Obe storitvi vidita le to, kar spremlja vsako zahtevo na internetu, na primer naslov IP.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"Aplikacija je brezplačna in odprtokodna. Če postane priljubljena, bo morda potrebovala prihodke, da olajša več nakupov vozovnic. Prevodi so narejeni z umetno inteligenco in lahko vsebujejo napake. Popravki so dobrodošli.\n✉ kontakt@claraverba.com",
 iB13:"Vozni redi: Transitous in njegovi viri podatkov. Kartografski podatki: OpenStreetMap. Postaje: Trainline (ODbL), TCDD, Georgian Railway in South Caucasus Railway. Imena mest: Wikidata. Menjalni tečaji: ECB in centralne banke.",
+tixTime:"Zapišite si čas odhoda ob vsakem gumbu. Večina strani prevoznikov izpolni le datum, zato na njihovem seznamu izberite isti odhod.",
+xfer:"Prestopi", xferShort:"Kratki prestopi so v redu", xferMin:"Vsaj {m} min med vlaki",
 };

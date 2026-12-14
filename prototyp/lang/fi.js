@@ -129,4 +129,6 @@ iB10:"Kaikki ajat ovat paikallisia. Lyhyet vaihdot eri yhtiöiden välillä merk
 iB11:"Sovelluksessa ei ole tiliä eikä se tallenna tietoja sinusta. Valintasi ja hinnat tallentuvat vain omalle laitteellesi. Haku lähetetään Transitousille. Valuuttakurssit haetaan Frankfurterista (frankfurter.dev), joka välittää EKP:n kurssit. Molemmat näkevät vain sen, mikä kulkee jokaisen verkkopyynnön mukana, esimerkiksi IP-osoitteen.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"Sovellus on maksuton ja avointa lähdekoodia. Jos siitä tulee suosittu, se voi tarvita tuloja, jotta useampi lippuosto helpottuisi. Käännökset on tehty tekoälyllä ja niissä voi olla virheitä. Korjaukset ovat tervetulleita.\n✉ kontakt@claraverba.com",
 iB13:"Aikataulut: Transitous ja sen tietolähteet. Karttatiedot: OpenStreetMap. Asemat: Trainline (ODbL), TCDD, Georgian Railway ja South Caucasus Railway. Kaupunkien nimet: Wikidata. Valuuttakurssit: EKP ja keskuspankit.",
+tixTime:"Kirjoita muistiin lähtöaika kunkin painikkeen kohdalta. Useimmat junayhtiöiden sivut täyttävät vain päivämäärän, joten valitse sama lähtö niiden listasta.",
+xfer:"Vaihdot", xferShort:"Lyhyet vaihdot käyvät", xferMin:"Vähintään {m} min junien välillä",
 };

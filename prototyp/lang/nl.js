@@ -129,4 +129,6 @@ iB10:"Alle tijden zijn lokaal. Korte overstappen tussen verschillende maatschapp
 iB11:"De app heeft geen account en slaat geen gegevens over je op. Je keuzes en prijzen worden alleen op je eigen apparaat bewaard. De zoekopdracht wordt naar Transitous gestuurd. De wisselkoersen komen van Frankfurter (frankfurter.dev), dat de ECB-koersen doorgeeft. Beide zien alleen wat met elk verzoek op internet meekomt, zoals het IP-adres.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"De app is gratis en open source. Als hij populair wordt, kan hij inkomsten nodig hebben om meer kaartjesaankopen makkelijker te maken. De vertalingen zijn met AI gemaakt en kunnen fouten bevatten. Correcties zijn welkom.\n✉ kontakt@claraverba.com",
 iB13:"Dienstregelingen: Transitous en zijn databronnen. Kaartgegevens: OpenStreetMap. Stations: Trainline (ODbL), TCDD, Georgian Railway en South Caucasus Railway. Plaatsnamen: Wikidata. Wisselkoersen: ECB en centrale banken.",
+tixTime:"Onthoud de vertrektijd bij elke knop. De meeste sites van vervoerders vullen alleen de datum in, kies dus hetzelfde vertrek in hun lijst.",
+xfer:"Overstappen", xferShort:"Korte overstappen zijn prima", xferMin:"Minstens {m} min tussen treinen",
 };

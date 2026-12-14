@@ -129,4 +129,6 @@ iB10:"Všechny časy jsou místní. Krátké přestupy mezi různými dopravci j
 iB11:"Aplikace nemá účet a neukládá o vás žádné údaje. Vaše volby a ceny se ukládají jen ve vašem zařízení. Vyhledávání se odesílá do Transitous. Směnné kurzy se stahují z Frankfurter (frankfurter.dev), který přebírá kurzy ECB. Obě služby vidí jen to, co provází každý požadavek na internetu, například IP adresu.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"Aplikace je zdarma a má otevřený kód. Pokud se stane populární, může potřebovat příjmy, aby usnadnila více nákupů jízdenek. Překlady jsou vytvořeny pomocí AI a mohou obsahovat chyby. Opravy jsou vítány.\n✉ kontakt@claraverba.com",
 iB13:"Jízdní řády: Transitous a jeho zdroje dat. Mapová data: OpenStreetMap. Stanice: Trainline (ODbL), TCDD, Georgian Railway a South Caucasus Railway. Názvy měst: Wikidata. Směnné kurzy: ECB a centrální banky.",
+tixTime:"Poznamenejte si čas odjezdu u každého tlačítka. Většina webů dopravců vyplní jen datum, takže v jejich seznamu vyberte stejný odjezd.",
+xfer:"Přestupy", xferShort:"Krátké přestupy nevadí", xferMin:"Alespoň {m} min mezi vlaky",
 };

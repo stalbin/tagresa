@@ -129,4 +129,6 @@ iB10:"Tüm saatler yereldir. Farklı şirketler arasındaki kısa aktarmalar iş
 iB11:"Uygulamanın hesabı yoktur ve sizinle ilgili bilgi saklamaz. Seçimleriniz ve fiyatlar yalnızca kendi cihazınızda saklanır. Arama Transitous'a gönderilir. Döviz kurları, ECB kurlarını yeniden yayımlayan Frankfurter'dan (frankfurter.dev) alınır. İkisi de yalnızca internetteki her istekle gelen bilgileri, örneğin IP adresini görür.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"Uygulama ücretsizdir ve açık kaynaklıdır. Popüler olursa, daha fazla bilet alımını kolaylaştırmak için gelire ihtiyaç duyabilir. Çeviriler yapay zekâyla yapılmıştır ve hata içerebilir. Düzeltmeler memnuniyetle karşılanır.\n✉ kontakt@claraverba.com",
 iB13:"Tarifeler: Transitous ve veri kaynakları. Harita verileri: OpenStreetMap. İstasyonlar: Trainline (ODbL), TCDD, Georgian Railway ve South Caucasus Railway. Şehir adları: Wikidata. Döviz kurları: ECB ve merkez bankaları.",
+tixTime:"Her düğmenin yanındaki kalkış saatini not edin. Çoğu demiryolu şirketinin sitesi yalnızca tarihi doldurur; listelerinde aynı kalkışı seçin.",
+xfer:"Aktarmalar", xferShort:"Kısa aktarmalar olur", xferMin:"Trenler arasında en az {m} dk",
 };

@@ -129,4 +129,6 @@ iB10:"Visi laikai yra vietiniai. Trumpi persėdimai tarp skirtingų bendrovių p
 iB11:"Programėlė neturi paskyros ir nesaugo duomenų apie jus. Jūsų pasirinkimai ir kainos saugomi tik jūsų įrenginyje. Paieška siunčiama į Transitous. Valiutų kursai gaunami iš Frankfurter (frankfurter.dev), kuris perteikia ECB kursus. Abu mato tik tai, kas siunčiama su kiekviena užklausa internete, pavyzdžiui, IP adresą.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"Programėlė nemokama ir atvirojo kodo. Jei ji taps populiari, jai gali prireikti pajamų, kad daugiau bilietų pirkimų taptų paprastesni. Vertimai atlikti dirbtiniu intelektu ir gali turėti klaidų. Pataisymai laukiami.\n✉ kontakt@claraverba.com",
 iB13:"Tvarkaraščiai: Transitous ir jo duomenų šaltiniai. Žemėlapių duomenys: OpenStreetMap. Stotys: Trainline (ODbL), TCDD, Georgian Railway ir South Caucasus Railway. Miestų pavadinimai: Wikidata. Valiutų kursai: ECB ir centriniai bankai.",
+tixTime:"Įsidėmėkite išvykimo laiką prie kiekvieno mygtuko. Dauguma vežėjų svetainių užpildo tik datą, todėl jų sąraše pasirinkite tą patį išvykimą.",
+xfer:"Persėdimai", xferShort:"Trumpi persėdimai tinka", xferMin:"Bent {m} min tarp traukinių",
 };

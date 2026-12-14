@@ -129,4 +129,6 @@ iB10:"Tutti gli orari sono locali. I cambi brevi tra compagnie diverse sono segn
 iB11:"L’app non ha account e non salva dati su di te. Le tue scelte e i prezzi restano solo sul tuo dispositivo. La ricerca viene inviata a Transitous. I tassi di cambio vengono da Frankfurter (frankfurter.dev), che riporta i tassi della BCE. Entrambi vedono solo ciò che accompagna ogni richiesta su internet, per esempio l’indirizzo IP.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"L’app è gratuita e open source. Se diventa popolare, potrebbe aver bisogno di entrate per semplificare più acquisti di biglietti. Le traduzioni sono fatte con l’IA e possono contenere errori. Le correzioni sono benvenute.\n✉ kontakt@claraverba.com",
 iB13:"Orari: Transitous e le sue fonti di dati. Dati cartografici: OpenStreetMap. Stazioni: Trainline (ODbL), TCDD, Georgian Railway e South Caucasus Railway. Nomi delle città: Wikidata. Tassi di cambio: BCE e banche centrali.",
+tixTime:"Annota l’orario di partenza accanto a ogni pulsante. Di solito i siti delle compagnie compilano solo la data: scegli la stessa partenza nel loro elenco.",
+xfer:"Cambi", xferShort:"Vanno bene cambi brevi", xferMin:"Almeno {m} min tra i treni",
 };

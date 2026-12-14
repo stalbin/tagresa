@@ -129,4 +129,6 @@ iB10:"All times are local. Short changes between different companies are marked:
 iB11:"The app has no account and stores no information about you. Your choices and prices are only saved on your own device. The search is sent to Transitous. Exchange rates are fetched from Frankfurter (frankfurter.dev), which republishes the ECB rates. Both only see what comes with every request on the internet, such as your IP address.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"The app is free and open source. If it becomes popular, it may need income to make more ticket purchases easier. The translations are made with AI and may contain errors. Corrections are welcome.\n✉ kontakt@claraverba.com",
 iB13:"Timetables: Transitous and its data sources. Map data: OpenStreetMap. Stations: Trainline (ODbL), TCDD, Georgian Railway and South Caucasus Railway. City names: Wikidata. Exchange rates: the ECB and central banks.",
+tixTime:"Note the departure time by each button. Most rail company sites only fill in the date, so pick the same departure in their list.",
+xfer:"Changes", xferShort:"Short changes are fine", xferMin:"At least {m} min between trains",
 };

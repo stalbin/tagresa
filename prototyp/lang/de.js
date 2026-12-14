@@ -129,4 +129,6 @@ iB10:"Alle Zeiten sind Ortszeiten. Kurze Umstiege zwischen verschiedenen Gesells
 iB11:"Die App hat kein Konto und speichert keine Daten über dich. Deine Einstellungen und Preise werden nur auf deinem eigenen Gerät gespeichert. Die Suche wird an Transitous gesendet. Die Wechselkurse kommen von Frankfurter (frankfurter.dev), das die EZB-Kurse wiedergibt. Beide sehen nur, was bei jeder Anfrage im Internet mitgeschickt wird, zum Beispiel die IP-Adresse.\n🔒 https://claraverba.com/tagresa/integritet/integritetspolicy.html",
 iB12:"Die App ist kostenlos und quelloffen. Wenn sie beliebt wird, braucht sie vielleicht Einnahmen, um mehr Ticketkäufe zu vereinfachen. Die Übersetzungen wurden mit KI erstellt und können Fehler enthalten. Korrekturen sind willkommen.\n✉ kontakt@claraverba.com",
 iB13:"Fahrpläne: Transitous und seine Datenquellen. Kartendaten: OpenStreetMap. Bahnhöfe: Trainline (ODbL), TCDD, Georgian Railway und South Caucasus Railway. Städtenamen: Wikidata. Wechselkurse: EZB und Zentralbanken.",
+tixTime:"Merke dir die Abfahrtszeit bei jeder Schaltfläche. Die Seiten der Bahnen übernehmen meist nur das Datum, wähle also dieselbe Abfahrt in ihrer Liste.",
+xfer:"Umstiege", xferShort:"Kurze Umstiege sind okay", xferMin:"Mindestens {m} Min. zwischen den Zügen",
 };

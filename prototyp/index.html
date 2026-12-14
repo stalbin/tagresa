@@ -297,8 +297,8 @@ const state = {screen:"search", alt:null, tab:"plan", currency:"SEK", pref:"none
   trav:{adults:1, young:[], seniors:[]}, cls:2,
   date: new Date(Date.now()+7*864e5).toISOString().slice(0,10),   // en vecka fram: tidtabellerna sträcker sig sällan många månader framåt
   wish:"night", view:"live", liveIt:null};
-try{ const s=JSON.parse(localStorage.getItem("tagresa-proto")||"{}"); if(s.currency in RATES) state.currency=s.currency; if(s.pref) state.pref=s.pref; if(s.irPass) state.irPass=true; if(s.trav) state.trav=s.trav; if(s.cls) state.cls=s.cls; }catch(e){}
-function save(){ try{localStorage.setItem("tagresa-proto",JSON.stringify({currency:state.currency,pref:state.pref,irPass:state.irPass,home:state.home,trav:state.trav,cls:state.cls}))}catch(e){} }
+try{ const s=JSON.parse(localStorage.getItem("tagresa-proto")||"{}"); if(s.currency in RATES) state.currency=s.currency; if(s.pref) state.pref=s.pref; if(s.irPass) state.irPass=true; if(s.trav) state.trav=s.trav; if(s.cls) state.cls=s.cls; if(s.xfer) state.xfer=s.xfer; }catch(e){}
+function save(){ try{localStorage.setItem("tagresa-proto",JSON.stringify({currency:state.currency,pref:state.pref,irPass:state.irPass,home:state.home,trav:state.trav,cls:state.cls,xfer:state.xfer}))}catch(e){} }
 
 const allAges = () => [...Array(state.trav.adults).fill(40), ...state.trav.young, ...state.trav.seniors];
 const nTrav = () => allAges().length;
@@ -644,10 +644,12 @@ function renderSearch(){
     </div>
     <div class="field" id="travField" style="cursor:pointer"><small>${t("travellers")}</small><div>${travSummary()} <span style="color:var(--accent)">›</span></div></div>
     <div class="field"><small>${t("wish")}</small><select id="wish"><option value="night" ${state.wish==="night"?"selected":""}>${t("wishNight")}</option><option value="day" ${state.wish==="day"?"selected":""}>${t("wishDay")}</option><option value="few" ${state.wish==="few"?"selected":""}>${t("wishFew")}</option></select></div>
+    <div class="field"><small>${t("xfer")}</small><select id="xfer">${[10,30,45,60].map(m=>`<option value="${m}" ${(state.xfer||10)===m?"selected":""}>${m===10?t("xferShort"):t("xferMin",{m})}</option>`).join("")}</select></div>
     <button class="btn" id="go">${t("search")}</button>
     <p class="hint">${(h=>IN_APP?h.replace(/\s*[^.!?。]*Bergen[^.!?。]*[.!?。]?\s*$/,""):h)(t("searchHint",{n:ST.length.toLocaleString(LOCALE), link:'<a href="https://transitous.org/" target="_blank" rel="noopener" style="color:var(--accent)">Transitous</a>'}))}</p>`;
   $("date").onchange=e=>{ state.date=e.target.value; };
   $("wish").onchange=e=>{ state.wish=e.target.value; };
+  $("xfer").onchange=e=>{ state.xfer=+e.target.value; save(); };
   ["from","to"].forEach(id=>{
     const inp=$(id), box=$("s"+id);
     let current=[];
@@ -993,7 +995,7 @@ async function renderLiveResults(demo){
     if(token!==liveToken) return;
     if(!f||!tt) throw new Error(t("noStation",{name:disp(!f?state.from:state.to)}));
     const q = new URLSearchParams({fromPlace:f.place, toPlace:tt.place, time:state.date+"T04:00:00Z",
-      transitModes:MODES, maxTravelTime:"4320", minTransferTime:"10", numItineraries:"6",
+      transitModes:MODES, maxTravelTime:"4320", minTransferTime:String(state.xfer||10), numItineraries:"6",
       maxPreTransitTime:"1200", maxPostTransitTime:"1200"});
     const j = latinizePlan(await tget("/api/v5/plan?"+q));
     if(token!==liveToken || state.screen!=="results") return;
@@ -1521,6 +1523,7 @@ function renderLiveDetail(){
   const parts = priceParts(a);
   html += `<div class="block" id="tix" style="margin-top:14px"><h4>${t("tixTitle")}</h4>
     <p class="why">${t("tixWhy")}</p>
+    <p class="why"><strong>${t("tixTime")}</strong></p>
     ${parts.map((p,idx)=> p.local
       ? `<div class="stop" style="margin:10px 0"><div><strong>🚇 ${p.line?p.line+": ":""}${p.from} → ${p.to}</strong></div><div style="margin-top:2px">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent)">${p.seller} ›</a>`:""}</div></div>`
       : `<div style="margin:10px 0"><div style="font-size:13px"><strong>${p.dep?p.dep+" ":""}${p.from} → ${p.to}</strong> <span class="orig">${latinTxt(p.op)}</span></div>
