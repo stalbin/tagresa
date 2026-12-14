@@ -130,5 +130,5 @@ iB11:"Lietotnei nav konta un tā nesaglabā datus par tevi. Tavas izvēles un ce
 iB12:"Lietotne ir bezmaksas un ar atvērtu pirmkodu. Ja tā kļūs populāra, tai var būt vajadzīgi ienākumi, lai atvieglotu vairāk biļešu pirkumu. Tulkojumi veidoti ar mākslīgo intelektu un var saturēt kļūdas. Labojumi ir laipni gaidīti.\n✉ kontakt@claraverba.com",
 iB13:"Saraksti: Transitous un tā datu avoti. Kartes dati: OpenStreetMap. Stacijas: Trainline (ODbL), TCDD, Georgian Railway un South Caucasus Railway. Pilsētu nosaukumi: Wikidata. Valūtas kursi: ECB un centrālās bankas.",
 tixTime:"Pierakstiet atiešanas laiku pie katras pogas. Vairums dzelzceļa uzņēmumu vietņu aizpilda tikai datumu, tāpēc izvēlieties to pašu atiešanu viņu sarakstā.",
-xfer:"Pārsēšanās", xferShort:"Īsas pārsēšanās der", xferMin:"Vismaz {m} min starp vilcieniem",
+xfer:"Minimālais pārsēšanās laiks", xferShort:"Īsas pārsēšanās der", xferMin:"Vismaz {m} min starp vilcieniem",
 };

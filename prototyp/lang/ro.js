@@ -130,5 +130,5 @@ iB11:"Aplicația nu are cont și nu salvează date despre tine. Alegerile și pr
 iB12:"Aplicația este gratuită și cu cod deschis. Dacă devine populară, poate avea nevoie de venituri pentru a simplifica mai multe cumpărări de bilete. Traducerile sunt făcute cu IA și pot conține greșeli. Corecturile sunt binevenite.\n✉ kontakt@claraverba.com",
 iB13:"Mersuri: Transitous și sursele sale de date. Date de hartă: OpenStreetMap. Gări: Trainline (ODbL), TCDD, Georgian Railway și South Caucasus Railway. Nume de orașe: Wikidata. Cursuri de schimb: BCE și băncile centrale.",
 tixTime:"Notează ora de plecare de lângă fiecare buton. Majoritatea site-urilor companiilor completează doar data, așa că alege aceeași plecare din lista lor.",
-xfer:"Schimbări", xferShort:"Schimbările scurte sunt în regulă", xferMin:"Cel puțin {m} min între trenuri",
+xfer:"Timp minim pentru schimbări", xferShort:"Schimbările scurte sunt în regulă", xferMin:"Cel puțin {m} min între trenuri",
 };

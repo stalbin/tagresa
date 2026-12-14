@@ -130,5 +130,5 @@ iB11:"Az alkalmazásnak nincs fiókja és nem tárol rólad adatot. A beállít�
 iB12:"Az alkalmazás ingyenes és nyílt forráskódú. Ha népszerű lesz, bevételre lehet szüksége, hogy több jegyvásárlást egyszerűbbé tegyen. A fordítások mesterséges intelligenciával készültek és hibákat tartalmazhatnak. A javításokat szívesen fogadjuk.\n✉ kontakt@claraverba.com",
 iB13:"Menetrendek: Transitous és adatforrásai. Térképadatok: OpenStreetMap. Állomások: Trainline (ODbL), TCDD, Georgian Railway és South Caucasus Railway. Városnevek: Wikidata. Árfolyamok: EKB és központi bankok.",
 tixTime:"Jegyezd fel az indulási időt minden gombnál. A legtöbb vasúttársaság oldala csak a dátumot tölti ki, ezért a listájukban ugyanazt az indulást válaszd.",
-xfer:"Átszállások", xferShort:"A rövid átszállás is jó", xferMin:"Legalább {m} perc a vonatok között",
+xfer:"Legrövidebb átszállási idő", xferShort:"A rövid átszállás is jó", xferMin:"Legalább {m} perc a vonatok között",
 };

@@ -130,5 +130,5 @@ iB11:"Aplikacioni nuk ka llogari dhe nuk ruan të dhëna për ty. Zgjedhjet dhe 
 iB12:"Aplikacioni është falas dhe me kod të hapur. Nëse bëhet i njohur, mund të ketë nevojë për të ardhura për të lehtësuar më shumë blerje biletash. Përkthimet janë bërë me IA dhe mund të përmbajnë gabime. Korrigjimet janë të mirëpritura.\n✉ kontakt@claraverba.com",
 iB13:"Oraret: Transitous dhe burimet e tij të të dhënave. Të dhënat e hartës: OpenStreetMap. Stacionet: Trainline (ODbL), TCDD, Georgian Railway dhe South Caucasus Railway. Emrat e qyteteve: Wikidata. Kurset e këmbimit: BQE dhe bankat qendrore.",
 tixTime:"Shënoni orën e nisjes pranë çdo butoni. Shumica e faqeve të kompanive plotësojnë vetëm datën, prandaj zgjidhni të njëjtën nisje në listën e tyre.",
-xfer:"Ndërrime", xferShort:"Ndërrimet e shkurtra janë në rregull", xferMin:"Të paktën {m} min mes trenave",
+xfer:"Koha minimale për ndërrim", xferShort:"Ndërrimet e shkurtra janë në rregull", xferMin:"Të paktën {m} min mes trenave",
 };

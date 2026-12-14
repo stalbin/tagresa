@@ -130,5 +130,5 @@ iB11:"Die App hat kein Konto und speichert keine Daten über dich. Deine Einstel
 iB12:"Die App ist kostenlos und quelloffen. Wenn sie beliebt wird, braucht sie vielleicht Einnahmen, um mehr Ticketkäufe zu vereinfachen. Die Übersetzungen wurden mit KI erstellt und können Fehler enthalten. Korrekturen sind willkommen.\n✉ kontakt@claraverba.com",
 iB13:"Fahrpläne: Transitous und seine Datenquellen. Kartendaten: OpenStreetMap. Bahnhöfe: Trainline (ODbL), TCDD, Georgian Railway und South Caucasus Railway. Städtenamen: Wikidata. Wechselkurse: EZB und Zentralbanken.",
 tixTime:"Merke dir die Abfahrtszeit bei jeder Schaltfläche. Die Seiten der Bahnen übernehmen meist nur das Datum, wähle also dieselbe Abfahrt in ihrer Liste.",
-xfer:"Umstiege", xferShort:"Kurze Umstiege sind okay", xferMin:"Mindestens {m} Min. zwischen den Zügen",
+xfer:"Mindestumstiegszeit", xferShort:"Kurze Umstiege sind okay", xferMin:"Mindestens {m} Min. zwischen den Zügen",
 };

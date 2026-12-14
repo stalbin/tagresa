@@ -130,5 +130,5 @@ iB11:"Rakendusel pole kontot ja see ei salvesta sinu kohta andmeid. Sinu valikud
 iB12:"Rakendus on tasuta ja avatud lähtekoodiga. Kui see muutub populaarseks, võib see vajada tulu, et rohkem piletiostu lihtsamaks teha. Tõlked on tehtud tehisintellektiga ja võivad sisaldada vigu. Parandused on oodatud.\n✉ kontakt@claraverba.com",
 iB13:"Sõiduplaanid: Transitous ja selle andmeallikad. Kaardiandmed: OpenStreetMap. Jaamad: Trainline (ODbL), TCDD, Georgian Railway ja South Caucasus Railway. Linnanimed: Wikidata. Vahetuskursid: EKP ja keskpangad.",
 tixTime:"Pane tähele väljumisaega iga nupu juures. Enamik raudtee-ettevõtete lehti täidab ainult kuupäeva, nii et vali nende loendist sama väljumine.",
-xfer:"Ümberistumised", xferShort:"Lühikesed ümberistumised sobivad", xferMin:"Vähemalt {m} min rongide vahel",
+xfer:"Minimaalne ümberistumisaeg", xferShort:"Lühikesed ümberistumised sobivad", xferMin:"Vähemalt {m} min rongide vahel",
 };

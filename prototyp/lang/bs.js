@@ -130,5 +130,5 @@ iB11:"Aplikacija nema račun i ne čuva podatke o vama. Vaši izbori i cijene č
 iB12:"Aplikacija je besplatna i otvorenog koda. Ako postane popularna, mogla bi trebati prihode kako bi olakšala više kupovina karata. Prijevodi su napravljeni pomoću umjetne inteligencije i mogu sadržavati greške. Ispravke su dobrodošle.\n✉ kontakt@claraverba.com",
 iB13:"Redovi vožnje: Transitous i njegovi izvori podataka. Podaci za mape: OpenStreetMap. Stanice: Trainline (ODbL), TCDD, Georgian Railway i South Caucasus Railway. Nazivi gradova: Wikidata. Kursevi: ECB i centralne banke.",
 tixTime:"Zapišite vrijeme polaska pored svakog dugmeta. Većina stranica prevoznika upisuje samo datum, pa na njihovoj listi odaberite isti polazak.",
-xfer:"Presjedanja", xferShort:"Kratka presjedanja su u redu", xferMin:"Najmanje {m} min između vozova",
+xfer:"Najkraće vrijeme za presjedanje", xferShort:"Kratka presjedanja su u redu", xferMin:"Najmanje {m} min između vozova",
 };

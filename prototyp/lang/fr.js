@@ -130,5 +130,5 @@ iB11:"L’application n’a pas de compte et n’enregistre aucune donnée sur v
 iB12:"L’application est gratuite et open source. Si elle devient populaire, elle pourrait avoir besoin de revenus pour simplifier davantage d’achats de billets. Les traductions sont réalisées par IA et peuvent contenir des erreurs. Les corrections sont les bienvenues.\n✉ kontakt@claraverba.com",
 iB13:"Horaires : Transitous et ses sources de données. Données cartographiques : OpenStreetMap. Gares : Trainline (ODbL), TCDD, Georgian Railway et South Caucasus Railway. Noms de villes : Wikidata. Taux de change : BCE et banques centrales.",
 tixTime:"Notez l’heure de départ indiquée à chaque bouton. La plupart des sites ne reprennent que la date : choisissez le même départ dans leur liste.",
-xfer:"Correspondances", xferShort:"Les correspondances courtes conviennent", xferMin:"Au moins {m} min entre les trains",
+xfer:"Temps de correspondance minimum", xferShort:"Les correspondances courtes conviennent", xferMin:"Au moins {m} min entre les trains",
 };

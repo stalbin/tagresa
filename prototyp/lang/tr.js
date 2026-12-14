@@ -130,5 +130,5 @@ iB11:"Uygulamanın hesabı yoktur ve sizinle ilgili bilgi saklamaz. Seçimlerini
 iB12:"Uygulama ücretsizdir ve açık kaynaklıdır. Popüler olursa, daha fazla bilet alımını kolaylaştırmak için gelire ihtiyaç duyabilir. Çeviriler yapay zekâyla yapılmıştır ve hata içerebilir. Düzeltmeler memnuniyetle karşılanır.\n✉ kontakt@claraverba.com",
 iB13:"Tarifeler: Transitous ve veri kaynakları. Harita verileri: OpenStreetMap. İstasyonlar: Trainline (ODbL), TCDD, Georgian Railway ve South Caucasus Railway. Şehir adları: Wikidata. Döviz kurları: ECB ve merkez bankaları.",
 tixTime:"Her düğmenin yanındaki kalkış saatini not edin. Çoğu demiryolu şirketinin sitesi yalnızca tarihi doldurur; listelerinde aynı kalkışı seçin.",
-xfer:"Aktarmalar", xferShort:"Kısa aktarmalar olur", xferMin:"Trenler arasında en az {m} dk",
+xfer:"En kısa aktarma süresi", xferShort:"Kısa aktarmalar olur", xferMin:"Trenler arasında en az {m} dk",
 };

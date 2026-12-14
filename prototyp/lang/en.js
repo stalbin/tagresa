@@ -130,5 +130,5 @@ iB11:"The app has no account and stores no information about you. Your choices a
 iB12:"The app is free and open source. If it becomes popular, it may need income to make more ticket purchases easier. The translations are made with AI and may contain errors. Corrections are welcome.\n✉ kontakt@claraverba.com",
 iB13:"Timetables: Transitous and its data sources. Map data: OpenStreetMap. Stations: Trainline (ODbL), TCDD, Georgian Railway and South Caucasus Railway. City names: Wikidata. Exchange rates: the ECB and central banks.",
 tixTime:"Note the departure time by each button. Most rail company sites only fill in the date, so pick the same departure in their list.",
-xfer:"Changes", xferShort:"Short changes are fine", xferMin:"At least {m} min between trains",
+xfer:"Minimum transfer time", xferShort:"Short changes are fine", xferMin:"At least {m} min between trains",
 };

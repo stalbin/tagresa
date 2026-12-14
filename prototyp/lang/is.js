@@ -130,5 +130,5 @@ iB11:"Appið hefur engan aðgang og vistar engar upplýsingar um þig. Val þitt
 iB12:"Appið er ókeypis og með opinn hugbúnað. Ef það verður vinsælt gæti það þurft tekjur til að einfalda fleiri miðakaup. Þýðingarnar eru gerðar með gervigreind og geta innihaldið villur. Leiðréttingar eru vel þegnar.\n✉ kontakt@claraverba.com",
 iB13:"Tímatöflur: Transitous og gagnalindir þess. Kortagögn: OpenStreetMap. Stöðvar: Trainline (ODbL), TCDD, Georgian Railway og South Caucasus Railway. Borgaheiti: Wikidata. Gengi: Seðlabanki Evrópu og seðlabankar.",
 tixTime:"Taktu eftir brottfarartímanum við hvern hnapp. Flestar síður lestarfélaga fylla aðeins út dagsetninguna, svo veldu sömu brottför á lista þeirra.",
-xfer:"Skipti", xferShort:"Stutt skipti eru í lagi", xferMin:"Minnst {m} mín. milli lesta",
+xfer:"Lágmarkstími fyrir skipti", xferShort:"Stutt skipti eru í lagi", xferMin:"Minnst {m} mín. milli lesta",
 };

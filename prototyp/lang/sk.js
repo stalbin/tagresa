@@ -130,5 +130,5 @@ iB11:"Aplikácia nemá účet a neukladá o vás žiadne údaje. Vaše voľby a 
 iB12:"Aplikácia je zadarmo a má otvorený kód. Ak sa stane populárnou, môže potrebovať príjmy, aby uľahčila viac nákupov lístkov. Preklady sú vytvorené pomocou AI a môžu obsahovať chyby. Opravy sú vítané.\n✉ kontakt@claraverba.com",
 iB13:"Cestovné poriadky: Transitous a jeho zdroje dát. Mapové dáta: OpenStreetMap. Stanice: Trainline (ODbL), TCDD, Georgian Railway a South Caucasus Railway. Názvy miest: Wikidata. Výmenné kurzy: ECB a centrálne banky.",
 tixTime:"Poznačte si čas odchodu pri každom tlačidle. Väčšina webov dopravcov vyplní len dátum, takže v ich zozname vyberte rovnaký odchod.",
-xfer:"Prestupy", xferShort:"Krátke prestupy nevadia", xferMin:"Aspoň {m} min medzi vlakmi",
+xfer:"Minimálny čas na prestup", xferShort:"Krátke prestupy nevadia", xferMin:"Aspoň {m} min medzi vlakmi",
 };

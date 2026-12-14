@@ -132,5 +132,5 @@ iB11:"Appen har inget konto och sparar inga uppgifter om dig. Dina val och prise
 iB12:"Appen är gratis och har öppen källkod. Om den blir populär kan den behöva intäkter för att göra fler biljettköp enklare. Översättningarna är gjorda med AI och kan innehålla fel. Rättelser tas gärna emot.\n✉ kontakt@claraverba.com",
 iB13:"Tidtabeller: Transitous och dess datakällor. Kartdata: OpenStreetMap. Stationer: Trainline (ODbL), TCDD, Georgian Railway och South Caucasus Railway. Stadsnamn: Wikidata. Växelkurser: ECB och centralbankerna.",
 tixTime:"Notera avgångstiden vid varje knapp. Tågbolagens sidor fyller oftast bara i datum, så välj samma avgång i deras lista.",
-xfer:"Byten", xferShort:"Korta byten går bra", xferMin:"Minst {m} min mellan tågen",
+xfer:"Minsta tid för byten", xferShort:"Korta byten går bra", xferMin:"Minst {m} min mellan tågen",
 };

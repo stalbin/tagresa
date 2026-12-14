@@ -130,5 +130,5 @@ iB11:"Programėlė neturi paskyros ir nesaugo duomenų apie jus. Jūsų pasirink
 iB12:"Programėlė nemokama ir atvirojo kodo. Jei ji taps populiari, jai gali prireikti pajamų, kad daugiau bilietų pirkimų taptų paprastesni. Vertimai atlikti dirbtiniu intelektu ir gali turėti klaidų. Pataisymai laukiami.\n✉ kontakt@claraverba.com",
 iB13:"Tvarkaraščiai: Transitous ir jo duomenų šaltiniai. Žemėlapių duomenys: OpenStreetMap. Stotys: Trainline (ODbL), TCDD, Georgian Railway ir South Caucasus Railway. Miestų pavadinimai: Wikidata. Valiutų kursai: ECB ir centriniai bankai.",
 tixTime:"Įsidėmėkite išvykimo laiką prie kiekvieno mygtuko. Dauguma vežėjų svetainių užpildo tik datą, todėl jų sąraše pasirinkite tą patį išvykimą.",
-xfer:"Persėdimai", xferShort:"Trumpi persėdimai tinka", xferMin:"Bent {m} min tarp traukinių",
+xfer:"Mažiausias persėdimo laikas", xferShort:"Trumpi persėdimai tinka", xferMin:"Bent {m} min tarp traukinių",
 };

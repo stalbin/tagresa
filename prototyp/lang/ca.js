@@ -130,5 +130,5 @@ iB11:"L’app no té comptes i no desa dades sobre tu. Les teves opcions i preus
 iB12:"L’app és gratuïta i de codi obert. Si es fa popular, pot necessitar ingressos per facilitar més compres de bitllets. Les traduccions estan fetes amb IA i poden contenir errors. Les correccions són benvingudes.\n✉ kontakt@claraverba.com",
 iB13:"Horaris: Transitous i les seves fonts de dades. Dades de mapa: OpenStreetMap. Estacions: Trainline (ODbL), TCDD, Georgian Railway i South Caucasus Railway. Noms de ciutats: Wikidata. Tipus de canvi: BCE i bancs centrals.",
 tixTime:"Anota l’hora de sortida al costat de cada botó. La majoria de webs de les companyies només omplen la data, així que tria la mateixa sortida a la seva llista.",
-xfer:"Transbords", xferShort:"Els transbords curts estan bé", xferMin:"Com a mínim {m} min entre trens",
+xfer:"Temps mínim de transbord", xferShort:"Els transbords curts estan bé", xferMin:"Com a mínim {m} min entre trens",
 };
