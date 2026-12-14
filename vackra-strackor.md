@@ -1,9 +1,9 @@
 # Vackra sträckor (14 december 2026)
 
-Önskemål från en medlem i Facebookgruppen Tågsemester. Appen markerar 47 kända vackra eller turistiska sträckor (listan SCENIC i prototyp/index.html).
+Önskemål från en medlem i Facebookgruppen Tågsemester. Appen markerar 45 kända vackra eller turistiska sträckor (listan SCENIC i prototyp/index.html).
 
 **Så fungerar det.** Varje sträcka anges med två eller tre stationer längs banan.
-Ett tåg räknas när dess linjedragning hos Transitous går inom 3 km från alla punkterna (Lötschberg 1,5 km).
+En resa räknas när linjedragningen för dess tåg hos Transitous går inom 3 km från alla punkterna (Lötschberg 1,5 km).
 Därför räknas inte tåg genom bastunnlarna (Gotthard, Lötschberg) eller på nybyggda höghastighetsbanor (Köln–Frankfurt) som den gamla bergsbanan.
 
 **I appen.** Resultatlistan visar en grön etikett med sträckans namn, till exempel "🏞️ Bergensbanen".
@@ -31,4 +31,32 @@ Vid Oberalp och Bernina står att panoramatågen Glacier Express och Bernina Exp
 | Kandersteg–Brig | Lötschberg-Bergstrecke |
 | Zürich–Milano, Bern–Brig | inget (bastunnlar), som det ska vara |
 
-Inte provade: de övriga 31 sträckorna. Stationspunkterna är ungefärliga. Ligger en punkt fel blir det ingen markering, aldrig en falsk.
+
+En sträcka får delas på flera tåg i samma resa (Brenner: Innsbruck–Brennero och Brennero–Fortezza). Sträckan visas vid det första tåget som går längs den.
+
+## Alla sträckor provade (14 december 2026)
+
+Varje sträcka söktes mellan sina två ändstationer hos Transitous den 17 december.
+
+- **Markeras rätt (43 av 45):** alla utom Inlandsbanan och Lika, som inte gick att prova. Flera stationslägen rättades (bland andra Hallstatt, Balaton, Train Jaune, Elbtal och Kolašin) och två stationsnamn (Mo i Rana stasjon, Bingen (Rhein) Hbf).
+- **Brenner** markerades inte först, eftersom resan delas vid Brennero. Rättat med matchning över hela resan.
+- **Inlandsbanan:** ingen trafik i december (sommartrafik). Kunde inte provas.
+- **Kyle Line:** Achnasheen–Kyle gav inga resor, men Inverness–Kyle markeras rätt.
+- **Lika (Zagreb–Split):** Transitous har inga tåg Zagreb–Split. Finns kvar för markering men föreslås inte som via-väg.
+- **Borttagna:** Wachau (Spitz saknas, sommartrafik) och Vinschgaubahn (Mals har bara buss hos Transitous, banan byggs om).
+
+## Önskemålet "Vackra sträckor"
+
+Nytt val under Önskemål på söksidan. Resor längs en vacker sträcka räknas som bäst.
+Appen väljer bara bland resorna Transitous ger. Köln–Mainz: med "Nattåg är okej" blev ICE på nya banan bäst (1 h 43 min), med "Vackra sträckor" ett tåg längs Rhen (1 h 45 min).
+
+## Vackrare vägar (via-sökning)
+
+Under resultaten föreslås upp till tre vackra sträckor som inte finns bland resorna men ligger nära, när omvägen via sträckans ändar är högst 40 % längre än fågelvägen.
+Knappen söker om resan via sträckans två ändstationer (Transitous parameter `via`, kommaseparerad; en upprepad parameter räknar bara den första).
+Överst står "Via Gotthard-Bergstrecke · Visa vanliga resor".
+
+| Sökning | Förslag | Efter klick |
+|---|---|---|
+| Zürich–Milano | Gotthard-Bergstrecke, Oberalp, Brünigbahn | Gotthard: alla resor över bergsbanan (snabbaste 5 h 46 min) |
+| München–Zürich | Arlbergbahn, Karwendelbahn | ej provat |

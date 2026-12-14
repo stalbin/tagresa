@@ -141,4 +141,5 @@ rw_pkp:"Prihláste sa, pridajte pas ako časový lístok (Season tickets) a vybe
 rw_irBe:"Spoločnosť na svojom webe nepredáva miestenky k pasom. Rezervujte cez Interrail alebo b-europe.",
 ferry:"Trajekt", ferryTitle:"Trajekty na ceste", ferryNote:"Cestovné poriadky trajektov v aplikácii väčšinou nie sú. Odchody a ceny nájdete u dopravcu. Prístav môže byť kúsok od stanice.", ferryIr:"Mnohé trajektové spoločnosti dávajú s pasom Interrail zľavu.", ferryIrLink:"Výhody Interrailu", n_ferry:"Lístok na trajekt kúpite u dopravcu. Prístav môže byť kúsok od stanice.",
 scenic:"Malebná trať", sc_mtn:"hory", sc_coast:"pobrežie a more", sc_river:"údolie rieky", sc_lake:"jazerá", sc_pano:"Vyhliadkový vlak {train} ide rovnakou trasou; vyžaduje miestenku a stojí navyše. Bežné vlaky nie.",
+wishScenic:"Malebné trate", scDetTitle:"Krajšie cesty", scDetNote:"Vyhľadajte znova cez malebnú trať. Cesta môže trvať dlhšie.", viaScenic:"Cez {name}", viaClear:"Zobraziť bežné spojenia",
 };

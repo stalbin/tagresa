@@ -141,4 +141,5 @@ rw_pkp:"Connectez-vous, ajoutez votre pass comme abonnement (Season tickets) et 
 rw_irBe:"La compagnie ne vend pas de réservations pour pass sur son propre site. Réservez via Interrail ou b-europe.",
 ferry:"Ferry", ferryTitle:"Ferries sur le trajet", ferryNote:"Les horaires des ferries ne sont généralement pas dans l’appli. Consultez les départs et les prix auprès de la compagnie. Le port peut être assez loin de la gare.", ferryIr:"De nombreuses compagnies maritimes accordent une réduction avec un pass Interrail.", ferryIrLink:"Avantages Interrail", n_ferry:"Le billet de ferry s’achète auprès de la compagnie. Le port peut être assez loin de la gare.",
 scenic:"Trajet panoramique", sc_mtn:"montagnes", sc_coast:"côte et mer", sc_river:"vallée", sc_lake:"lacs", sc_pano:"Le train panoramique {train} emprunte le même trajet ; il exige une réservation payante. Les trains ordinaires, non.",
+wishScenic:"Trajets panoramiques", scDetTitle:"Itinéraires plus beaux", scDetNote:"Relancez la recherche via un trajet panoramique. Le voyage peut être plus long.", viaScenic:"Via {name}", viaClear:"Voir les trajets habituels",
 };

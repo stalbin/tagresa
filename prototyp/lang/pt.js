@@ -141,4 +141,5 @@ rw_pkp:"Inicie sessão, adicione o passe como passe periódico (Season tickets) 
 rw_irBe:"A empresa não vende reservas para passes no seu próprio site. Reserve através da Interrail ou da b-europe.",
 ferry:"Ferry", ferryTitle:"Ferries no caminho", ferryNote:"Os horários dos ferries normalmente não estão na app. Consulte partidas e preços na companhia. O porto pode ficar a alguma distância da estação.", ferryIr:"Muitas companhias de ferry dão desconto com o passe Interrail.", ferryIrLink:"Vantagens Interrail", n_ferry:"O bilhete de ferry compra-se à companhia. O porto pode ficar a alguma distância da estação.",
 scenic:"Percurso panorâmico", sc_mtn:"montanhas", sc_coast:"costa e mar", sc_river:"vale do rio", sc_lake:"lagos", sc_pano:"O comboio panorâmico {train} faz o mesmo percurso; exige reserva e custa mais. Os comboios normais não.",
+wishScenic:"Percursos panorâmicos", scDetTitle:"Caminhos mais bonitos", scDetNote:"Pesquise novamente por um percurso panorâmico. A viagem pode demorar mais.", viaScenic:"Via {name}", viaClear:"Mostrar viagens normais",
 };

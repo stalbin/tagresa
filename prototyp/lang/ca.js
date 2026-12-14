@@ -141,4 +141,5 @@ rw_pkp:"Inicia la sessió, afegeix el passi com a abonament (Season tickets) i t
 rw_irBe:"La companyia no ven reserves per a passis al seu propi web. Reserva a través d'Interrail o b-europe.",
 ferry:"Ferri", ferryTitle:"Ferris pel camí", ferryNote:"Els horaris dels ferris no solen ser a l’app. Consulta sortides i preus a la naviliera. El port pot ser una mica lluny de l’estació.", ferryIr:"Moltes navilieres fan descompte amb el passi Interrail.", ferryIrLink:"Avantatges d’Interrail", n_ferry:"El bitllet de ferri es compra a la naviliera. El port pot ser una mica lluny de l’estació.",
 scenic:"Ruta panoràmica", sc_mtn:"muntanyes", sc_coast:"costa i mar", sc_river:"vall fluvial", sc_lake:"llacs", sc_pano:"El tren panoràmic {train} fa el mateix recorregut; cal reserva i costa més. Els trens normals no.",
+wishScenic:"Rutes panoràmiques", scDetTitle:"Camins més bonics", scDetNote:"Torna a cercar per una ruta panoràmica. El viatge pot ser més llarg.", viaScenic:"Via {name}", viaClear:"Mostra els viatges normals",
 };

@@ -143,4 +143,5 @@ rw_pkp:"Logga in, lägg till passet som periodbiljett (Season tickets) och välj
 rw_irBe:"Bolaget säljer inte platsbiljetter för pass på sin egen sajt. Boka via Interrail eller b-europe.",
 ferry:"Färja", ferryTitle:"Färjor på vägen", ferryNote:"Färjornas tidtabeller finns oftast inte i appen. Se avgångar och priser hos rederiet. Hamnen kan ligga en bit från stationen.", ferryIr:"Med Interrail-pass ger många rederier rabatt.", ferryIrLink:"Interrails förmåner", n_ferry:"Färjebiljetten köps hos rederiet. Hamnen kan ligga en bit från stationen.",
 scenic:"Vacker sträcka", sc_mtn:"berg", sc_coast:"kust och hav", sc_river:"floddal", sc_lake:"sjöar", sc_pano:"Panoramatåget {train} går samma väg; det kräver platsbiljett och kostar extra. Vanliga tåg gör det inte.",
+wishScenic:"Vackra sträckor", scDetTitle:"Vackrare vägar", scDetNote:"Sök om resan via en vacker sträcka. Resan kan bli längre.", viaScenic:"Via {name}", viaClear:"Visa vanliga resor",
 };

@@ -141,4 +141,5 @@ rw_pkp:"Idħol, żid il-pass bħala biljett perjodiku (Season tickets) u agħżl
 rw_irBe:"Il-kumpanija ma tbigħx riżervazzjonijiet għall-pass fuq is-sit tagħha. Ibbukkja permezz ta' Interrail jew b-europe.",
 ferry:"Vapur", ferryTitle:"Vapuri fit-triq", ferryNote:"L-iskedi tal-vapuri normalment mhumiex fl-app. Ara t-tluq u l-prezzijiet għand il-kumpanija. Il-port jista’ jkun ftit ’il bogħod mill-istazzjon.", ferryIr:"Ħafna kumpaniji tal-vapuri jagħtu skont bil-pass Interrail.", ferryIrLink:"Il-vantaġġi ta’ Interrail", n_ferry:"Il-biljett tal-vapur jinxtara għand il-kumpanija. Il-port jista’ jkun ftit ’il bogħod mill-istazzjon.",
 scenic:"Rotta sabiħa", sc_mtn:"muntanji", sc_coast:"kosta u baħar", sc_river:"wied tax-xmara", sc_lake:"lagi", sc_pano:"Il-ferrovija panoramika {train} tagħmel l-istess rotta; teħtieġ riżerva u tiswa aktar. Il-ferroviji normali le.",
+wishScenic:"Rotot sbieħ", scDetTitle:"Toroq isbaħ", scDetNote:"Fittex mill-ġdid minn rotta sabiħa. Il-vjaġġ jista’ jieħu aktar.", viaScenic:"Minn {name}", viaClear:"Uri vjaġġi normali",
 };

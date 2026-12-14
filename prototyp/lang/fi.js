@@ -141,4 +141,5 @@ rw_pkp:"Kirjaudu sisään, lisää passi kausilipuksi (Season tickets) ja valits
 rw_irBe:"Yhtiö ei myy passin paikkavarauksia omalla sivustollaan. Varaa Interrailin tai b-europen kautta.",
 ferry:"Lautta", ferryTitle:"Laivat matkan varrella", ferryNote:"Laivojen aikatauluja ei yleensä ole sovelluksessa. Katso lähdöt ja hinnat varustamolta. Satama voi olla jonkin matkan päässä asemalta.", ferryIr:"Monet varustamot antavat alennusta Interrail-passilla.", ferryIrLink:"Interrailin edut", n_ferry:"Laivalippu ostetaan varustamolta. Satama voi olla jonkin matkan päässä asemalta.",
 scenic:"Kaunis reitti", sc_mtn:"vuoret", sc_coast:"rannikko ja meri", sc_river:"jokilaakso", sc_lake:"järvet", sc_pano:"Panoraamajuna {train} kulkee samaa reittiä; se vaatii paikkavarauksen ja maksaa lisää. Tavalliset junat eivät vaadi.",
+wishScenic:"Kauniit reitit", scDetTitle:"Kauniimpia reittejä", scDetNote:"Hae uudelleen kauniin reitin kautta. Matka voi kestää kauemmin.", viaScenic:"Kautta {name}", viaClear:"Näytä tavalliset matkat",
 };

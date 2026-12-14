@@ -141,4 +141,5 @@ rw_pkp:"Prijavite se, dodajte propusnicu kao pretplatnu kartu (Season tickets) i
 rw_irBe:"Kompanija na svojoj stranici ne prodaje rezervacije za propusnice. Rezervišite preko Interraila ili b-europe.",
 ferry:"Trajekt", ferryTitle:"Trajekti na putu", ferryNote:"Redovi plovidbe trajekata uglavnom nisu u aplikaciji. Polaske i cijene potražite kod brodara. Luka može biti malo udaljena od stanice.", ferryIr:"Mnogi brodari daju popust uz Interrail propusnicu.", ferryIrLink:"Pogodnosti Interraila", n_ferry:"Kartu za trajekt kupujete kod brodara. Luka može biti malo udaljena od stanice.",
 scenic:"Slikovita pruga", sc_mtn:"planine", sc_coast:"obala i more", sc_river:"dolina rijeke", sc_lake:"jezera", sc_pano:"Panoramski voz {train} vozi istim putem; potrebna je rezervacija i plaća se dodatno. Obični vozovi ne.",
+wishScenic:"Slikovite pruge", scDetTitle:"Ljepši putevi", scDetNote:"Ponovo pretražite preko slikovite pruge. Putovanje može trajati duže.", viaScenic:"Preko {name}", viaClear:"Prikaži uobičajena putovanja",
 };

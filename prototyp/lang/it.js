@@ -141,4 +141,5 @@ rw_pkp:"Accedi, aggiungi il pass come abbonamento (Season tickets) e selezionalo
 rw_irBe:"La compagnia non vende prenotazioni per pass sul proprio sito. Prenota tramite Interrail o b-europe.",
 ferry:"Traghetto", ferryTitle:"Traghetti lungo il percorso", ferryNote:"Gli orari dei traghetti di solito non sono nell’app. Vedi partenze e prezzi presso la compagnia. Il porto può essere un po’ lontano dalla stazione.", ferryIr:"Molte compagnie di navigazione offrono uno sconto con il pass Interrail.", ferryIrLink:"Vantaggi Interrail", n_ferry:"Il biglietto del traghetto si compra presso la compagnia. Il porto può essere un po’ lontano dalla stazione.",
 scenic:"Tratta panoramica", sc_mtn:"montagne", sc_coast:"costa e mare", sc_river:"valle fluviale", sc_lake:"laghi", sc_pano:"Il treno panoramico {train} percorre la stessa linea; richiede la prenotazione e costa di più. I treni normali no.",
+wishScenic:"Tratte panoramiche", scDetTitle:"Percorsi più belli", scDetNote:"Cerca di nuovo passando da una tratta panoramica. Il viaggio può durare di più.", viaScenic:"Via {name}", viaClear:"Mostra i viaggi normali",
 };

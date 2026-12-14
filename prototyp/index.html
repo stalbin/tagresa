@@ -643,7 +643,7 @@ function renderSearch(){
     <div class="field" id="travField" style="cursor:pointer"><small>${t("travellers")}</small><div>${travSummary()} <span style="color:var(--accent)">›</span></div></div>
     <div class="field"><small>${t("tkLabel")}</small><select id="tkind"><option value="0" ${state.irPass?"":"selected"}>${t("tkFull")}</option><option value="1" ${state.irPass?"selected":""}>${t("tkPass")}</option></select></div>
     <p class="hint" id="tkhint" style="margin:-6px 4px 10px" ${state.irPass?"":"hidden"}>${t("tkPassHint")}</p>
-    <div class="field"><small>${t("wish")}</small><select id="wish"><option value="night" ${state.wish==="night"?"selected":""}>${t("wishNight")}</option><option value="day" ${state.wish==="day"?"selected":""}>${t("wishDay")}</option><option value="few" ${state.wish==="few"?"selected":""}>${t("wishFew")}</option></select></div>
+    <div class="field"><small>${t("wish")}</small><select id="wish"><option value="night" ${state.wish==="night"?"selected":""}>${t("wishNight")}</option><option value="day" ${state.wish==="day"?"selected":""}>${t("wishDay")}</option><option value="few" ${state.wish==="few"?"selected":""}>${t("wishFew")}</option><option value="scenic" ${state.wish==="scenic"?"selected":""}>${t("wishScenic")}</option></select></div>
     <div class="field"><small>${t("xfer")}</small><select id="xfer">${[10,30,45,60].map(m=>`<option value="${m}" ${(state.xfer||10)===m?"selected":""}>${m===10?t("xferShort"):t("xferMin",{m})}</option>`).join("")}</select></div>
     <button class="btn" id="go">${t("search")}</button>
     <p class="hint">${(h=>IN_APP?h.replace(/\s*[^.!?。]*Bergen[^.!?。]*[.!?。]?\s*$/,""):h)(t("searchHint",{n:ST.length.toLocaleString(LOCALE), link:'<a href="https://transitous.org/" target="_blank" rel="noopener" style="color:var(--accent)">Transitous</a>'}))}</p>`;
@@ -675,7 +675,7 @@ function renderSearch(){
     if(state.from.id===state.to.id){ toast(t("tSame")); return; }
     if(!nTrav()){ toast(t("tTrav")); return; }
     if(!state.date){ toast(t("tDate")); return; }
-    state.view="live"; state.screen="results"; render();
+    state.view="live"; state.screen="results"; state.via=null; render();
   };
   $("travField").onclick=openTrav;
   document.querySelectorAll("#cls button").forEach(b=>b.onclick=()=>{ state.cls=+b.dataset.c; save(); render(); });
@@ -977,7 +977,8 @@ function analyse(it, trimStart, trimEnd){
 function rankLive(list){
   const seen=new Set(); list=list.filter(a=>!seen.has(a.key)&&seen.add(a.key));
   const cost = a => a.minutes + a.changes.length*30 + (a.stationNight?300:0) + (a.shortX?45:0)
-    + (state.wish==="few" ? a.changes.length*240 : 0) + (state.wish==="day" && a.nightTrain ? 600 : 0);
+    + (state.wish==="few" ? a.changes.length*240 : 0) + (state.wish==="day" && a.nightTrain ? 600 : 0)
+    - (state.wish==="scenic" ? scenicOf(a).length*600 : 0);   // vackra sträckor väger tungt, men bara bland resorna Transitous ger
   // bästa resan enligt önskemålen markeras; listan visas i avgångsordning, första morgontåget först
   let best=null; list.forEach(a=>{ a.cost=cost(a); if(!best||a.cost<best.cost) best=a; });
   list.forEach(a=>a.best = a===best);
@@ -988,11 +989,23 @@ const SRC = `<p class="src">${t("srcTimetables")}: <a href="https://transitous.o
 function viewToggle(){
   return `<div class="seg" id="view" style="margin:0 0 12px"><button data-v="live" class="${state.view!=="demo"?'on':''}">Riktiga tåg</button><button data-v="demo" class="${state.view==="demo"?'on':''}">Exempel med priser</button></div>`;
 }
-function bindView(){ document.querySelectorAll("#view button").forEach(b=>b.onclick=()=>{ state.view=b.dataset.v; render(); }); }
+function bindView(){ document.querySelectorAll("#view button").forEach(b=>b.onclick=()=>{ state.view=b.dataset.v; render(); });
+  const nv=$("noVia"); if(nv) nv.onclick=e=>{ e.preventDefault(); state.via=null; render(); };
+  document.querySelectorAll("[data-via]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); const s=SCENIC.find(x=>x.n===b.dataset.via);
+    b.textContent="…"; try{ state.via={n:s.n, ids:await scenicVia(s)}; render(); }catch(err){ toast(err.message||String(err)); b.textContent=s.n+" ›"; } });
+}
+function scenicDetoursHTML(shown){
+  if(state.via) return "";
+  const list = scenicDetours(state.from, state.to, shown);
+  if(!list.length) return "";
+  return `<div class="card" style="cursor:default"><h3>🏞️ ${t("scDetTitle")}</h3><p class="hint" style="margin-top:4px">${t("scDetNote")}</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${list.map(s=>`<a class="btn secondary" style="flex:1;min-width:140px;text-align:center;text-decoration:none" href="#" data-via="${s.n}">${s.n} ›</a>`).join("")}</div></div>`;
+}
 
 async function renderLiveResults(demo){
   const token = ++liveToken;
-  const head = (demo?viewToggle():'') + `<p class="hint" style="margin-top:0">${dayLabel(state.date+"T12:00:00Z")} · ${travShort()}</p>`;
+  const head = (demo?viewToggle():'') + `<p class="hint" style="margin-top:0">${dayLabel(state.date+"T12:00:00Z")} · ${travShort()}</p>`
+    + (state.via ? `<p class="hint" style="margin-top:0">🏞️ ${t("viaScenic",{name:state.via.n})} · <a href="#" id="noVia" style="color:var(--accent)">${t("viaClear")}</a></p>` : "");
   $("main").innerHTML = head + `<div class="card loading" style="cursor:default"><div class="spin"></div><div>${t("searching")}</div></div>` + SRC;
   bindView();
   try{
@@ -1002,6 +1015,7 @@ async function renderLiveResults(demo){
     const q = new URLSearchParams({fromPlace:f.place, toPlace:tt.place, time:state.date+"T04:00:00Z",
       transitModes:MODES, maxTravelTime:"4320", minTransferTime:String(state.xfer||10), numItineraries:"6",
       maxPreTransitTime:"1200", maxPostTransitTime:"1200"});
+    if(state.via) q.set("via", state.via.ids.join(","));   // Transitous: två via-hållplatser, kommaseparerade (en upprepad parameter räknar bara den första)
     const j = latinizePlan(await tget("/api/v5/plan?"+q));
     if(token!==liveToken || state.screen!=="results") return;
     let list = rankLive((j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK")).map(it=>analyse(it, !!state.from.city, !!state.to.city)));
@@ -1011,7 +1025,7 @@ async function renderLiveResults(demo){
     // Resor med färja visas bara om de inte är mycket längre än den snabbaste resan (Transitous föreslår ibland omvägar via Mariehamn).
     { const fastest = Math.min(...list.map(a=>a.minutes)); list = list.filter(a=>!a.ferry || a.minutes<=fastest*1.25); }
     if(!list.length){
-      $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("noTrains")}</h3><p class="hint">${t("noTrainsTxt",{from:latinTxt(f.name), to:latinTxt(tt.name)})}</p></div>` + ferryTipsHTML(state.from, state.to) + SRC;
+      $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("noTrains")}</h3><p class="hint">${t("noTrainsTxt",{from:latinTxt(f.name), to:latinTxt(tt.name)})}</p></div>` + ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(new Set()) + SRC;
       bindView(); return;
     }
     state.liveList = list;
@@ -1034,7 +1048,7 @@ async function renderLiveResults(demo){
         <div class="ops">${a.ops.join(" · ")}</div>
         ${state.irPass?`<div class="irline" data-ir="${i}">${irCardLine(a)}</div>`:''}
       </div>`;}).join("") +
-      ferryTipsHTML(state.from, state.to) + `<p class="hint">${t("resultsHint")}</p>` + SRC;
+      ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(new Set(list.flatMap(a=>scenicOf(a).map(s=>s.n)))) + `<p class="hint">${t("resultsHint")}</p>` + SRC;
     bindView();
     if($("toferry")) $("toferry").onclick=e=>{ e.preventDefault(); $("ferries").scrollIntoView({block:"start", behavior:"smooth"}); };
     document.querySelectorAll(".seeprice").forEach(l=>l.onclick=e=>{
@@ -1265,53 +1279,51 @@ const SITES = [[/SNCF/i,"https://www.sncf-connect.com/"+({fr:"",de:"de-de/",es:"
 // går inom 3 km från alla punkterna, så tåg genom bastunnlar (Gotthard, Lötschberg) räknas inte som den gamla bergsbanan.
 // Typ: mtn = berg, coast = kust och hav, river = floddal, lake = sjöar. pano = panoramatåg med platsbiljett på samma bana.
 const SCENIC = [
-  {n:"Bergensbanen", k:"mtn", p:[[60.6286,6.4134],[60.6022,7.5036],[60.5339,8.2061]]},
-  {n:"Flåmsbana", k:"mtn", p:[[60.7353,7.1229],[60.8633,7.1139]]},
-  {n:"Raumabanen", k:"mtn", p:[[62.0745,9.1235],[62.5672,7.6894]]},
-  {n:"Dovrebanen (Dovrefjell)", k:"mtn", p:[[62.0745,9.1235],[62.5946,9.6901]]},
-  {n:"Nordlandsbanen (Saltfjellet)", k:"mtn", p:[[66.3127,14.1428],[67.2585,15.3926]]},
-  {n:"Ofotbanen", k:"mtn", p:[[68.3497,18.8317],[68.4404,17.4282]]},
-  {n:"Inlandsbanan", k:"lake", p:[[63.1772,14.6413],[65.5917,19.1772]]},
-  {n:"Oberalp", k:"mtn", p:[[46.7066,8.8539],[46.6355,8.5944]], pano:"Glacier Express"},
-  {n:"Albulabahn", k:"mtn", p:[[46.6990,9.4398],[46.4983,9.8458]]},
-  {n:"Berninabahn", k:"mtn", p:[[46.4920,9.9020],[46.2167,10.1667]], pano:"Bernina Express"},
-  {n:"Gotthard-Bergstrecke", k:"mtn", p:[[46.8193,8.6501],[46.6669,8.5794],[46.5285,8.6097]]},
-  {n:"Lötschberg-Bergstrecke", k:"mtn", p:[[46.4975,7.6741],[46.3696,7.7546]], r:1.5},   // bastunneln går 1,4 km från Kandersteg och 2,8 km från Goppenstein
-  {n:"Brünigbahn", k:"mtn", p:[[46.7280,8.1860],[46.7860,8.1590]]},
-  {n:"GoldenPass (Montreux–Zweisimmen)", k:"mtn", p:[[46.4357,6.9104],[46.4746,7.1367],[46.5545,7.3762]]},
-  {n:"Lavaux", k:"lake", p:[[46.5168,6.6291],[46.4627,6.8434]]},
-  {n:"Centovalli", k:"mtn", p:[[46.1724,8.8013],[46.1355,8.4614]]},
-  {n:"Semmeringbahn", k:"mtn", p:[[47.6747,15.9389],[47.6071,15.6735]]},
-  {n:"Arlbergbahn", k:"mtn", p:[[47.1547,9.8229],[47.1286,10.2668]]},
-  {n:"Brennerbahn", k:"mtn", p:[[47.2632,11.4009],[47.0026,11.5069],[46.7900,11.6106]]},
-  {n:"Tauernbahn", k:"mtn", p:[[47.3194,13.1517],[47.1137,13.1342],[46.7997,13.4949]]},
-  {n:"Karwendelbahn", k:"mtn", p:[[47.4428,11.2617],[47.3296,11.1880]]},
-  {n:"Salzkammergutbahn", k:"lake", p:[[47.7110,13.6230],[47.5620,13.6480]]},
-  {n:"Wachau", k:"river", p:[[48.3950,15.5200],[48.3660,15.4140]]},
-  {n:"Vinschgaubahn", k:"mtn", p:[[46.6720,11.1530],[46.6880,10.5470]]},
-  {n:"Mittelrheintal", k:"river", p:[[49.9668,7.8999],[50.3510,7.5884]]},
-  {n:"Moselstrecke", k:"river", p:[[50.1460,7.1667],[50.0533,7.1338]]},
-  {n:"Schwarzwaldbahn", k:"mtn", p:[[48.2836,8.1786],[48.1302,8.2311],[48.1249,8.3348]]},
-  {n:"Elbtal (Děčín–Dresden)", k:"river", p:[[50.7720,14.1970],[50.9180,14.1500]]},
-  {n:"Cinque Terre", k:"coast", p:[[44.1700,9.6118],[44.0996,9.7372]]},
-  {n:"Riviera Ligure", k:"coast", p:[[44.3075,8.4810],[43.7920,7.6080]]},
-  {n:"Côte d'Azur", k:"coast", p:[[43.4235,6.7683],[43.7046,7.2617]]},
-  {n:"Ligne des Cévennes", k:"mtn", p:[[45.1003,3.4952],[44.7266,3.8550],[44.4405,3.9284]]},
-  {n:"Train Jaune", k:"mtn", p:[[42.5873,2.3628],[42.5050,2.0370]]},
-  {n:"Canfranc", k:"mtn", p:[[42.5690,-0.5480],[42.7537,-0.5150]]},
-  {n:"Linha do Douro", k:"river", p:[[41.1583,-7.7889],[41.1908,-7.5458]]},
-  {n:"West Highland Line", k:"mtn", p:[[56.3904,-4.6184],[56.6862,-4.5770],[56.8203,-5.1056]]},
-  {n:"Glenfinnan (Fort William–Mallaig)", k:"mtn", p:[[56.8720,-5.4496],[57.0058,-5.8292]]},
-  {n:"Highland Main Line", k:"mtn", p:[[56.7024,-3.7356],[56.9354,-4.2463],[57.1887,-3.8288]]},
-  {n:"Kyle Line", k:"mtn", p:[[57.5791,-5.0724],[57.2797,-5.7136]]},
-  {n:"Settle–Carlisle", k:"mtn", p:[[54.0670,-2.2810],[54.2058,-2.3608],[54.5803,-2.4867]]},
-  {n:"Cambrian Coast", k:"coast", p:[[52.7230,-4.0566],[52.8604,-4.1093]]},
-  {n:"Dawlish", k:"coast", p:[[50.5808,-3.4646],[50.5480,-3.4945]]},
-  {n:"Wicklow", k:"coast", p:[[53.2040,-6.1000],[52.9880,-6.0530]]},
-  {n:"Lika (Zagreb–Split)", k:"mtn", p:[[44.5470,15.3750],[44.0420,16.1950]]},
-  {n:"Beograd–Bar", k:"mtn", p:[[42.8227,19.5220],[42.4319,19.2734]]},
-  {n:"Neretva (Sarajevo–Mostar)", k:"river", p:[[43.6522,17.9611],[43.3478,17.8079]]},
-  {n:"Balaton", k:"lake", p:[[46.9567,17.8890],[46.7960,17.5030]]},
+  {n:"Bergensbanen", k:"mtn", p:[[60.6286,6.4134],[60.6022,7.5036],[60.5339,8.2061]], v:["Voss","Geilo"]},
+  {n:"Flåmsbana", k:"mtn", p:[[60.7353,7.1229],[60.8633,7.1139]], v:["Myrdal","Flåm"]},
+  {n:"Raumabanen", k:"mtn", p:[[62.0745,9.1235],[62.5672,7.6894]], v:["Dombås","Åndalsnes"]},
+  {n:"Dovrebanen (Dovrefjell)", k:"mtn", p:[[62.0745,9.1235],[62.5946,9.6901]], v:["Dombås","Oppdal"]},
+  {n:"Nordlandsbanen (Saltfjellet)", k:"mtn", p:[[66.3127,14.1428],[67.2585,15.3926]], v:["Mo i Rana stasjon","Fauske"]},
+  {n:"Ofotbanen", k:"mtn", p:[[68.3497,18.8317],[68.4404,17.4282]], v:["Abisko Östra","Narvik"]},
+  {n:"Inlandsbanan", k:"lake", p:[[63.1780,14.6312],[65.5888,19.1686]], v:["Östersund","Arvidsjaur"]},   // sommartrafik
+  {n:"Oberalp", k:"mtn", p:[[46.7066,8.8539],[46.6355,8.5944]], v:["Disentis","Andermatt"], pano:"Glacier Express"},
+  {n:"Albulabahn", k:"mtn", p:[[46.6990,9.4398],[46.4983,9.8458]], v:["Thusis","St. Moritz"]},
+  {n:"Berninabahn", k:"mtn", p:[[46.4920,9.9020],[46.2167,10.1667]], v:["Pontresina","Tirano"], pano:"Bernina Express"},
+  {n:"Gotthard-Bergstrecke", k:"mtn", p:[[46.8193,8.6501],[46.6669,8.5794],[46.5285,8.6097]], v:["Erstfeld","Airolo"]},
+  {n:"Lötschberg-Bergstrecke", k:"mtn", p:[[46.4975,7.6741],[46.3696,7.7546]], r:1.5, v:["Kandersteg","Goppenstein"]},   // bastunneln går 1,4 km från Kandersteg och 2,8 km från Goppenstein
+  {n:"Brünigbahn", k:"mtn", p:[[46.7280,8.1860],[46.7860,8.1590]], v:["Meiringen","Lungern"]},
+  {n:"GoldenPass (Montreux–Zweisimmen)", k:"mtn", p:[[46.4357,6.9104],[46.4746,7.1367],[46.5545,7.3762]], v:["Montreux","Zweisimmen"]},
+  {n:"Lavaux", k:"lake", p:[[46.5168,6.6291],[46.4627,6.8434]], v:["Lausanne","Vevey"]},
+  {n:"Centovalli", k:"mtn", p:[[46.1724,8.8013],[46.1355,8.4614]], v:["Locarno","Santa Maria Maggiore"]},
+  {n:"Semmeringbahn", k:"mtn", p:[[47.6747,15.9389],[47.6071,15.6735]], v:["Gloggnitz","Mürzzuschlag"]},
+  {n:"Arlbergbahn", k:"mtn", p:[[47.1547,9.8229],[47.1286,10.2668]], v:["Bludenz","St. Anton am Arlberg"]},
+  {n:"Brennerbahn", k:"mtn", p:[[47.2632,11.4009],[47.0026,11.5069],[46.7900,11.6106]], v:["Innsbruck Hbf","Fortezza"]},
+  {n:"Tauernbahn", k:"mtn", p:[[47.3194,13.1517],[47.1137,13.1342],[46.7997,13.4949]], v:["Schwarzach-St. Veit","Spittal-Millstättersee"]},
+  {n:"Karwendelbahn", k:"mtn", p:[[47.4428,11.2617],[47.3296,11.1880]], v:["Mittenwald","Seefeld in Tirol"]},
+  {n:"Salzkammergutbahn", k:"lake", p:[[47.7120,13.6271],[47.5677,13.6619]], v:["Bad Ischl","Hallstatt"]},
+  {n:"Mittelrheintal", k:"river", p:[[49.9668,7.8999],[50.3510,7.5884]], v:["Bingen (Rhein) Hbf","Koblenz Hbf"]},
+  {n:"Moselstrecke", k:"river", p:[[50.1460,7.1667],[50.0533,7.1338]], v:["Cochem","Bullay"]},
+  {n:"Schwarzwaldbahn", k:"mtn", p:[[48.2836,8.1786],[48.1302,8.2311],[48.1249,8.3348]], v:["Hausach","St. Georgen"]},
+  {n:"Elbtal (Děčín–Dresden)", k:"river", p:[[50.7734,14.2012],[50.9187,14.1399]], v:["Děčín hl.n.","Bad Schandau"]},
+  {n:"Cinque Terre", k:"coast", p:[[44.1700,9.6118],[44.0996,9.7372]], v:["Levanto","Riomaggiore"]},
+  {n:"Riviera Ligure", k:"coast", p:[[44.3073,8.4701],[43.7926,7.6100]], v:["Savona","Ventimiglia"]},
+  {n:"Côte d'Azur", k:"coast", p:[[43.4235,6.7683],[43.7046,7.2617]], v:["Saint-Raphaël","Nice"]},
+  {n:"Ligne des Cévennes", k:"mtn", p:[[45.1003,3.4952],[44.7266,3.8550],[44.4405,3.9284]], v:["Langeac","Villefort"]},
+  {n:"Train Jaune", k:"mtn", p:[[42.5920,2.3704],[42.4968,2.0334]], v:["Villefranche-Vernet-les-Bains","Font-Romeu"]},
+  {n:"Canfranc", k:"mtn", p:[[42.5783,-0.5392],[42.7513,-0.5138]], v:["Jaca","Canfranc"]},
+  {n:"Linha do Douro", k:"river", p:[[41.1583,-7.7889],[41.1908,-7.5458]], v:["Régua","Pinhão"]},
+  {n:"West Highland Line", k:"mtn", p:[[56.3904,-4.6184],[56.6862,-4.5770],[56.8203,-5.1056]], v:["Crianlarich","Fort William"]},
+  {n:"Glenfinnan (Fort William–Mallaig)", k:"mtn", p:[[56.8720,-5.4496],[57.0058,-5.8292]], v:["Glenfinnan","Mallaig"]},
+  {n:"Highland Main Line", k:"mtn", p:[[56.7024,-3.7356],[56.9354,-4.2463],[57.1887,-3.8288]], v:["Pitlochry","Aviemore"]},
+  {n:"Kyle Line", k:"mtn", p:[[57.5792,-5.0724],[57.2798,-5.7138]], v:["Achnasheen","Kyle of Lochalsh"]},
+  {n:"Settle–Carlisle", k:"mtn", p:[[54.0670,-2.2810],[54.2058,-2.3608],[54.5803,-2.4867]], v:["Settle","Appleby"]},
+  {n:"Cambrian Coast", k:"coast", p:[[52.7230,-4.0566],[52.8604,-4.1093]], v:["Barmouth","Harlech"]},
+  {n:"Dawlish", k:"coast", p:[[50.5808,-3.4646],[50.5480,-3.4945]], v:["Dawlish","Teignmouth"]},
+  {n:"Wicklow", k:"coast", p:[[53.2040,-6.1000],[52.9880,-6.0530]], v:["Bray","Wicklow"]},
+  {n:"Lika (Zagreb–Split)", k:"mtn", p:[[44.5362,15.3936],[44.0367,16.1983]], v:["Gospić","Knin"], nv:true},   // Transitous har inga tåg Zagreb–Split (dec 2026), så ingen via-sökning
+  {n:"Beograd–Bar", k:"mtn", p:[[42.8196,19.5374],[42.4324,19.2697]], v:["Kolašin","Podgorica"]},
+  {n:"Neretva (Sarajevo–Mostar)", k:"river", p:[[43.6522,17.9611],[43.3478,17.8079]], v:["Konjic","Mostar"]},
+  {n:"Balaton", k:"lake", p:[[46.9625,17.9019],[46.8047,17.5181]], v:["Balatonfüred","Badacsonytomaj"]},
 ];
 // Linjedragningen från Transitous (kodad polyline, 6 decimaler).
 function decodePoly(str, prec=6){
@@ -1333,14 +1345,46 @@ function legPts(l){
   if(pts.length < 2) pts = [l.from, ...(l.intermediateStops||[]), l.to].filter(s=>s && s.lat!=null).map(s=>[s.lat,s.lon]);
   return l._pts = pts;
 }
-function scenicFor(l){
-  if(l._sc) return l._sc;
-  if(isLocalLeg(l) || isFerry(l)) return l._sc = [];
-  const pts = legPts(l);
-  const near = (q, r) => pts.some(x=>Math.abs(x[0]-q[0])<0.03 && Math.abs(x[1]-q[1])<0.06 && km(x[0],x[1],q[0],q[1])<r);
-  return l._sc = SCENIC.filter(s=>s.p.every(q=>near(q, s.r||3)));
+// En vacker sträcka kan delas på flera tåg i samma resa (t.ex. Innsbruck–Brennero–Fortezza med byte på Brennero).
+// Alla tåg utom tunnelbana, spårvagn, buss och färja räknas; sträckan visas vid det första tåget som går längs den.
+const SC_SKIP = ["WALK","SUBWAY","TRAM","BUS","FERRY"];
+const nearPts = (pts, q, r) => pts.some(x=>Math.abs(x[0]-q[0])<0.03 && Math.abs(x[1]-q[1])<0.06 && km(x[0],x[1],q[0],q[1])<r);
+function scenicOf(a){
+  if(a._sc) return a._sc;
+  const legs = a.legs.filter(l=>!SC_SKIP.includes(l.mode)), pts = legs.flatMap(legPts);
+  const found = SCENIC.filter(s=>s.p.every(q=>nearPts(pts, q, s.r||3)));
+  a._scLeg = new Map();
+  found.forEach(s=>{ const l = legs.find(l=>s.p.some(q=>nearPts(legPts(l), q, s.r||3))); if(l){ if(!a._scLeg.has(l)) a._scLeg.set(l,[]); a._scLeg.get(l).push(s); } });
+  return a._sc = found;
 }
-const scenicOf = a => [...new Map(a.legs.flatMap(scenicFor).map(s=>[s.n,s])).values()];
+const scenicAt = (a, l) => (scenicOf(a), a._scLeg.get(l) || []);
+// Vackrare väg: sträckor som inte finns i resultaten men ligger nära resan (omvägen via sträckans ändar högst 40 % längre än fågelvägen).
+function scenicDetours(a, b, shown){
+  if(!a || !b || a.lat==null || b.lat==null) return [];
+  const direct = km(a.lat,a.lon,b.lat,b.lon);
+  if(direct < 30) return [];
+  const out = [];
+  SCENIC.forEach(s=>{
+    if(shown.has(s.n) || s.nv) return;
+    const P=s.p[0], Q=s.p[s.p.length-1], len=s.p.slice(1).reduce((t,q,i)=>t+km(s.p[i][0],s.p[i][1],q[0],q[1]),0);
+    const via = Math.min(km(a.lat,a.lon,P[0],P[1])+len+km(Q[0],Q[1],b.lat,b.lon), km(a.lat,a.lon,Q[0],Q[1])+len+km(P[0],P[1],b.lat,b.lon));
+    if(via <= direct*1.4) out.push({s, r:via/direct});
+  });
+  return out.sort((x,y)=>x.r-y.r).slice(0,3).map(x=>x.s);
+}
+// Hållplatserna för sträckans ändar hos Transitous (för via-sökningen).
+async function scenicVia(s){
+  if(s._via) return s._via;
+  const ids = [];
+  for(let i=0;i<2;i++){
+    const q = i ? s.p[s.p.length-1] : s.p[0];
+    const res = await tget("/api/v1/geocode?"+new URLSearchParams({text:s.v[i], type:"STOP", place:`${q[0]},${q[1]}`, placeBias:"5"}));
+    const hit = res.filter(x=>(x.modes||[]).some(m=>RAIL.includes(m)) && km(x.lat,x.lon,q[0],q[1])<3)[0];
+    if(!hit) throw new Error(t("noStation",{name:s.v[i]}));
+    ids.push(hit.id);
+  }
+  return s._via = ids;
+}
 
 // ---------- Färjor ----------
 // Rederiernas sajter på användarens språk om sajten har det, annars engelska. Startsidorna svarade 14 dec 2026
@@ -1743,7 +1787,7 @@ function renderLiveDetail(){
     }
     const night = !isFerry(l) && (l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19));
     const train = [l.displayName||l.routeShortName||l.tripShortName, latinTxt(l.agencyName, l.from)].filter(Boolean).join(" · ");
-    html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':isFerry(l)?'⛴️ ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div>${scenicFor(l).map(s=>`<div class="m" style="color:var(--text)">🏞️ <strong>${t("scenic")}: ${s.n}</strong> (${t("sc_"+s.k)})${s.pano?`<br><span class="orig">${t("sc_pano",{train:s.pano})}</span>`:''}</div>`).join("")}</div>`;
+    html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':isFerry(l)?'⛴️ ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div>${scenicAt(a,l).map(s=>`<div class="m" style="color:var(--text)">🏞️ <strong>${t("scenic")}: ${s.n}</strong> (${t("sc_"+s.k)})${s.pano?`<br><span class="orig">${t("sc_pano",{train:s.pano})}</span>`:''}</div>`).join("")}</div>`;
   });
   html += `</div>`;
   const parts = priceParts(a);

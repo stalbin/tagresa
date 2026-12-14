@@ -141,4 +141,5 @@ rw_pkp:"Log ind, tilføj passet som periodekort (Season tickets), og vælg det, 
 rw_irBe:"Selskabet sælger ikke pladsbilletter til pas på sin egen hjemmeside. Bestil via Interrail eller b-europe.",
 ferry:"Færge", ferryTitle:"Færger på vejen", ferryNote:"Færgernes køreplaner findes som regel ikke i appen. Se afgange og priser hos rederiet. Havnen kan ligge et stykke fra stationen.", ferryIr:"Mange rederier giver rabat med et Interrail-pas.", ferryIrLink:"Interrails fordele", n_ferry:"Færgebilletten købes hos rederiet. Havnen kan ligge et stykke fra stationen.",
 scenic:"Smuk strækning", sc_mtn:"bjerge", sc_coast:"kyst og hav", sc_river:"floddal", sc_lake:"søer", sc_pano:"Panoramatoget {train} kører samme vej; det kræver pladsbillet og koster ekstra. Almindelige tog gør ikke.",
+wishScenic:"Smukke strækninger", scDetTitle:"Smukkere veje", scDetNote:"Søg igen via en smuk strækning. Rejsen kan tage længere tid.", viaScenic:"Via {name}", viaClear:"Vis almindelige rejser",
 };
