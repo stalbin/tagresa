@@ -1015,7 +1015,8 @@ async function renderLiveResults(demo){
       bindView(); return;
     }
     state.liveList = list;
-    $("main").innerHTML = head + list.map((a,i)=>{
+    const ferryTop = ferryTips(state.from, state.to).length ? `<p class="hint" style="margin-top:0"><a href="#ferries" id="toferry" style="color:var(--accent)">⛴️ ${t("ferryTitle")} ↓</a></p>` : "";
+    $("main").innerHTML = head + ferryTop + list.map((a,i)=>{
       const extra = Math.round((new Date(dayKey(a.last.endTime,a.last.to.tz))-new Date(dayKey(a.first.startTime,a.first.from.tz)))/864e5);
       return `<div class="card" data-i="${i}">
         <div class="top"><h3>${hm(a.first.startTime,a.first.from.tz)} → ${hm(a.last.endTime,a.last.to.tz)}${extra?` <span class="orig">+${t("daysN",{n:extra})}</span>`:''}</h3><div class="price">${(pp=>(pp=pp.filter(x=>!x.local)).length===1&&pp[0].url?`<a class="seeprice" href="${pp[0].url}" target="_blank" rel="noopener">${t("seePrices")} ›</a>`:`<a class="seeprice" href="#" data-tix="${i}">${t("seePrices")} · ${t("buysN",{n:pp.length})} ›</a>`)(priceParts(a))}</div></div>
@@ -1034,6 +1035,7 @@ async function renderLiveResults(demo){
       </div>`;}).join("") +
       ferryTipsHTML(state.from, state.to) + `<p class="hint">${t("resultsHint")}</p>` + SRC;
     bindView();
+    if($("toferry")) $("toferry").onclick=e=>{ e.preventDefault(); $("ferries").scrollIntoView({block:"start", behavior:"smooth"}); };
     document.querySelectorAll(".seeprice").forEach(l=>l.onclick=e=>{
       e.stopPropagation();
       if(l.dataset.tix!=null){ e.preventDefault(); state.liveIt=state.liveList[+l.dataset.tix]; state.screen="live"; state.scrollTix=true; render(); }
@@ -1135,7 +1137,8 @@ const LINK = {
           cdgoOrigen:renfeCode(p.from.stopId), cdgoDestino:renfeCode(p.to.stopId), idiomaBusqueda:"s", FechaIdaSel:p.t.date.split("-").reverse().join("/"), _fechaIdaVisual:p.t.date.split("-").reverse().join("/"),
           adultos_:"1", ninos_:"0", ninosMenores:"0", numJoven:"0", numDorada:"0", codPromocional:"", plazaH:"false", sinEnlace:"false", asistencia:"false", franjaHoraI:"", franjaHoraV:"", Idioma:"es", Pais:"ES"}).toString() : null,
   // SNCF Connect har ingen sökning med datum i adressen, men en sida per sträcka med lägsta pris per dag.
-  sncf: p => `https://www.sncf-connect.com/train/trajet/${slug(p.sf.cityFr)}/${slug(p.st.cityFr)}`,
+  // Språkversioner med samma franska stadsnamn i adressen (hreflang på sajten, 14 dec 2026); it och nl översätter stadsnamnen och får engelska.
+  sncf: p => `https://www.sncf-connect.com/${({fr:"train/trajet",de:"de-de/bahn/strecke",es:"es-es/tren/trayecto"})[LANG]||"en-en/train/route"}/${slug(p.sf.cityFr)}/${slug(p.st.cityFr)}`,
   // ns.nl:s reseplanerare tar stationsnamn och tid i adressen och visar priset direkt (testat 13 dec 2026)
   ns: p => `https://www.ns.nl/${L_EN("nl","reisplanner","en/journeyplanner")}/#/?vertrek=${encodeURIComponent(p.from.name)}&vertrektype=treinstation&aankomst=${encodeURIComponent(p.to.name)}&aankomsttype=treinstation&type=vertrek&tijd=${p.t.date}T${p.t.time}`,
   // DSB tar inte emot förifyllda sökningar (sparas bara i webbläsaren). Rejseplanen tar sträcka, datum och tid i adressen
@@ -1253,7 +1256,7 @@ function sellerFor(p){
   return null;
 }
 // Bolagens webbplatser när Transitous inte har någon adress eller när länken inte kan fyllas i.
-const SITES = [[/SNCF/i,"https://www.sncf-connect.com/"],[/European Sleeper/i,"https://www.europeansleeper.eu/"],[/Österreichische|ÖBB/i,"https://www.oebb.at/"+L_EN("de","de/","en/")],
+const SITES = [[/SNCF/i,"https://www.sncf-connect.com/"+({fr:"",de:"de-de/",es:"es-es/"}[LANG]??"en-en/")],[/European Sleeper/i,"https://www.europeansleeper.eu/"],[/Österreichische|ÖBB/i,"https://www.oebb.at/"+L_EN("de","de/","en/")],
   [/Snälltåget/i,"https://www.snalltaget.se/"],[/Trenitalia/i,"https://www.trenitalia.com/"+L_EN("it","it","en")+".html"],[/Italo|NTV/i,"https://www.italotreno.com/"+L_EN("it","it","en")],[/NS International/i,"https://www.nsinternational.com/"],[/^NS$|Nederlandse Spoorwegen/i,"https://www.ns.nl/"+L_EN("nl","","en")],
   [/SNCB|NMBS/i,"https://www.belgiantrain.be/"+siteLang(["nl","fr","de"])],[/PKP|Intercity/i,"https://www.intercity.pl/"+L_EN("pl","pl/","en/")],[/České|ČD/i,"https://www.cd.cz/"+L_EN("cs","","en/")],[/^DSB/i,"https://www.dsb.dk/"+L_EN("da","","en/")],[/Renfe/i,"https://www.renfe.com/es/"+siteLang(["es","ca"])],[/Iryo/i,"https://iryo.eu/"+siteLang(["es"])],[/Ouigo/i,"https://www.ouigo.com/"+L_EN("fr","","en/")]];
 // ---------- Färjor ----------
@@ -1347,7 +1350,7 @@ function ferryTips(a, b){
 function ferryTipsHTML(a, b){
   const tips = ferryTips(a, b);
   if(!tips.length) return "";
-  return `<div class="card" style="cursor:default"><h3>⛴️ ${t("ferryTitle")}</h3><p class="hint" style="margin-top:4px">${t("ferryNote")}</p>
+  return `<div class="card" id="ferries" style="cursor:default"><h3>⛴️ ${t("ferryTitle")}</h3><p class="hint" style="margin-top:4px">${t("ferryNote")}</p>
     ${tips.map(f=>`<div style="margin:10px 0"><div style="font-size:14px"><strong>${f.from} → ${f.to}</strong></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${f.ops.map(k=>`<a class="btn secondary" style="flex:1;min-width:120px;text-align:center;text-decoration:none" href="${FERRY_OPS[k].url()}" target="_blank" rel="noopener">${FERRY_OPS[k].name} ›</a>`).join("")}</div></div>`).join("")}
     ${state.irPass?`<p class="hint">${t("ferryIr")} <a href="${IR_DEALS_URL}" target="_blank" rel="noopener" style="color:var(--accent)">${t("ferryIrLink")} ›</a></p>`:""}</div>`;

@@ -74,9 +74,10 @@ Länken öppnar bolagets sajt på användarens språk om sajten har det, annars 
 | Georgian Railway | ka, annars en | gr.com.ge/ka/… |
 | ŽPCG | sr, bs, hr får /me, annars en | zpcg.me/en/timetable |
 | BDŽ | bg, annars en | razpisanie.bdz.bg/bg/… |
+| SNCF Connect | fr, de, es, annars en | /en-en/train/route/… (it och nl översätter stadsnamnen i adressen, så de får engelska) |
 | PKP, MÁV | pl/hu, annars `lang=en` | sajterna visade engelska i provet, men de kan också följa webbläsarens språk |
 
-Oförändrat: Renfe (sajten stannade på spanska trots språkparameter), SNCF Connect och SŽ (spärrar automatiska besök), CFR och Ferotrafic (alltid engelska), National Rail och Irish Rail (engelska).
+Oförändrat: Renfe (sajten stannade på spanska trots språkparameter), SŽ (spärrar automatiska besök), CFR och Ferotrafic (alltid engelska), National Rail och Irish Rail (engelska).
 Startsidorna (ÖBB, Trenitalia, Italo, SNCB, ČD, DSB, CP, Elron m.fl.) går till engelsk version om användarens språk inte är bolagets eget.
 
 ## Färjor (14 december 2026)
