@@ -994,7 +994,10 @@ async function renderLiveResults(demo){
       maxPreTransitTime:"1200", maxPostTransitTime:"1200"});
     const j = latinizePlan(await tget("/api/v5/plan?"+q));
     if(token!==liveToken || state.screen!=="results") return;
-    const list = rankLive((j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK")).map(it=>analyse(it, !!state.from.city, !!state.to.city)));
+    let list = rankLive((j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK")).map(it=>analyse(it, !!state.from.city, !!state.to.city)));
+    // Glesa sträckor (t.ex. Kiruna–Narvik, ett tåg om dagen) ger samma tåg flera dagar i följd; visa bara valt datum om det finns avgångar då
+    const sameDay = list.filter(a=>dayKey(a.first.startTime,a.first.from.tz)===state.date);
+    if(sameDay.length) list = sameDay;
     if(!list.length){
       $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("noTrains")}</h3><p class="hint">${t("noTrainsTxt",{from:latinTxt(f.name), to:latinTxt(tt.name)})}</p></div>` + SRC;
       bindView(); return;

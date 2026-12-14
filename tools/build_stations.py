@@ -300,6 +300,16 @@ def main(src, dst):
             continue                      # t.ex. norska bussterminaler som Entur listar
         keep[i] = r
 
+    # Norge: Trainline markerar UIC-posterna som ej sökbara och har i stället Enturs poster ("Hamar stasjon").
+    # Ofotbanen (Narvik, Katterat, Bjørnfjell) saknar Entur-post; ta med UIC-poster som inte har någon station i närheten.
+    no_xy = [(float(r["latitude"]), float(r["longitude"])) for r in keep.values() if r["country"] == "NO" and r["latitude"]]
+    for i, r in rows.items():
+        if r["country"] == "NO" and r["is_suggestable"] != "t" and r["uic"] and r["is_airport"] != "t" and r["latitude"] and i not in keep:
+            la, lo = float(r["latitude"]), float(r["longitude"])
+            if not any(abs(la - a) < 0.012 and abs(lo - b) < 0.03 for a, b in no_xy):
+                keep[i] = r
+                no_xy.append((la, lo))
+
     # samlingsstationer som har minst en tågstation under sig
     parents = {r["parent_station_id"] for r in keep.values() if r["parent_station_id"]}
     for p in parents:
