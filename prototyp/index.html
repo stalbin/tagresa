@@ -971,7 +971,10 @@ function rankLive(list){
   const seen=new Set(); list=list.filter(a=>!seen.has(a.key)&&seen.add(a.key));
   const cost = a => a.minutes + a.changes.length*30 + (a.stationNight?300:0) + (a.shortX?45:0)
     + (state.wish==="few" ? a.changes.length*240 : 0) + (state.wish==="day" && a.nightTrain ? 600 : 0);
-  return list.sort((a,b)=>cost(a)-cost(b));
+  // bästa resan enligt önskemålen markeras; listan visas i avgångsordning, första morgontåget först
+  let best=null; list.forEach(a=>{ a.cost=cost(a); if(!best||a.cost<best.cost) best=a; });
+  list.forEach(a=>a.best = a===best);
+  return list.sort((a,b)=>new Date(a.first.startTime)-new Date(b.first.startTime));
 }
 const SRC = `<p class="src">${t("srcTimetables")}: <a href="https://transitous.org/" target="_blank" rel="noopener">Transitous</a> (<a href="https://transitous.org/sources/" target="_blank" rel="noopener">${t("srcSources")}</a>) · ${t("srcMap")} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${t("srcOsm")}</a></p>`;
 
@@ -1009,7 +1012,7 @@ async function renderLiveResults(demo){
         <div class="top"><h3>${hm(a.first.startTime,a.first.from.tz)} → ${hm(a.last.endTime,a.last.to.tz)}${extra?` <span class="orig">+${t("daysN",{n:extra})}</span>`:''}</h3><div class="price">${(pp=>(pp=pp.filter(x=>!x.local)).length===1&&pp[0].url?`<a class="seeprice" href="${pp[0].url}" target="_blank" rel="noopener">${t("seePrices")} ›</a>`:`<a class="seeprice" href="#" data-tix="${i}">${t("seePrices")} · ${t("buysN",{n:pp.length})} ›</a>`)(priceParts(a))}</div></div>
         <div class="times">${a.first.from.name} → ${a.last.to.name}</div>
         <div class="chips">
-          ${i===0?`<span class="chip good">${t(state.wish==="few"?"fewest":"best")}</span>`:''}
+          ${a.best?`<span class="chip good">${t(state.wish==="few"?"fewest":"best")}</span>`:''}
           <span class="chip">${durTxt(a.minutes)}</span>
           <span class="chip">${a.changes.length ? t("changesN",{n:a.changes.length}) : t("direct")}</span>
           ${a.nightTrain?`<span class="chip night">🌙 ${t("nightTrain")}</span>`:''}
@@ -1518,7 +1521,7 @@ function renderLiveDetail(){
       ? `<div class="stop" style="margin:10px 0"><div><strong>🚇 ${p.line?p.line+": ":""}${p.from} → ${p.to}</strong></div><div style="margin-top:2px">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent)">${p.seller} ›</a>`:""}</div></div>`
       : `<div style="margin:10px 0"><div style="font-size:13px"><strong>${p.from} → ${p.to}</strong> <span class="orig">${latinTxt(p.op)}</span></div>
       ${p.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:6px" href="${p.url}" target="_blank" rel="noopener" data-buy="${idx}">${t("seeAt",{seller:p.seller})} ›</a>${p.note?`<div class="orig" style="margin-top:4px">${p.note}</div>`:''}`:`<div class="orig">${p.note||t("noLink")}</div>`}
-      ${p.alts?`<div class="alts">${p.alts.map(x=>`${x.from} → ${x.to}: ${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${x.seller}</a>`:x.seller}`).join("<br>")}</div>`:''}
+      ${p.alts?`<div class="alts">${p.alts.map(x=>`<div style="margin-top:8px"><div style="font-size:13px;color:var(--text)">${x.from} → ${x.to} <span class="orig">${latinTxt(x.op)}</span></div>${x.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:4px" href="${x.url}" target="_blank" rel="noopener">${t("seeAt",{seller:x.seller})} ›</a>`:`<div class="orig">${x.note||t("noLink")}</div>`}</div>`).join("")}</div>`:''}
       ${seenInput(a,p,idx)}<div class="seenask" id="ask${idx}" hidden>${t("askPrice",{seller:p.seller||latinTxt(p.op)})}</div></div>`).join("")}
     ${parts.some(p=>p.local)?`<p class="why">${t("localNotIncl")}</p>`:""}
   </div>` + `<div class="ir" id="plist">${priceListHTML(a,parts)}</div>` + `<div class="ir" id="irbox">${irBoxHTML(a,parts)}</div>` + SRC;
