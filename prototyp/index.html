@@ -577,7 +577,7 @@ function searchStations(q, limit=6){
     s.keys.forEach((k,i)=>{
       for(const nq of nqs){
         let mm = 0;
-        if(k===nq) mm = 3; else if(k.startsWith(nq)) mm = 2; else if(k.split(" ").some(w=>w.startsWith(nq))) mm = 1;
+        if(k===nq) mm = 3; else if(k.startsWith(nq+" ") || k.startsWith(nq+"-") || k.startsWith(nq+" (")) mm = 2.5; else if(k.startsWith(nq)) mm = 2;   // helt ord (Lund Central) före ordbörjan (Lundamo) else if(k.split(" ").some(w=>w.startsWith(nq))) mm = 1;
         if(mm>m){ m = mm; via = i; }
       }
     });

@@ -119,6 +119,48 @@ TL_LANGS = ("es", "fr", "it", "nl", "cs", "hu", "pl", "pt", "tr")
 WD_JSON = pathlib.Path(__file__).resolve().parent.parent / "data" / "wikidata" / "stader.json"
 
 
+# Sverige: Trainline saknar de flesta stationer norr om Skåne (Umeå, Luleå, Karlstad, Jönköping m.fl.).
+# De tas från Wikidata (CC0, tools/hamta_se_stationer.py), sparade i ../data/se/stationer.json.
+SE_JSON = DATA / "se" / "stationer.json"
+SE_KEEP_S = ("ås", "fors", "näs", "ss", "us", "is", "os", "ös", "ys", "äs", "es", "ums")   # namn som slutar på s utan genitiv
+
+
+def se_name(label):
+    """'Karlstads centralstation' -> ('Karlstad Central', 'Karlstad'); 'Kiruna station' -> ('Kiruna station', 'Kiruna')."""
+    m = re.match(r"^(.*?)\s+(centralstation|resecentrum|järnvägsstation|station|hållplats)$", label, re.I)
+    if not m:
+        return label, label
+    stem, kind = m.group(1), m.group(2).lower()
+    w = stem.split(" ")
+    if len(w) > 1 and w[1].lower() in ("östra", "västra", "norra", "södra", "nedre", "övre", "central", "c"):
+        k = 0                              # Sundsvalls västra -> Sundsvall västra
+    else:
+        k = len(w) - 1
+    if w[k].endswith("s") and not w[k].lower().endswith(SE_KEEP_S):
+        w[k] = w[k][:-1]                   # genitiv: Jönköpings -> Jönköping
+    stem = " ".join(w)
+    stem = stem[0].upper() + stem[1:]
+    suffix = {"centralstation": "Central", "resecentrum": "resecentrum", "hållplats": "station"}.get(kind, "station")
+    return f"{stem} {suffix}", stem
+
+
+def se_stations(existing):
+    if not SE_JSON.exists():
+        return []
+    out = []
+    for st in json.load(open(SE_JSON, encoding="utf-8")):
+        la, lo = st["la"], st["lo"]
+        if any(abs(la - a) < 0.006 and abs(lo - b) < 0.012 for a, b in existing):
+            continue                       # finns redan i Trainlines data
+        name, town = se_name(st["n"])
+        if any(o[1][0] == name and abs(o[9] - la) < 0.02 for o in out):
+            continue                       # samma station två gånger i Wikidata (t.ex. Stockholm Odenplan)
+        names = [name] + [v for v in (st["n"], town) if v != name]
+        main = 1 if re.search(r"central|resecentrum", st["n"], re.I) else 0
+        out.append([1000000000 + st["q"], names, "SE", 0, 0, main, 1, 0, 0, round(la, 4), round(lo, 4), 0, 0, 0, 0, 0])
+    return out
+
+
 def _norm(s):
     import unicodedata
     s = unicodedata.normalize("NFD", s.lower())
@@ -317,6 +359,9 @@ def main(src, dst):
     #                       franskt stadsnamn, CRS, {appspråk: namn-index}]
     compact = [[o["i"], o["n"], o["c"], o["p"], o["t"], o["m"], o["s"], o["h"], o["k"], o["la"], o["lo"], o["u"], o["e"], o["l"], o["f"], o["a"], o["x"]] for o in out]
     compact += tcdd_stations([(o["la"], o["lo"]) for o in out if o["c"] == "TR" and o["la"] is not None])
+    se = se_stations([(o["la"], o["lo"]) for o in out if o["c"] == "SE" and o["la"] is not None])
+    compact += se
+    print(len(se), "svenska stationer ur Wikidata")
     kauk = kaukasus_stations()
     compact += kauk
     wikidata_names(compact)
@@ -325,7 +370,7 @@ def main(src, dst):
             del d[16:]
     print(len(kauk), "stationer i Kaukasus;", {c: sum(1 for k in kauk if k[2] == c) for c in ("GE", "AM", "AZ")})
     with open(dst, "w", encoding="utf-8") as f:
-        f.write("// Genererad ur trainline-eu/stations (ODbL), se ../data/raw/LICENCE.txt; turkiska stationer ur tcdd-gtfs (MIT); Georgien, Armenien och Azerbajdzjan ur Georgian Railways och South Caucasus Railways GTFS (am-railway: ODbL)\n")
+        f.write("// Genererad ur trainline-eu/stations (ODbL), se ../data/raw/LICENCE.txt; turkiska stationer ur tcdd-gtfs (MIT); Georgien, Armenien och Azerbajdzjan ur Georgian Railways och South Caucasus Railways GTFS (am-railway: ODbL); svenska stationer utanför Trainlines data ur Wikidata (CC0)\n")
         f.write("const STATION_DATA=")
         json.dump(compact, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
