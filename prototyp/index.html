@@ -675,7 +675,7 @@ function renderSearch(){
     if(state.from.id===state.to.id){ toast(t("tSame")); return; }
     if(!nTrav()){ toast(t("tTrav")); return; }
     if(!state.date){ toast(t("tDate")); return; }
-    state.view="live"; state.screen="results"; state.via=null; render();
+    state.view="live"; state.screen="results"; state.via=null; state.avoid=null; render();
   };
   $("travField").onclick=openTrav;
   document.querySelectorAll("#cls button").forEach(b=>b.onclick=()=>{ state.cls=+b.dataset.c; save(); render(); });
@@ -991,6 +991,7 @@ function viewToggle(){
 }
 function bindView(){ document.querySelectorAll("#view button").forEach(b=>b.onclick=()=>{ state.view=b.dataset.v; render(); });
   const nv=$("noVia"); if(nv) nv.onclick=e=>{ e.preventDefault(); state.via=null; render(); };
+  const na=$("noAvoid"); if(na) na.onclick=e=>{ e.preventDefault(); state.avoid=null; render(); };
   document.querySelectorAll("[data-via]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); const s=SCENIC.find(x=>x.n===b.dataset.via);
     b.textContent="…"; try{ state.via={n:s.n, ids:await scenicVia(s)}; render(); }catch(err){ toast(err.message||String(err)); b.textContent=s.n+" ›"; } });
 }
@@ -1005,6 +1006,7 @@ function scenicDetoursHTML(shown){
 async function renderLiveResults(demo){
   const token = ++liveToken;
   const head = (demo?viewToggle():'') + `<p class="hint" style="margin-top:0">${dayLabel(state.date+"T12:00:00Z")} · ${travShort()}</p>`
+    + (state.avoid ? `<p class="hint" style="margin-top:0">🚫 ${t("avoidHead",{train:state.avoid.label})} · <a href="#" id="noAvoid" style="color:var(--accent)">${t("avoidClear")}</a></p>` : "")
     + (state.via ? `<p class="hint" style="margin-top:0">🏞️ ${t("viaScenic",{name:state.via.n})} · <a href="#" id="noVia" style="color:var(--accent)">${t("viaClear")}</a></p>` : "");
   $("main").innerHTML = head + `<div class="card loading" style="cursor:default"><div class="spin"></div><div>${t("searching")}</div></div>` + SRC;
   bindView();
@@ -1015,9 +1017,20 @@ async function renderLiveResults(demo){
     const q = new URLSearchParams({fromPlace:f.place, toPlace:tt.place, time:state.date+"T04:00:00Z",
       transitModes:MODES, maxTravelTime:"4320", minTransferTime:String(state.xfer||10), numItineraries:"6",
       maxPreTransitTime:"1200", maxPostTransitTime:"1200"});
-    if(state.via) q.set("via", state.via.ids.join(","));   // Transitous: två via-hållplatser, kommaseparerade (en upprepad parameter räknar bara den första)
-    const j = latinizePlan(await tget("/api/v5/plan?"+q));
+    if(state.via) q.set("via", state.via.ids.join(","));
+    if(state.avoid) q.set("numItineraries","10");   // fler resor, eftersom de med det fullbokade tåget tas bort   // Transitous: två via-hållplatser, kommaseparerade (en upprepad parameter räknar bara den första)
+    let j = latinizePlan(await tget("/api/v5/plan?"+q));
     if(token!==liveToken || state.screen!=="results") return;
+    if(state.avoid){   // resor med det fullbokade tåget bort; hämta nästa sida om för få blir kvar
+      const keep = it => !it.legs.some(isAvoided);
+      let its = (j.itineraries||[]).filter(keep), cur = j.nextPageCursor;
+      for(let n=0; its.length<4 && cur && n<2; n++){
+        const q2 = new URLSearchParams(q); q2.set("pageCursor", cur);
+        const j2 = latinizePlan(await tget("/api/v5/plan?"+q2)); if(token!==liveToken) return;
+        its = its.concat((j2.itineraries||[]).filter(keep)); cur = j2.nextPageCursor;
+      }
+      j = {...j, itineraries: its};   // kopia: svaret ligger kvar ofiltrerat i tcache
+    }
     let list = rankLive((j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK")).map(it=>analyse(it, !!state.from.city, !!state.to.city)));
     // Glesa sträckor (t.ex. Kiruna–Narvik, ett tåg om dagen) ger samma tåg flera dagar i följd; visa bara valt datum om det finns avgångar då
     const sameDay = list.filter(a=>dayKey(a.first.startTime,a.first.from.tz)===state.date);
@@ -1774,6 +1787,49 @@ function focusSeen(i, ask){
 const backFromSeller = ()=>{ if(document.visibilityState==="visible" && state.pendingBuy!=null && state.screen==="live"){ const i=state.pendingBuy; state.pendingBuy=null; setTimeout(()=>focusSeen(i, true), 50); } };
 document.addEventListener("visibilitychange", backFromSeller);
 window.addEventListener("focus", backFromSeller);
+// ---------- Fullbokat tåg (önskemål från Facebookgruppen Tågsemester, 14 dec 2026) ----------
+// Appen vet inte vilka tåg som är fullbokade; resenären talar om det. Två hjälper finns:
+// 1) andra direkta tåg på samma delsträcka samma dag (maxTransfers=0), markerade om de hinner till nästa tåg i resan;
+// 2) en ny sökning där resor med just det tåget tas bort.
+const trainNum = l => ((l.displayName||l.tripShortName||l.routeShortName||"").match(/\d+/)||[""])[0];
+const sameTrain = (x, l) => x.tripId===l.tripId || (x.startTime===l.startTime && (trainNum(x)===trainNum(l) || x.endTime===l.endTime));
+const legPlace = s => s.stopId || `${s.lat},${s.lon}`;
+async function legAlternatives(a, i){
+  const l = a.legs[i], prev = a.legs[i-1], next = a.legs[i+1], xfer = (state.xfer||10)*60000;
+  const ms = x => new Date(x).getTime();
+  const t0 = prev ? ms(prev.endTime)+xfer : ms(l.startTime)-6*3600e3;     // första tåget: även tidigare avgångar samma dag
+  const q = new URLSearchParams({fromPlace:legPlace(l.from), toPlace:legPlace(l.to), time:new Date(t0).toISOString(), transitModes:MODES,
+    maxTransfers:"0", numItineraries:"10", maxPreTransitTime:"600", maxPostTransitTime:"600"});
+  const j = latinizePlan(await tget("/api/v5/plan?"+q));
+  const seen = new Set(), out = [];
+  for(const it of j.itineraries||[]){
+    const tl = it.legs.filter(x=>x.mode!=="WALK"); if(tl.length!==1) continue;
+    const x = tl[0];
+    if(sameTrain(x,l) || ms(x.startTime)<t0 || dayKey(x.startTime,x.from.tz)!==dayKey(l.startTime,l.from.tz)) continue;
+    const k = x.startTime.slice(0,16); if(seen.has(k)) continue; seen.add(k);
+    out.push({x, fits: !next || ms(x.endTime)+xfer <= ms(next.startTime)});
+  }
+  return out.sort((u,v)=>ms(u.x.startTime)-ms(v.x.startTime)).slice(0,8);
+}
+const trainLabel = l => [l.displayName||l.routeShortName||l.tripShortName, latinTxt(l.agencyName, l.from)].filter(Boolean).join(" · ");
+function fullHTML(i){
+  return `<details class="full" data-leg="${i}" style="margin:6px 0 0;padding:6px 10px"><summary style="font-weight:500;color:var(--accent)">${t("fullTitle")}</summary><div class="fullbox"><div class="spin" style="margin:8px auto"></div></div></details>`;
+}
+async function fillFull(det, a){
+  const i = +det.dataset.leg, l = a.legs[i], box = det.querySelector(".fullbox");
+  try{
+    const alts = await legAlternatives(a, i);
+    box.innerHTML = `<p style="margin:6px 0">${t("fullNote")}</p>
+      <p style="margin:8px 0 4px;color:var(--text)"><strong>${t("fullOther")}</strong></p>
+      ${alts.length ? `<ul class="irlist">${alts.map(({x,fits})=>`<li><span>${hm(x.startTime,x.from.tz)} → ${hm(x.endTime,x.to.tz)} <span class="orig">${trainLabel(x)}</span></span><span class="orig" style="text-align:end">${fits?"✅ "+t("fullFits"):"⚠️ "+t("fullNoFit")}</span></li>`).join("")}</ul>` : `<p style="margin:4px 0">${t("fullNone")}</p>`}
+      <button class="btn secondary" style="margin-top:8px;width:100%" data-avoid="${i}">${t("fullAvoid")} ›</button>`;
+    box.querySelector("[data-avoid]").onclick = ()=>{
+      state.avoid = {tripId:l.tripId, start:l.startTime, end:l.endTime, num:trainNum(l), label:`${hm(l.startTime,l.from.tz)} ${l.displayName||l.routeShortName||trainLabel(l)}`};
+      state.screen = "results"; render();
+    };
+  }catch(e){ box.innerHTML = `<p>${t("failed")}: ${e.message||e}</p>`; }
+}
+const isAvoided = l => state.avoid && (l.tripId===state.avoid.tripId || (l.startTime===state.avoid.start && ((state.avoid.num && trainNum(l)===state.avoid.num) || l.endTime===state.avoid.end)));
 function renderLiveDetail(){
   const a = state.liveIt;
   $("title").textContent = `${a.first.from.name} → ${a.last.to.name}`;
@@ -1791,7 +1847,7 @@ function renderLiveDetail(){
     }
     const night = !isFerry(l) && (l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19));
     const train = [l.displayName||l.routeShortName||l.tripShortName, latinTxt(l.agencyName, l.from)].filter(Boolean).join(" · ");
-    html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':isFerry(l)?'⛴️ ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div>${scenicAt(a,l).map(s=>`<div class="m" style="color:var(--text)">🏞️ <strong>${t("scenic")}: ${s.n}</strong> (${t("sc_"+s.k)})${s.pano?`<br><span class="orig">${t("sc_pano",{train:s.pano})}</span>`:''}</div>`).join("")}</div>`;
+    html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':isFerry(l)?'⛴️ ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div>${scenicAt(a,l).map(s=>`<div class="m" style="color:var(--text)">🏞️ <strong>${t("scenic")}: ${s.n}</strong> (${t("sc_"+s.k)})${s.pano?`<br><span class="orig">${t("sc_pano",{train:s.pano})}</span>`:''}</div>`).join("")}${isLocalLeg(l)||isFerry(l)?"":fullHTML(i)}</div>`;
   });
   html += `</div>`;
   const parts = priceParts(a);
@@ -1817,6 +1873,7 @@ function renderLiveDetail(){
   const bindList = ()=>document.querySelectorAll("#plist [data-goto]").forEach(li=>li.onclick=()=>focusSeen(li.dataset.goto));
   const upd = ()=>{ const det=$("irDetails"); state.openIR = det ? det.open : false; $("plist").innerHTML = priceListHTML(a,parts); bindList(); $("irbox").innerHTML = irBoxHTML(a,parts); bindIr(); };
   bindList();
+  document.querySelectorAll("details.full").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open && !d.dataset.done){ d.dataset.done="1"; fillFull(d, a); } }));
   document.querySelectorAll("[data-buy]").forEach(l=>l.addEventListener("click",()=>{ state.pendingBuy = l.dataset.buy; }));
   const bindIr = ()=>{ const det=$("irDetails"); if(det) det.ontoggle=()=>{ state.openIR=det.open; }; };
   bindIr();
