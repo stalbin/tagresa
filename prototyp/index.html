@@ -1260,6 +1260,8 @@ function localInfo(p){
 //   pris direkt: Stockholm–München (SJ + Snälltåget + ICE), Hamburg–Wien (ICE + ÖBB Railjet), Hamburg–Paris Est, Köln–London (Eurostar)
 //   inget pris direkt: Hamburg–Lyon och Linköping–Lyon (fortsättning inom Frankrike efter gränståget)
 // Följder av sådana delar slås ihop till ett köp hos bahn.de, enligt principen om så få köp som möjligt.
+// Bokningssidor som tar avgångstiden i länken (kontrollerat 14 dec 2026, se lankkontroll.md). Övriga visar hela dagen eller startsidan.
+const TIME_OK = new RegExp("^(DB \\(bahn\\.de\\)|"+SBB_NAME.replace(/[/]/g,"\\/")+"|NS|DSB via Rejseplanen|PKP Intercity|IDOS|ZSSK via cp\\.sk|National Rail|Vy|Irish Rail|Hellenic Train|South Caucasus Railway)$");
 const DB_ZONE = ["DE","AT","CH","NL","BE","LU","FR","DK","SE","PL","CZ","GB"];
 function dbCoverable(p){
   const [a,b] = [p.sf.c, p.st.c];
@@ -1296,10 +1298,11 @@ function priceParts(a){
   }
   const single = p => {
     const s=sellerFor(p);
-    const out={op:p.op, from:p.from.name, to:p.to.name, c:p.sf&&p.sf.c, dep:hm(p.start,p.from.tz)};   // avgångstid: bolagens sidor tar bara datum, så tiden visas vid köpknappen
-    if(s && (s.url || (s.url===null && s.note))) return {...out, ...s};   // url:null + note = medvetet ingen länk (t.ex. CFM)
+    const out={op:p.op, from:p.from.name, to:p.to.name, c:p.sf&&p.sf.c, dep:hm(p.start,p.from.tz)};
+    const done = r => ({...r, noTime: !!r.url && !TIME_OK.test(r.seller||"")});   // tiden följer inte med länken: be resenären notera avgången   // avgångstid: bolagens sidor tar bara datum, så tiden visas vid köpknappen
+    if(s && (s.url || (s.url===null && s.note))) return done({...out, ...s});   // url:null + note = medvetet ingen länk (t.ex. CFM)
     const site = (SITES.find(([re])=>re.test(p.op))||[])[1] || p.agencyUrl;
-    return {...out, seller:latinTxt(p.op, p.from), url:site||null, note:site?t("n_site"):null};
+    return done({...out, seller:latinTxt(p.op, p.from), url:site||null, note:site?t("n_site"):null});
   };
   const out=[];
   for(let k=0;k<parts.length;){
@@ -1525,12 +1528,11 @@ function renderLiveDetail(){
   const parts = priceParts(a);
   html += `<div class="block" id="tix" style="margin-top:14px"><h4>${t("tixTitle")}</h4>
     <p class="why">${t("tixWhy")}</p>
-    <p class="why"><strong>${t("tixTime")}</strong></p>
     ${parts.map((p,idx)=> p.local
       ? `<div class="stop" style="margin:10px 0"><div><strong>🚇 ${p.line?p.line+": ":""}${p.from} → ${p.to}</strong></div><div style="margin-top:2px">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent)">${p.seller} ›</a>`:""}</div></div>`
       : `<div style="margin:10px 0"><div style="font-size:13px"><strong>${p.dep?p.dep+" ":""}${p.from} → ${p.to}</strong> <span class="orig">${latinTxt(p.op)}</span></div>
-      ${p.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:6px" href="${p.url}" target="_blank" rel="noopener" data-buy="${idx}">${t("seeAt",{seller:p.seller})} ›</a>${p.note?`<div class="orig" style="margin-top:4px">${p.note}</div>`:''}`:`<div class="orig">${p.note||t("noLink")}</div>`}
-      ${p.alts?`<div class="alts">${p.alts.map(x=>`<div style="margin-top:8px"><div style="font-size:13px;color:var(--text)">${x.dep?x.dep+" ":""}${x.from} → ${x.to} <span class="orig">${latinTxt(x.op)}</span></div>${x.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:4px" href="${x.url}" target="_blank" rel="noopener">${t("seeAt",{seller:x.seller})} ›</a>`:`<div class="orig">${x.note||t("noLink")}</div>`}</div>`).join("")}</div>`:''}
+      ${p.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:6px" href="${p.url}" target="_blank" rel="noopener" data-buy="${idx}">${t("seeAt",{seller:p.seller})} ›</a>${p.note?`<div class="orig" style="margin-top:4px">${p.note}</div>`:''}${p.noTime?`<div class="orig" style="margin-top:4px"><strong>${t("tixPickDep",{time:p.dep})}</strong></div>`:''}`:`<div class="orig">${p.note||t("noLink")}</div>`}
+      ${p.alts?`<div class="alts"><div style="margin-top:6px;color:var(--text)">${t("n_mergedAlt",{n:p.merged})}</div>${p.alts.map(x=>`<div style="margin-top:8px"><div style="font-size:13px;color:var(--text)">${x.dep?x.dep+" ":""}${x.from} → ${x.to} <span class="orig">${latinTxt(x.op)}</span></div>${x.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:4px" href="${x.url}" target="_blank" rel="noopener">${t("seeAt",{seller:x.seller})} ›</a>${x.noTime?`<div class="orig" style="margin-top:4px"><strong>${t("tixPickDep",{time:x.dep})}</strong></div>`:''}`:`<div class="orig">${x.note||t("noLink")}</div>`}</div>`).join("")}</div>`:''}
       ${seenInput(a,p,idx)}<div class="seenask" id="ask${idx}" hidden>${t("askPrice",{seller:p.seller||latinTxt(p.op)})}</div></div>`).join("")}
     ${parts.some(p=>p.local)?`<p class="why">${t("localNotIncl")}</p>`:""}
   </div>` + `<div class="ir" id="plist">${priceListHTML(a,parts)}</div>` + `<div class="ir" id="irbox">${irBoxHTML(a,parts)}</div>` + SRC;
