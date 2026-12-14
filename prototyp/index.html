@@ -935,8 +935,15 @@ function latinizeStop(stop){
 function latinizePlan(j){
   (j.itineraries||[]).forEach(it=>it.legs.forEach(l=>{ latinizeStop(l.from); latinizeStop(l.to); (l.intermediateStops||[]).forEach(latinizeStop);
     if(l.headsign) l.headsign = latinTxt(l.headsign, l.to);
-    for(const k of ["displayName","routeShortName","tripShortName"]) if(l[k]) l[k] = latinTxt(l[k], l.from); }));
+    for(const k of ["displayName","routeShortName","tripShortName"]) if(l[k]) l[k] = latinTxt(l[k], l.from);
+    if(l.agencyName) l.agencyName = dsbName(l.agencyName); }));
   return j;
+}
+// DELFI (tysk källa) kallar DSB "Dänische Staatsbahnen" eller "DSB Dänische Staatsbahnen"; båda blir "DSB" (önskemål 14 dec 2026).
+function dsbName(n){
+  if(!/Dänische Staatsbahnen/i.test(n)) return n;
+  const rest = n.replace(/Dänische Staatsbahnen/ig,"").replace(/^[\s\-–·()]+|[\s\-–·()]+$/g,"").trim();
+  return /\bDSB\b/.test(rest) ? rest : "DSB";
 }
 // Bolagsnamn behålls original i data (säljarreglerna matchar på dem) och latiniseras bara när de visas.
 // Visningsnamn: SBB skrivs med alla tre språkens förkortningar (tyska, franska, italienska), inte "Schweizerische Bundesbahnen".
