@@ -135,4 +135,6 @@ tkLabel:"Lístky",
 tkFull:"Bežné lístky",
 tkPass:"Interrail pas – len miestenky",
 tkPassHint:"Majte po ruke číslo pasu. Viacerí dopravcovia, napríklad SJ, sa naň pýtajú pri rezervácii miesta. Číslo je na pase alebo v aplikácii Rail Planner.",
+optTitle:"Nepovinná miestenka",
+optNote:"Nie je povinná, ale zaručí miesto na sedenie. bahn.de predáva samotnú miestenku.",
 };

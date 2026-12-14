@@ -135,4 +135,6 @@ tkLabel:"Billets",
 tkFull:"Billets normaux",
 tkPass:"Pass Interrail – réservations de places uniquement",
 tkPassHint:"Gardez le numéro de votre pass à portée de main. Plusieurs compagnies, par exemple SJ, le demandent lors de la réservation de place. Il figure sur le pass ou dans l'appli Rail Planner.",
+optTitle:"Réservation de place facultative",
+optNote:"Pas obligatoire, mais vous garantit une place. bahn.de vend la réservation seule.",
 };

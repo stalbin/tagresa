@@ -135,4 +135,6 @@ tkLabel:"Karte",
 tkFull:"Obične karte",
 tkPass:"Interrail propusnica – samo rezervacije mjesta",
 tkPassHint:"Imajte pri ruci broj propusnice. Nekoliko prijevoznika, na primjer SJ, traži ga pri rezervaciji mjesta. Broj je na propusnici ili u aplikaciji Rail Planner.",
+optTitle:"Neobavezna rezervacija mjesta",
+optNote:"Nije obavezna, ali jamči sjedalo. bahn.de prodaje samo rezervaciju.",
 };

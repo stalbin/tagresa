@@ -1367,6 +1367,7 @@ function liveInterrail(a){
 // European Sleeper: passagerartyp 44 = "Interrail reservation". SJ, Nightjet och LTG: resenären väljer passet själv.
 // SNCF, Trenitalia, Renfe, iryo, Lyria och Eurostar säljer inte platsbiljetter för pass på egna sajter: Interrail, ofta även b-europe.
 const BEUROPE_URL = "https://www.b-europe.com/EN/Booking/Pass";
+const DB_SEAT = ["DE","DK","AT","CZ","CH","LI","SK","HR","SI","HU","PL"];
 function resWhere(l){
   const op = `${l.agencyName||""} ${l.routeShortName||l.displayName||""}`;
   const p = {op, from:l.from, to:l.to, sf:stationAt(l.from), st:stationAt(l.to), t:localDT(l.startTime,l.from.tz)};
@@ -1382,6 +1383,11 @@ function resWhere(l){
     const fr = any("FR"), u = LINK.db(p);
     if(u) return {seller:"DB (bahn.de)", url:`${u}&et=PASSZUSCHLAG&ar=${fr?"false":"true"}`, note:t(fr?"rw_dbFare":"rw_db")};
   }
+  // bahn.de säljer bara platsbiljett (5,50 €) även för tåg helt inom dessa länder (prövat 14 dec 2026: DSB, ÖBB, ČD, SBB, ZSSK, HŽ, SŽ,
+  // Budapest–Wien, PKP EIC). Inte för PKP EIP, SJ, Vy, TGV, Frecciarossa eller Eurostar.
+  if(!night && cs.every(c=>DB_SEAT.includes(c)) && p.sf.eva && p.st.eva && !(any("PL") && /EIP|Premium/i.test(op)) && !/RegioJet|Leo Express/i.test(op)){
+    const u = LINK.db(p); if(u) return {seller:"DB (bahn.de)", url:`${u}&et=PASSZUSCHLAG&ar=true`, note:t("rw_db")};
+  }
   if(any("PT")) return {url:null, note:t("rw_station")};
   if(any("GR")) return {url:null, note:t("rw_stationGr")};
   if(any("FI") || /^VR\b/i.test(l.agencyName||"")) return {url:null, note:t("rw_phone")};
@@ -1395,7 +1401,7 @@ function resWhereHTML(ir){
     return `<li style="display:block;padding:8px 0"><div><strong>${r.name}</strong> <span class="orig">${t(r.need==="req"?"required":"mayRequired")}</span></div>
       <div class="orig" style="margin-top:2px">${w.note}</div>
       ${w.url?`<a class="btn secondary" style="display:block;text-align:center;text-decoration:none;margin-top:6px" href="${w.url}" target="_blank" rel="noopener">${t("rwBookAt",{seller:w.seller})} ›</a>`:''}
-      ${w.alt?`<div class="orig" style="margin-top:4px"><a href="${w.alt}" target="_blank" rel="noopener" style="color:var(--accent)">${t("rwAlt")} ›</a></div>`:''}</li>`; }).join("")}</ul>`;
+      ${w.alt?`<a class="btn secondary" style="display:block;text-align:center;text-decoration:none;margin-top:6px" href="${w.alt}" target="_blank" rel="noopener">${t("rwBookAt",{seller:"b-europe (SNCB)"})} ›</a>`:''}</li>`; }).join("")}</ul>`;
 }
 // Resultatkortet visar Interrail bara för den som reser med pass, och då det som skiljer alternativen åt:
 // om passet gäller, hur många resdagar som går åt och om platsbiljett krävs.
@@ -1535,7 +1541,11 @@ function renderLiveDetail(){
   const parts = priceParts(a);
   // Med Interrail-pass: platsbiljetterna först, före de vanliga biljetterna.
   if(state.irPass){ const ir = liveInterrail(a);
-    if(!ir.outside.length) html += `<div class="block" id="resfirst" style="margin-top:14px">${ir.res.length ? resWhereHTML(ir).replace('<h4 style="margin-top:14px">','<h4>').replace('</h4>',`</h4><p class="why">${t("tkPassHint")}</p>`) : `<h4>🎟️ ${t("rwTitle")}</h4><p class="why">${t("noRes")}</p>`}</div>`; }
+    // Tåg utan krav där bahn.de säljer bara platsbiljett: frivillig platsbiljett som tillval.
+    const opt = a.legs.filter(l=>["HIGHSPEED_RAIL","LONG_DISTANCE"].includes(l.mode) && !ir.res.some(r=>r.leg===l)).map(l=>({l, w:resWhere(l)})).filter(x=>x.w.seller==="DB (bahn.de)" && x.w.url);
+    const optHTML = opt.length ? `<h4 style="margin-top:14px">💺 ${t("optTitle")}</h4><p class="why">${t("optNote")}</p><ul class="irlist">${opt.map(({l,w})=>`<li style="display:block;padding:8px 0"><div><strong>${hm(l.startTime,l.from.tz)} ${[l.displayName||l.routeShortName, latinTxt(l.agencyName,l.from)].filter(Boolean).join(" · ")}: ${shortName(l.from.name)}–${shortName(l.to.name)}</strong></div>
+      <a class="btn secondary" style="display:block;text-align:center;text-decoration:none;margin-top:6px" href="${w.url}" target="_blank" rel="noopener">${t("rwBookAt",{seller:w.seller})} ›</a></li>`).join("")}</ul>` : "";
+    if(!ir.outside.length) html += `<div class="block" id="resfirst" style="margin-top:14px">${ir.res.length ? resWhereHTML(ir).replace('<h4 style="margin-top:14px">','<h4>').replace('</h4>',`</h4><p class="why">${t("tkPassHint")}</p>`) : `<h4>🎟️ ${t("rwTitle")}</h4><p class="why">${t("noRes")}</p>`}${optHTML}</div>`; }
   html += `<div class="block" id="tix" style="margin-top:14px"><h4>${t("tixTitle")}</h4>
     <p class="why">${t("tixWhy")}</p>
     ${parts.map((p,idx)=> p.local

@@ -135,4 +135,6 @@ tkLabel:"Piletid",
 tkFull:"Tavalised piletid",
 tkPass:"Interraili pass – ainult kohareserveeringud",
 tkPassHint:"Hoia passi number käepärast. Mitu raudteefirmat, näiteks SJ, küsivad seda kohta broneerides. Number on passil või rakenduses Rail Planner.",
+optTitle:"Vabatahtlik kohareserveering",
+optNote:"Pole kohustuslik, kuid tagab istekoha. bahn.de müüb ainult reserveeringut.",
 };

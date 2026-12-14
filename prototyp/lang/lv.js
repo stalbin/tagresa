@@ -135,4 +135,6 @@ tkLabel:"Biļetes",
 tkFull:"Parastās biļetes",
 tkPass:"Interrail caurlaide – tikai vietu rezervācijas",
 tkPassHint:"Turiet caurlaides numuru pa rokai. Vairāki pārvadātāji, piemēram, SJ, to prasa, rezervējot vietu. Numurs ir uz caurlaides vai lietotnē Rail Planner.",
+optTitle:"Brīvprātīga vietas rezervācija",
+optNote:"Nav obligāta, bet garantē sēdvietu. bahn.de pārdod tikai rezervāciju.",
 };

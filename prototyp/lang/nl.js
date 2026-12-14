@@ -135,4 +135,6 @@ tkLabel:"Kaartjes",
 tkFull:"Gewone kaartjes",
 tkPass:"Interrail Pass – alleen zitplaatsreserveringen",
 tkPassHint:"Houd je passnummer bij de hand. Verschillende vervoerders, bijvoorbeeld SJ, vragen erom bij het reserveren van een zitplaats. Het nummer staat op de pass of in de app Rail Planner.",
+optTitle:"Vrijwillige zitplaatsreservering",
+optNote:"Niet verplicht, maar je bent zeker van een zitplaats. bahn.de verkoopt alleen de reservering.",
 };

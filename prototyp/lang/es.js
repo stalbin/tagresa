@@ -135,4 +135,6 @@ tkLabel:"Billetes",
 tkFull:"Billetes normales",
 tkPass:"Pase Interrail – solo reservas de asiento",
 tkPassHint:"Ten a mano el número de tu pase. Varias compañías, por ejemplo SJ, lo piden al reservar asiento. El número está en el pase o en la app Rail Planner.",
+optTitle:"Reserva de asiento opcional",
+optNote:"No es obligatoria, pero garantiza un asiento. bahn.de vende solo la reserva.",
 };

@@ -71,3 +71,31 @@ Alla nya texter behöver översättas till de 35 språken.
 - PKP, ČD, MÁV, RegioJet, Vy/Entur och LTG Link: flödena är inte provade i webbläsaren.
 - Om DB:s pris för nattåg verkligen avser Nightjets sittvagn eller bara en anslutande ICE är oklart.
 - SJ:s guide för Interrail (sj.se/kundservice/fragor-och-svar/313/eurail) gav serverfel.
+
+## Tillägg 14 december 2026: bara platsbiljett via bahn.de
+
+bahn.de:s bokning för passinnehavare ("Book seat only", `et=PASSZUSCHLAG&ar=true`) prövades för den 16 december på en sträcka per land.
+Inget köptes och ingen inloggning användes.
+
+| Sträcka | Tåg | Bara platsbiljett hos bahn.de |
+|---|---|---|
+| Köpenhamn–Hamburg, Köpenhamn–Aarhus | DSB (IC, ICL), RJ, ECE | **Ja, 5,50 €** (DSB säljer annars bara i sin egen app) |
+| Wien–Salzburg | ÖBB IC, RJX | **Ja, 5,50 €** |
+| Praha–Brno | ČD IC, RJ | **Ja, 5,50 €** |
+| Warszawa–Kraków | PKP EIC | **Ja, 5,50 €**; EIP: nej |
+| Zürich–Bern | SBB IC, IR | **Ja, 5,50 €** |
+| Budapest–Wien | ÖBB/MÁV RJX, EC | **Ja, 5,50 €** |
+| Bratislava–Košice | ZSSK Ex | **Ja, 5,50 €** |
+| Zagreb–Split | HŽ IC | **Ja, 5,50 €** |
+| Ljubljana–Maribor | SŽ IC | **Ja, 5,50 €** |
+| Stockholm–Göteborg | SJ X2000 | Nej |
+| Paris–Lyon | TGV, Frecciarossa | Nej |
+| Milano–Roma | Frecciarossa | Nej |
+| Bryssel–Paris | Eurostar | Nej |
+| Bergen–Oslo | Vy | Inga tåg hittades |
+
+**Inbyggt i appen:** i passläget länkar appen till bahn.de för tåg helt inom DE, DK, AT, CZ, CH, LI, SK, HR, SI, HU och PL (utom PKP EIP, RegioJet och Leo Express).
+Fjärrtåg utan krav på platsbiljett i de länderna visas som "Frivillig platsbiljett" med samma länk (punkt 2 i förslagen ovan).
+För SNCF, Trenitalia, Eurostar och Lyria visas Interrail och b-europe som två likvärdiga knappar, utan avgiftsuppgifter.
+
+Inte prövat: RegioJet och PKP EIP på egna sajter, Vy/Entur, MÁV inrikes, HŽ:s egen sajt, DSB:s app, bahn.de för Greklands, Portugals och Finlands tåg.

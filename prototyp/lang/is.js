@@ -135,4 +135,6 @@ tkLabel:"Miðar",
 tkFull:"Venjulegir miðar",
 tkPass:"Interrail-passi – aðeins sætapantanir",
 tkPassHint:"Hafðu númer passans við höndina. Nokkur lestarfélög, til dæmis SJ, biðja um það þegar þú pantar sæti. Númerið er á passanum eða í appinu Rail Planner.",
+optTitle:"Valfrjáls sætapöntun",
+optNote:"Ekki skylda, en tryggir sæti. bahn.de selur sætapöntunina eina og sér.",
 };

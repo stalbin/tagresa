@@ -135,4 +135,6 @@ tkLabel:"Bilete",
 tkFull:"Bilete obișnuite",
 tkPass:"Permis Interrail – doar rezervări de loc",
 tkPassHint:"Ține la îndemână numărul permisului. Mai multe companii, de exemplu SJ, îl cer la rezervarea locului. Numărul este pe permis sau în aplicația Rail Planner.",
+optTitle:"Rezervare de loc opțională",
+optNote:"Nu este obligatorie, dar îți garantează un loc. bahn.de vinde doar rezervarea.",
 };

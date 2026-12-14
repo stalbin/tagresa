@@ -137,4 +137,6 @@ tkLabel:"Biljetter",
 tkFull:"Vanliga biljetter",
 tkPass:"Interrail-pass – bara platsbiljetter",
 tkPassHint:"Ha passets nummer till hands. Flera bolag, till exempel SJ, frågar efter det när du bokar platsbiljett. Numret står på passet eller i appen Rail Planner.",
+optTitle:"Frivillig platsbiljett",
+optNote:"Krävs inte, men ger en säker sittplats. bahn.de säljer bara platsbiljetten.",
 };

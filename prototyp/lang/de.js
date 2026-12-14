@@ -135,4 +135,6 @@ tkLabel:"Fahrkarten",
 tkFull:"Normale Fahrkarten",
 tkPass:"Interrail-Pass – nur Platzreservierungen",
 tkPassHint:"Halte deine Passnummer bereit. Mehrere Bahnen, zum Beispiel SJ, fragen bei der Platzreservierung danach. Die Nummer steht auf dem Pass oder in der App Rail Planner.",
+optTitle:"Freiwillige Platzreservierung",
+optNote:"Nicht nötig, sichert aber einen Sitzplatz. bahn.de verkauft die Reservierung allein.",
 };
