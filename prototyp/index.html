@@ -1065,7 +1065,11 @@ function stationAt0(stop){
   const mav = (/(?:^|[_:-])(?:00)?(55\d{5})(?:_\d+)?$/.exec(stop.stopId||"")||[])[1];
   return {c, mav: mav ? "00"+mav : null, uic: (best&&best.u) || 0, eva: m ? +m[1] : (best&&(best.eva||best.u)) || 0, crs: (best&&best.crs) || null, name: best?best.name:stop.name, local: best?best.local:stop.name, city: city || (best?best.local:stop.name), cityFr: cityFr || city || (best?best.local:stop.name)};
 }
-const sjName = n => n.replace(/\s+(Centralstation|C)$/i," Central").replace(/\s+(station|stationen|tågstation)$/i,"").trim();
+// sj.se godtar bara SJ:s exakta stationsnamn (annars töms båda fälten): "Umeå Central", "Kiruna station", "Boden C/Resecentrum",
+// "Abisko Östra station". Transitous skriver "Umeå Centralstation", "Kiruna station", "Abisko östra station" (kontrollerat 14 dec 2026).
+const SJ_NAMES = {"Boden Central":"Boden C/Resecentrum"};
+const sjName = n => { n = n.trim().replace(/\s+(Centralstation|C|Resecentrum)$/i," Central").replace(/\s+(tågstation|stationen|järnvägsstation)$/i," station")
+  .replace(/\s(östra|västra|norra|södra)(\s|$)/g,(m,w,e)=>" "+w[0].toUpperCase()+w.slice(1)+e); return SJ_NAMES[n] || n; };
 const localDT = (iso,tz) => { const d=new Date(iso); const p=Object.fromEntries(new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(x=>[x.type,x.value])); return {date:`${p.year}-${p.month}-${p.day}`, time:`${p.hour}:${p.minute}`}; };
 const renfeCode = id => (/^(es-|fr-horaires-ave-espagne-france).*_(\d{5})$/.exec(id||"")||[])[2];
 const slug = n => norm(n).replace(/ /g,"-");
@@ -1288,7 +1292,7 @@ function priceParts(a){
   }
   const single = p => {
     const s=sellerFor(p);
-    const out={op:p.op, from:p.from.name, to:p.to.name, c:p.sf&&p.sf.c};
+    const out={op:p.op, from:p.from.name, to:p.to.name, c:p.sf&&p.sf.c, dep:hm(p.start,p.from.tz)};   // avgångstid: bolagens sidor tar bara datum, så tiden visas vid köpknappen
     if(s && (s.url || (s.url===null && s.note))) return {...out, ...s};   // url:null + note = medvetet ingen länk (t.ex. CFM)
     const site = (SITES.find(([re])=>re.test(p.op))||[])[1] || p.agencyUrl;
     return {...out, seller:latinTxt(p.op, p.from), url:site||null, note:site?t("n_site"):null};
@@ -1306,7 +1310,7 @@ function priceParts(a){
     const run=parts.slice(k,e);
     if(run.length>=2 && run.some(r=>r.sf.c==="DE"||r.st.c==="DE")){
       const m={op:[...new Set(run.map(r=>r.op))].join(" + "), from:run[0].from, to:run[run.length-1].to, sf:run[0].sf, st:run[run.length-1].st, t:run[0].t, start:run[0].start};
-      out.push({op:m.op, from:m.from.name, to:m.to.name, seller:"DB (bahn.de)", url:LINK.db(m), merged:run.length,
+      out.push({op:m.op, from:m.from.name, to:m.to.name, dep:hm(m.start,m.from.tz), seller:"DB (bahn.de)", url:LINK.db(m), merged:run.length,
         note:t("n_merged",{n:run.length}),
         alts: run.map(single)});
       k=e; continue;
@@ -1519,9 +1523,9 @@ function renderLiveDetail(){
     <p class="why">${t("tixWhy")}</p>
     ${parts.map((p,idx)=> p.local
       ? `<div class="stop" style="margin:10px 0"><div><strong>🚇 ${p.line?p.line+": ":""}${p.from} → ${p.to}</strong></div><div style="margin-top:2px">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent)">${p.seller} ›</a>`:""}</div></div>`
-      : `<div style="margin:10px 0"><div style="font-size:13px"><strong>${p.from} → ${p.to}</strong> <span class="orig">${latinTxt(p.op)}</span></div>
+      : `<div style="margin:10px 0"><div style="font-size:13px"><strong>${p.dep?p.dep+" ":""}${p.from} → ${p.to}</strong> <span class="orig">${latinTxt(p.op)}</span></div>
       ${p.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:6px" href="${p.url}" target="_blank" rel="noopener" data-buy="${idx}">${t("seeAt",{seller:p.seller})} ›</a>${p.note?`<div class="orig" style="margin-top:4px">${p.note}</div>`:''}`:`<div class="orig">${p.note||t("noLink")}</div>`}
-      ${p.alts?`<div class="alts">${p.alts.map(x=>`<div style="margin-top:8px"><div style="font-size:13px;color:var(--text)">${x.from} → ${x.to} <span class="orig">${latinTxt(x.op)}</span></div>${x.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:4px" href="${x.url}" target="_blank" rel="noopener">${t("seeAt",{seller:x.seller})} ›</a>`:`<div class="orig">${x.note||t("noLink")}</div>`}</div>`).join("")}</div>`:''}
+      ${p.alts?`<div class="alts">${p.alts.map(x=>`<div style="margin-top:8px"><div style="font-size:13px;color:var(--text)">${x.dep?x.dep+" ":""}${x.from} → ${x.to} <span class="orig">${latinTxt(x.op)}</span></div>${x.url?`<a class="btn secondary" style="text-align:center;text-decoration:none;margin-top:4px" href="${x.url}" target="_blank" rel="noopener">${t("seeAt",{seller:x.seller})} ›</a>`:`<div class="orig">${x.note||t("noLink")}</div>`}</div>`).join("")}</div>`:''}
       ${seenInput(a,p,idx)}<div class="seenask" id="ask${idx}" hidden>${t("askPrice",{seller:p.seller||latinTxt(p.op)})}</div></div>`).join("")}
     ${parts.some(p=>p.local)?`<p class="why">${t("localNotIncl")}</p>`:""}
   </div>` + `<div class="ir" id="plist">${priceListHTML(a,parts)}</div>` + `<div class="ir" id="irbox">${irBoxHTML(a,parts)}</div>` + SRC;
