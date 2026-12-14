@@ -138,4 +138,5 @@ tkPassHint:"Turėkite po ranka bilieto numerį. Kai kurie vežėjai, pavyzdžiui
 optTitle:"Neprivaloma vietos rezervacija",
 optNote:"Neprivaloma, bet užtikrina sėdimą vietą. bahn.de parduoda vien rezervaciją.",
 rw_pkp:"Prisijunkite, pridėkite bilietą kaip abonementą (Season tickets) ir pasirinkite jį ieškodami. EIP traukiniuose vietos rezervacija privaloma.",
+rw_irBe:"Bendrovė savo svetainėje neparduoda vietų rezervacijų bilieto turėtojams. Užsakykite per Interrail arba b-europe.",
 };

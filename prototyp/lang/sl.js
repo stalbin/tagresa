@@ -138,4 +138,5 @@ tkPassHint:"Imejte pri roki številko vozovnice. Več prevoznikov, na primer SJ,
 optTitle:"Neobvezna rezervacija sedeža",
 optNote:"Ni obvezna, a zagotavlja sedež. bahn.de prodaja samo rezervacijo.",
 rw_pkp:"Prijavite se, dodajte vozovnico kot terminsko (Season tickets) in jo izberite pri iskanju. Na vlakih EIP je rezervacija obvezna.",
+rw_irBe:"Podjetje na svoji spletni strani ne prodaja rezervacij za vozovnice. Rezervirajte prek Interraila ali b-europe.",
 };

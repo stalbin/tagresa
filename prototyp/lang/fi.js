@@ -138,4 +138,5 @@ tkPassHint:"Pidä passin numero käsillä. Useat yhtiöt, esimerkiksi SJ, kysyv�
 optTitle:"Vapaaehtoinen paikkavaraus",
 optNote:"Ei pakollinen, mutta takaa istumapaikan. bahn.de myy pelkän paikkavarauksen.",
 rw_pkp:"Kirjaudu sisään, lisää passi kausilipuksi (Season tickets) ja valitse se haussa. EIP-junissa paikkavaraus on pakollinen.",
+rw_irBe:"Yhtiö ei myy passin paikkavarauksia omalla sivustollaan. Varaa Interrailin tai b-europen kautta.",
 };

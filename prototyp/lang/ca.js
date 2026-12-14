@@ -138,4 +138,5 @@ tkPassHint:"Tingues a mà el número del passi. Diverses companyies, per exemple
 optTitle:"Reserva de seient opcional",
 optNote:"No és obligatòria, però garanteix un seient. bahn.de ven només la reserva.",
 rw_pkp:"Inicia la sessió, afegeix el passi com a abonament (Season tickets) i tria'l en cercar. Als EIP la reserva és obligatòria.",
+rw_irBe:"La companyia no ven reserves per a passis al seu propi web. Reserva a través d'Interrail o b-europe.",
 };

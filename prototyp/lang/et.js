@@ -138,4 +138,5 @@ tkPassHint:"Hoia passi number käepärast. Mitu raudteefirmat, näiteks SJ, küs
 optTitle:"Vabatahtlik kohareserveering",
 optNote:"Pole kohustuslik, kuid tagab istekoha. bahn.de müüb ainult reserveeringut.",
 rw_pkp:"Logi sisse, lisa pass perioodipiletina (Season tickets) ja vali see otsingul. EIP-rongides on kohareserveering kohustuslik.",
+rw_irBe:"Ettevõte ei müü passi kohareserveeringuid oma veebilehel. Broneeri Interraili või b-europe kaudu.",
 };

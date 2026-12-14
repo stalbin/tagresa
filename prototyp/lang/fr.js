@@ -138,4 +138,5 @@ tkPassHint:"Gardez le numéro de votre pass à portée de main. Plusieurs compag
 optTitle:"Réservation de place facultative",
 optNote:"Pas obligatoire, mais vous garantit une place. bahn.de vend la réservation seule.",
 rw_pkp:"Connectez-vous, ajoutez votre pass comme abonnement (Season tickets) et choisissez-le lors de la recherche. La réservation est obligatoire sur les EIP.",
+rw_irBe:"La compagnie ne vend pas de réservations pour pass sur son propre site. Réservez via Interrail ou b-europe.",
 };

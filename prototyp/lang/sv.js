@@ -140,4 +140,5 @@ tkPassHint:"Ha passets nummer till hands. Flera bolag, till exempel SJ, frågar 
 optTitle:"Frivillig platsbiljett",
 optNote:"Krävs inte, men ger en säker sittplats. bahn.de säljer bara platsbiljetten.",
 rw_pkp:"Logga in, lägg till passet som periodbiljett (Season tickets) och välj det när du söker. Platsbiljett krävs på EIP.",
+rw_irBe:"Bolaget säljer inte platsbiljetter för pass på sin egen sajt. Boka via Interrail eller b-europe.",
 };

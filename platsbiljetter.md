@@ -113,4 +113,5 @@ För SNCF, Trenitalia, Eurostar och Lyria visas Interrail och b-europe som två 
 | HŽ | Interrail: inrikes IC bara på stationen, men bahn.de säljer platsbiljett för HŽ IC (se ovan). |
 
 Inbyggt: VR:s IC-tåg via bahn.de, Ungern bara tillsammans med ett annat land, PKP EIP till ebilet.intercity.pl med anvisning om periodbiljetten.
-Inte prövat: DSB:s app, PKP IC/TLK hos bahn.de (bara EIC prövat).
+PKP IC hos bahn.de: **ja, 5,50 €** (IC 13100, IC 103); Leo Express: nej. EIP räknas nu som "krävs".
+Inte prövat: DSB:s app.

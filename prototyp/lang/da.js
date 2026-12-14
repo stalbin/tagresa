@@ -138,4 +138,5 @@ tkPassHint:"Hav passets nummer klar. Flere selskaber, for eksempel SJ, spørger 
 optTitle:"Frivillig pladsbillet",
 optNote:"Ikke påkrævet, men sikrer en siddeplads. bahn.de sælger kun pladsbilletten.",
 rw_pkp:"Log ind, tilføj passet som periodekort (Season tickets), og vælg det, når du søger. Pladsbillet er påkrævet i EIP.",
+rw_irBe:"Selskabet sælger ikke pladsbilletter til pas på sin egen hjemmeside. Bestil via Interrail eller b-europe.",
 };

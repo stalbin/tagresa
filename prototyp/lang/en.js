@@ -138,4 +138,5 @@ tkPassHint:"Have your pass number ready. Several rail companies, for example SJ,
 optTitle:"Optional seat reservation",
 optNote:"Not required, but guarantees a seat. bahn.de sells the reservation on its own.",
 rw_pkp:"Log in, add your pass as a season ticket (Season tickets) and select it when you search. Seat reservation is required on EIP.",
+rw_irBe:"The company does not sell pass reservations on its own website. Book via Interrail or b-europe.",
 };

@@ -1352,6 +1352,7 @@ function liveInterrail(a){
     // Interrail: "för nattåg och de flesta höghastighetståg är platsbiljett obligatorisk", ofta i Frankrike, Italien och Spanien.
     if(isNight(l)) res.push({name, leg:l, need:"req", why:t("whyNight")});
     else if(/eurostar/i.test(op)) res.push({name, leg:l, need:"req", why:"Eurostar"});
+    else if([x,y].includes("PL") && /^EIP\b/i.test(l.displayName||l.routeShortName||"")) res.push({name, leg:l, need:"req", why:"EIP"});   // PKP Express Intercity Premium: platsbiljett obligatorisk
     else if(l.mode==="HIGHSPEED_RAIL" && [x,y].some(c=>["FR","IT","ES"].includes(c))) res.push({name, leg:l, need:"req", why:t("whyHs3")});
     else if(l.mode==="HIGHSPEED_RAIL" && ![x,y].every(c=>["DE","AT","CH","NL","BE","DK","LU"].includes(c))) res.push({name, leg:l, need:"may", why:t("whyHs")});
     return [x||"?", y||"?", `${shortName(l.from.name)}–${shortName(l.to.name)}`];
@@ -1378,7 +1379,7 @@ function resWhere(l){
   if(night && /Nightjet|EuroNight|Österreichische|ÖBB/i.test(op)) return {seller:"Nightjet", url:"https://www.nightjet.com/en", note:t("rw_nj")};
   if(/^SJ\b/i.test(l.agencyName||"")) return {seller:"SJ", url:LINK.sj(p), note:t("rw_sj")};
   if(/LTG/i.test(op)){ const u=LINK.ltg(p); if(u) return {seller:"LTG Link", url:u, note:t("rw_ltg")}; }
-  if(/eurostar/i.test(op)) return {seller:"Interrail", url:IR_RES_URL, alt:BEUROPE_URL, note:`${t("rw_ir")} ${t("rw_quota")}`};
+  if(/eurostar/i.test(op)) return {seller:"Interrail", url:IR_RES_URL, alt:BEUROPE_URL, note:`${t("rw_irBe")} ${t("rw_quota")}`};
   if(!night && any("DE") && p.sf.eva && p.st.eva){
     const fr = any("FR"), u = LINK.db(p);
     if(u) return {seller:"DB (bahn.de)", url:`${u}&et=PASSZUSCHLAG&ar=${fr?"false":"true"}`, note:t(fr?"rw_dbFare":"rw_db")};
@@ -1397,7 +1398,8 @@ function resWhere(l){
   if(any("GR")) return {url:null, note:t("rw_stationGr")};
   if(any("FI") || /^VR\b/i.test(l.agencyName||"")) return {url:null, note:t("rw_phone")};
   if(/SNCF|TGV|INOUI|Lyria|OUIGO|Trenitalia|Frecci|Renfe|iryo/i.test(op) || ["FR","IT","ES"].some(any))
-    return {seller:"Interrail", url:IR_RES_URL, note:t("rw_ir"), alt: /Renfe|iryo/i.test(op) || cs.every(c=>c==="ES") ? null : BEUROPE_URL};
+  { const be = !(/Renfe|iryo/i.test(op) || cs.every(c=>c==="ES"));
+    return {seller:"Interrail", url:IR_RES_URL, note:t(be?"rw_irBe":"rw_ir"), alt: be ? BEUROPE_URL : null}; }
   return {seller:"Interrail", url:IR_RES_URL, note:t("rw_irOnly")};
 }
 function resWhereHTML(ir){

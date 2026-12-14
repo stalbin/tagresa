@@ -138,4 +138,5 @@ tkPassHint:"Turiet caurlaides numuru pa rokai. Vairāki pārvadātāji, piemēra
 optTitle:"Brīvprātīga vietas rezervācija",
 optNote:"Nav obligāta, bet garantē sēdvietu. bahn.de pārdod tikai rezervāciju.",
 rw_pkp:"Piesakieties, pievienojiet caurlaidi kā abonementu (Season tickets) un izvēlieties to meklējot. EIP vilcienos vietas rezervācija ir obligāta.",
+rw_irBe:"Uzņēmums savā vietnē nepārdod vietu rezervācijas caurlaidēm. Rezervējiet ar Interrail vai b-europe starpniecību.",
 };

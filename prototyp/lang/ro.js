@@ -138,4 +138,5 @@ tkPassHint:"Ține la îndemână numărul permisului. Mai multe companii, de exe
 optTitle:"Rezervare de loc opțională",
 optNote:"Nu este obligatorie, dar îți garantează un loc. bahn.de vinde doar rezervarea.",
 rw_pkp:"Autentifică-te, adaugă permisul ca abonament (Season tickets) și alege-l la căutare. Pe trenurile EIP rezervarea este obligatorie.",
+rw_irBe:"Compania nu vinde rezervări pentru permise pe site-ul propriu. Rezervă prin Interrail sau b-europe.",
 };

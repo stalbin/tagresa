@@ -138,4 +138,5 @@ tkPassHint:"Żomm in-numru tal-pass lest. Diversi kumpaniji, pereżempju SJ, jit
 optTitle:"Riżervazzjoni tas-siġġu fakultattiva",
 optNote:"Mhix obbligatorja, iżda tiggarantixxi siġġu. bahn.de tbigħ ir-riżervazzjoni biss.",
 rw_pkp:"Idħol, żid il-pass bħala biljett perjodiku (Season tickets) u agħżlu meta tfittex. Fuq l-EIP ir-riżervazzjoni hija obbligatorja.",
+rw_irBe:"Il-kumpanija ma tbigħx riżervazzjonijiet għall-pass fuq is-sit tagħha. Ibbukkja permezz ta' Interrail jew b-europe.",
 };

@@ -138,4 +138,5 @@ tkPassHint:"Hafðu númer passans við höndina. Nokkur lestarfélög, til dæmi
 optTitle:"Valfrjáls sætapöntun",
 optNote:"Ekki skylda, en tryggir sæti. bahn.de selur sætapöntunina eina og sér.",
 rw_pkp:"Skráðu þig inn, bættu passanum við sem tímabilskorti (Season tickets) og veldu hann þegar þú leitar. Sætapöntun er skylda í EIP.",
+rw_irBe:"Félagið selur ekki sætapantanir fyrir passa á eigin vef. Pantaðu í gegnum Interrail eða b-europe.",
 };

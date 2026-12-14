@@ -138,4 +138,5 @@ tkPassHint:"Tieni a portata di mano il numero del pass. Diverse compagnie, per e
 optTitle:"Prenotazione del posto facoltativa",
 optNote:"Non obbligatoria, ma garantisce un posto. bahn.de vende la sola prenotazione.",
 rw_pkp:"Accedi, aggiungi il pass come abbonamento (Season tickets) e selezionalo nella ricerca. Sugli EIP la prenotazione è obbligatoria.",
+rw_irBe:"La compagnia non vende prenotazioni per pass sul proprio sito. Prenota tramite Interrail o b-europe.",
 };

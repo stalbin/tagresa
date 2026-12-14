@@ -138,4 +138,5 @@ tkPassHint:"Tartsd kéznél a bérlet számát. Több vasúttársaság, példáu
 optTitle:"Nem kötelező helyjegy",
 optNote:"Nem kötelező, de biztos ülőhelyet ad. A bahn.de önmagában árulja a helyjegyet.",
 rw_pkp:"Jelentkezz be, add hozzá a bérletet (Season tickets), és válaszd ki kereséskor. Az EIP vonatokon kötelező a helyjegy.",
+rw_irBe:"A társaság a saját honlapján nem árul helyjegyet bérletekhez. Foglalj az Interrailen vagy a b-europe-on.",
 };

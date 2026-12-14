@@ -138,4 +138,5 @@ tkPassHint:"Majte po ruke číslo pasu. Viacerí dopravcovia, napríklad SJ, sa 
 optTitle:"Nepovinná miestenka",
 optNote:"Nie je povinná, ale zaručí miesto na sedenie. bahn.de predáva samotnú miestenku.",
 rw_pkp:"Prihláste sa, pridajte pas ako časový lístok (Season tickets) a vyberte ho pri hľadaní. V EIP je miestenka povinná.",
+rw_irBe:"Spoločnosť na svojom webe nepredáva miestenky k pasom. Rezervujte cez Interrail alebo b-europe.",
 };

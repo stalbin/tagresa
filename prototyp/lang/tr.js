@@ -138,4 +138,5 @@ tkPassHint:"Pass numaranızı hazır bulundurun. Örneğin SJ gibi birçok demir
 optTitle:"İsteğe bağlı koltuk rezervasyonu",
 optNote:"Zorunlu değil ama koltuk garantiler. bahn.de yalnızca rezervasyonu satar.",
 rw_pkp:"Giriş yapın, pass'inizi abonman olarak (Season tickets) ekleyin ve aramada seçin. EIP trenlerinde rezervasyon zorunludur.",
+rw_irBe:"Şirket kendi sitesinde pass rezervasyonu satmıyor. Interrail veya b-europe üzerinden ayırtın.",
 };

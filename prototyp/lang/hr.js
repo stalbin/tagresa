@@ -138,4 +138,5 @@ tkPassHint:"Imajte pri ruci broj propusnice. Nekoliko prijevoznika, na primjer S
 optTitle:"Neobavezna rezervacija mjesta",
 optNote:"Nije obavezna, ali jamči sjedalo. bahn.de prodaje samo rezervaciju.",
 rw_pkp:"Prijavite se, dodajte propusnicu kao pretplatnu kartu (Season tickets) i odaberite je pri pretrazi. U EIP vlakovima rezervacija je obavezna.",
+rw_irBe:"Tvrtka na svojoj stranici ne prodaje rezervacije za propusnice. Rezervirajte preko Interraila ili b-europe.",
 };

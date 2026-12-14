@@ -138,4 +138,5 @@ tkPassHint:"Tenha à mão o número do passe. Várias companhias, por exemplo a 
 optTitle:"Reserva de lugar opcional",
 optNote:"Não é obrigatória, mas garante um lugar. A bahn.de vende só a reserva.",
 rw_pkp:"Inicie sessão, adicione o passe como passe periódico (Season tickets) e escolha-o na pesquisa. A reserva é obrigatória nos EIP.",
+rw_irBe:"A empresa não vende reservas para passes no seu próprio site. Reserve através da Interrail ou da b-europe.",
 };
