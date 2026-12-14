@@ -134,4 +134,5 @@ xfer:"Koha minimale për ndërrim", xferShort:"Ndërrimet e shkurtra janë në r
 tkLabel:"Biletat",
 tkFull:"Bileta të zakonshme",
 tkPass:"Pasi Interrail – vetëm rezervime vendesh",
+tkPassHint:"Mbani gati numrin e pasit. Disa kompani, për shembull SJ, e kërkojnë kur rezervoni vendin. Numri është në pas ose në aplikacionin Rail Planner.",
 };

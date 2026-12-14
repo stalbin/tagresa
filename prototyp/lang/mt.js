@@ -134,4 +134,5 @@ xfer:"Ħin minimu għall-bidla", xferShort:"Bidliet qosra huma tajbin", xferMin:
 tkLabel:"Biljetti",
 tkFull:"Biljetti normali",
 tkPass:"Pass Interrail – riżervazzjonijiet tas-siġġu biss",
+tkPassHint:"Żomm in-numru tal-pass lest. Diversi kumpaniji, pereżempju SJ, jitolbuh meta tirriżerva s-siġġu. In-numru jinsab fuq il-pass jew fl-app Rail Planner.",
 };

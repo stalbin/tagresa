@@ -134,4 +134,5 @@ xfer:"Minimum transfer time", xferShort:"Short changes are fine", xferMin:"At le
 tkLabel:"Tickets",
 tkFull:"Regular tickets",
 tkPass:"Interrail Pass – seat reservations only",
+tkPassHint:"Have your pass number ready. Several rail companies, for example SJ, ask for it when you book a seat reservation. The number is on your pass or in the Rail Planner app.",
 };

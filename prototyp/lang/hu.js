@@ -134,4 +134,5 @@ xfer:"Legrövidebb átszállási idő", xferShort:"A rövid átszállás is jó"
 tkLabel:"Jegyek",
 tkFull:"Normál jegyek",
 tkPass:"Interrail bérlet – csak helyjegyek",
+tkPassHint:"Tartsd kéznél a bérlet számát. Több vasúttársaság, például az SJ, kéri a helyfoglaláskor. A szám a bérleten vagy a Rail Planner alkalmazásban található.",
 };

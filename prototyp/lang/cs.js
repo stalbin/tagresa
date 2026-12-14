@@ -134,4 +134,5 @@ xfer:"Minimální čas na přestup", xferShort:"Krátké přestupy nevadí", xfe
 tkLabel:"Jízdenky",
 tkFull:"Běžné jízdenky",
 tkPass:"Interrail pas – jen místenky",
+tkPassHint:"Mějte po ruce číslo pasu. Několik dopravců, například SJ, se na něj ptá při rezervaci místa. Číslo je na pasu nebo v aplikaci Rail Planner.",
 };

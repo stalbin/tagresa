@@ -134,4 +134,5 @@ xfer:"Temps de correspondance minimum", xferShort:"Les correspondances courtes c
 tkLabel:"Billets",
 tkFull:"Billets normaux",
 tkPass:"Pass Interrail – réservations de places uniquement",
+tkPassHint:"Gardez le numéro de votre pass à portée de main. Plusieurs compagnies, par exemple SJ, le demandent lors de la réservation de place. Il figure sur le pass ou dans l'appli Rail Planner.",
 };

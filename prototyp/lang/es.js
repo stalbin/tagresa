@@ -134,4 +134,5 @@ xfer:"Tiempo mínimo de transbordo", xferShort:"Los transbordos cortos están bi
 tkLabel:"Billetes",
 tkFull:"Billetes normales",
 tkPass:"Pase Interrail – solo reservas de asiento",
+tkPassHint:"Ten a mano el número de tu pase. Varias compañías, por ejemplo SJ, lo piden al reservar asiento. El número está en el pase o en la app Rail Planner.",
 };

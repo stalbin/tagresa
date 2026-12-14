@@ -134,4 +134,5 @@ xfer:"Timp minim pentru schimbări", xferShort:"Schimbările scurte sunt în reg
 tkLabel:"Bilete",
 tkFull:"Bilete obișnuite",
 tkPass:"Permis Interrail – doar rezervări de loc",
+tkPassHint:"Ține la îndemână numărul permisului. Mai multe companii, de exemplu SJ, îl cer la rezervarea locului. Numărul este pe permis sau în aplicația Rail Planner.",
 };

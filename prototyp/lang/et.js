@@ -134,4 +134,5 @@ xfer:"Minimaalne ümberistumisaeg", xferShort:"Lühikesed ümberistumised sobiva
 tkLabel:"Piletid",
 tkFull:"Tavalised piletid",
 tkPass:"Interraili pass – ainult kohareserveeringud",
+tkPassHint:"Hoia passi number käepärast. Mitu raudteefirmat, näiteks SJ, küsivad seda kohta broneerides. Number on passil või rakenduses Rail Planner.",
 };

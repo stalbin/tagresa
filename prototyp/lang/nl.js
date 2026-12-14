@@ -134,4 +134,5 @@ xfer:"Minimale overstaptijd", xferShort:"Korte overstappen zijn prima", xferMin:
 tkLabel:"Kaartjes",
 tkFull:"Gewone kaartjes",
 tkPass:"Interrail Pass – alleen zitplaatsreserveringen",
+tkPassHint:"Houd je passnummer bij de hand. Verschillende vervoerders, bijvoorbeeld SJ, vragen erom bij het reserveren van een zitplaats. Het nummer staat op de pass of in de app Rail Planner.",
 };

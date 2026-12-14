@@ -134,4 +134,5 @@ xfer:"En kısa aktarma süresi", xferShort:"Kısa aktarmalar olur", xferMin:"Tre
 tkLabel:"Biletler",
 tkFull:"Normal biletler",
 tkPass:"Interrail Pass – yalnızca koltuk rezervasyonu",
+tkPassHint:"Pass numaranızı hazır bulundurun. Örneğin SJ gibi birçok demiryolu şirketi koltuk rezervasyonunda bunu sorar. Numara pass üzerinde veya Rail Planner uygulamasında yazar.",
 };

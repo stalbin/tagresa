@@ -134,4 +134,5 @@ xfer:"Tempo minimo per i cambi", xferShort:"Vanno bene cambi brevi", xferMin:"Al
 tkLabel:"Biglietti",
 tkFull:"Biglietti normali",
 tkPass:"Pass Interrail – solo prenotazioni del posto",
+tkPassHint:"Tieni a portata di mano il numero del pass. Diverse compagnie, per esempio SJ, lo chiedono quando prenoti il posto. Il numero è sul pass o nell'app Rail Planner.",
 };

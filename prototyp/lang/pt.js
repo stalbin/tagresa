@@ -134,4 +134,5 @@ xfer:"Tempo mínimo de transbordo", xferShort:"Transbordos curtos servem", xferM
 tkLabel:"Bilhetes",
 tkFull:"Bilhetes normais",
 tkPass:"Passe Interrail – só reservas de lugar",
+tkPassHint:"Tenha à mão o número do passe. Várias companhias, por exemplo a SJ, pedem-no ao reservar lugar. O número está no passe ou na app Rail Planner.",
 };

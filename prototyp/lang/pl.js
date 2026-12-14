@@ -134,4 +134,5 @@ xfer:"Minimalny czas na przesiadkę", xferShort:"Krótkie przesiadki są w porz�
 tkLabel:"Bilety",
 tkFull:"Zwykłe bilety",
 tkPass:"Bilet Interrail – tylko rezerwacje miejsc",
+tkPassHint:"Miej pod ręką numer biletu Interrail. Kilku przewoźników, na przykład SJ, prosi o niego przy rezerwacji miejsca. Numer jest na bilecie lub w aplikacji Rail Planner.",
 };

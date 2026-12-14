@@ -134,4 +134,5 @@ xfer:"Najkrajši čas za prestop", xferShort:"Kratki prestopi so v redu", xferMi
 tkLabel:"Vozovnice",
 tkFull:"Običajne vozovnice",
 tkPass:"Vozovnica Interrail – samo rezervacije sedežev",
+tkPassHint:"Imejte pri roki številko vozovnice. Več prevoznikov, na primer SJ, jo zahteva pri rezervaciji sedeža. Številka je na vozovnici ali v aplikaciji Rail Planner.",
 };

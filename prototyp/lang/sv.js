@@ -136,4 +136,5 @@ xfer:"Minsta tid för byten", xferShort:"Korta byten går bra", xferMin:"Minst {
 tkLabel:"Biljetter",
 tkFull:"Vanliga biljetter",
 tkPass:"Interrail-pass – bara platsbiljetter",
+tkPassHint:"Ha passets nummer till hands. Flera bolag, till exempel SJ, frågar efter det när du bokar platsbiljett. Numret står på passet eller i appen Rail Planner.",
 };

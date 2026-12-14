@@ -134,4 +134,5 @@ xfer:"Mažiausias persėdimo laikas", xferShort:"Trumpi persėdimai tinka", xfer
 tkLabel:"Bilietai",
 tkFull:"Įprasti bilietai",
 tkPass:"Interrail bilietas – tik vietų rezervacijos",
+tkPassHint:"Turėkite po ranka bilieto numerį. Kai kurie vežėjai, pavyzdžiui, SJ, jo prašo rezervuojant vietą. Numeris yra ant bilieto arba programėlėje Rail Planner.",
 };

@@ -134,4 +134,5 @@ xfer:"Mindestumstiegszeit", xferShort:"Kurze Umstiege sind okay", xferMin:"Minde
 tkLabel:"Fahrkarten",
 tkFull:"Normale Fahrkarten",
 tkPass:"Interrail-Pass – nur Platzreservierungen",
+tkPassHint:"Halte deine Passnummer bereit. Mehrere Bahnen, zum Beispiel SJ, fragen bei der Platzreservierung danach. Die Nummer steht auf dem Pass oder in der App Rail Planner.",
 };

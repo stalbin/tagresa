@@ -134,4 +134,5 @@ xfer:"Najkraće vrijeme za presjedanje", xferShort:"Kratka presjedanja su u redu
 tkLabel:"Karte",
 tkFull:"Obične karte",
 tkPass:"Interrail propusnica – samo rezervacije mjesta",
+tkPassHint:"Imajte pri ruci broj propusnice. Nekoliko prijevoznika, na primjer SJ, traži ga pri rezervaciji mjesta. Broj je na propusnici ili u aplikaciji Rail Planner.",
 };

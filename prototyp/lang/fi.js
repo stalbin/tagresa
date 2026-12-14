@@ -134,4 +134,5 @@ xfer:"Vaihtoaika vähintään", xferShort:"Lyhyet vaihdot käyvät", xferMin:"V�
 tkLabel:"Liput",
 tkFull:"Tavalliset liput",
 tkPass:"Interrail-passi – vain paikkavaraukset",
+tkPassHint:"Pidä passin numero käsillä. Useat yhtiöt, esimerkiksi SJ, kysyvät sitä paikkavarausta tehdessä. Numero on passissa tai Rail Planner -sovelluksessa.",
 };

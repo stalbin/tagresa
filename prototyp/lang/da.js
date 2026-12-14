@@ -134,4 +134,5 @@ xfer:"Mindste tid til skift", xferShort:"Korte skift er fint", xferMin:"Mindst {
 tkLabel:"Billetter",
 tkFull:"Almindelige billetter",
 tkPass:"Interrail-pas – kun pladsbilletter",
+tkPassHint:"Hav passets nummer klar. Flere selskaber, for eksempel SJ, spørger efter det, når du bestiller pladsbillet. Nummeret står på passet eller i appen Rail Planner.",
 };
