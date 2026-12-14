@@ -953,10 +953,18 @@ const OP_SHORT = [
   [/^WESTbahn\b.*/i, "WESTbahn"],
   [/^VIAS\b.*/i, "VIAS"],
   [/^Bayerische Regiobahn.*/i, "BRB"],
+  // Tillägg på andra språk (samma insamling): tjeckiska, ungerska, slovenska, slovakiska.
+  [/^(České dráhy|Ceske Drahy|ČD)\b.*/i, "ČD"],
+  [/^MÁV\b.*/i, "MÁV"],
+  [/^SŽ(?=[\s\-–,]|$).*|^Slovenske železnice.*/i, "SŽ"],   // \b fungerar inte efter Ž
+  [/^RegioJet\b.*/i, "RegioJet"],
+  [/^Železničná spoločnosť Slovensko.*/i, "ZSSK"],
 ];
+// Bolagsform sist i namnet tas bort (a.s., s.r.o., Zrt., d.o.o., GmbH, AG, S.p.A., SA, Ltd, sp. z o.o.).
+const LEGAL_FORM = /[,\s]+(a\.\s?s\.|s\.\s?r\.\s?o\.|Zrt\.|d\.\s?o\.\s?o\.|GmbH|AG|S\.p\.A\.|S\.A\.|SA|Ltd\.?|sp\. z o\.o\.)$/i;
 function dsbName(n){
   const hit = OP_SHORT.find(([re])=>re.test(n));
-  return hit ? hit[1] : n;
+  return hit ? hit[1] : n.replace(LEGAL_FORM, "");
 }
 // Bolagsnamn behålls original i data (säljarreglerna matchar på dem) och latiniseras bara när de visas.
 // Visningsnamn: SBB skrivs med alla tre språkens förkortningar (tyska, franska, italienska), inte "Schweizerische Bundesbahnen".
@@ -1303,7 +1311,7 @@ function sellerFor(p){
     if(both("AT")){ const u=LINK.sbb(p); if(u) return {seller:SBB_NAME, url:u, note:t("n_sbbAT")}; }
     if(any("AT")) return {seller:"DB (bahn.de)", url:LINK.db(p), note:t("n_dbAT")};
   }
-  if(/^DB\b|DB Fernverkehr|DB Regio/i.test(op) || both("DE") || (any("DE") && /DSB|Österreichische|ÖBB|SNCF|NS\b|Nederlandse Spoorwegen|SNCB|PKP|České/i.test(op)))
+  if(/^DB\b|DB Fernverkehr|DB Regio/i.test(op) || both("DE") || (any("DE") && /DSB|Österreichische|ÖBB|SNCF|NS\b|Nederlandse Spoorwegen|SNCB|PKP|České|ČD/i.test(op)))
     return {seller:"DB (bahn.de)", url:LINK.db(p), note: both("DE")||/^DB/i.test(op) ? null : t("n_dbAlso",{op:latinTxt(op)})};
   return null;
 }
