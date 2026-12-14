@@ -1335,7 +1335,7 @@ const ISLAND_PORTS = ["Rønne","Palma","Bastia","Olbia","Porto Torres"];
 function ferryTips(a, b){
   if(!a || !b || a.lat==null || b.lat==null) return [];
   const direct = km(a.lat,a.lon,b.lat,b.lon);
-  if(direct < 100) return [];
+  if(direct < 10) return [];   // även korta överfarter som Calais–Dover (ca 40 km)
   const out = [];
   FERRIES.forEach(([x,y,ops])=>{
     for(const [p,q] of [[x,y],[y,x]]){
