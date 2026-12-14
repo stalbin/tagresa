@@ -788,7 +788,8 @@ const hourIn = (iso,tz) => +tfmt(iso,tz,{hour:"2-digit",hourCycle:"h23"});
 // Appens egna regler ovanpå reseplaneraren: nattåg, natt på station, korta byten mellan bolag, sortering efter önskemål.
 const LOCAL = ["SUBURBAN","SUBWAY","TRAM","BUS"];
 // ÖBB:s S-tåg genom Liechtenstein (Feldkirch–Schaan-Vaduz–Buchs SG) är vanliga regionaltåg som ingår i tågbiljetten, inte lokaltrafik.
-const isLocalLeg = l => LOCAL.includes(l.mode) && !(l.mode==="SUBURBAN" && [l.from,l.to].some(s=>(stationAt(s)||{}).c==="LI"));
+// RER och Transilien (Paris) kommer ibland som REGIONAL_RAIL; de har fasta priser och köps på plats
+const isLocalLeg = l => (LOCAL.includes(l.mode) || /^RER$|Transilien/i.test(l.agencyName||"")) && !(l.mode==="SUBURBAN" && [l.from,l.to].some(s=>(stationAt(s)||{}).c==="LI"));
 // ---------- Latinisering av kyrilliska stationsnamn ----------
 // Transitous ger kyrilliska namn för Bulgarien, Ukraina, Serbien och Nordmakedonien. De latiniseras när svaret tas emot;
 // originalet sparas i stop.nameOrig. Källspråket avgör reglerna, appspråket avgör systemet:
@@ -1162,8 +1163,8 @@ const LINK = {
   // ŽPCG (Montenegro, även Bar–Belgrad): tidtabell med stationsnamn och datum, köpknapp per tåg till tickets-zpcg.me (testat 13 dec 2026).
   georail: p => { const a=GR_CODES[kaukId(p.from.stopId)], b=GR_CODES[kaukId(p.to.stopId)];
     return (a&&b) ? "https://gr.com.ge/en/search?" + new URLSearchParams({startStationCode:a, endStationCode:b, departureDateFrom:p.t.date, standard_passengers:"1", child_passengers:"0", disabled_passengers:"0"}) : null; },
-  scr: p => { const a=SCR_IDS[kaukId(p.from.stopId)], b=SCR_IDS[kaukId(p.to.stopId)], lo=Date.parse(p.t.date+"T00:00:00+04:00");
-    return (a&&b) ? `https://pass.railway.am/search?startStation=${a}&endStation=${b}&lowDate=${lo}&highDate=${lo+864e5-1}` : null; },
+  scr: p => { const a=SCR_IDS[kaukId(p.from.stopId)], b=SCR_IDS[kaukId(p.to.stopId)], lo=Date.parse(p.t.date+"T00:00:00+04:00"), from=Math.max(lo, Date.parse(p.start)-10*60000);   // listan börjar strax före avgången
+    return (a&&b) ? `https://pass.railway.am/search?startStation=${a}&endStation=${b}&lowDate=${from}&highDate=${lo+864e5-1}` : null; },
   zpcg: p => "https://www.zpcg.me/me/red-voznje?" + new URLSearchParams({od:p.from.name, do:p.to.name, datum:p.t.date}).toString(),
   // Irish Rail: reseplaneraren (HAFAS) tar stationsnamn och datum i adressen och visar pris per avgång (Low/Medium/Full/First),
   // även för Enterprise Dublin–Belfast. Tiden ignoreras. Testat 13 dec 2026: Dublin Heuston–Cork från €21.49, Connolly–Belfast från €13.99.
@@ -1201,7 +1202,8 @@ function sellerFor(p){
   if(/Hellenic Train/i.test(op)){ const u=LINK.hellenic(p); return {seller:"Hellenic Train", url:u||"https://www.hellenictrain.gr/en/", note:u?null:t("n_noprefill")}; }
   if(/TCDD/i.test(op)) return {seller:"TCDD", url:"https://ebilet.tcddtasimacilik.gov.tr/", note:t("n_noprefill")};
   // Balkan (testat 13 dec 2026)
-  if(/SŽ|Slovenske železnice|Potniški promet/i.test(op)){ const u=LINK.sz(p); return {seller:"SŽ", url:u||"https://potniski.sz.si/en/", note:t(u?"n_sz":"n_noprefill")}; }
+  // Transitous anger ibland ÖBB för tåg inom Slovenien (Ljubljana–Maribor, kontrollerat 14 dec 2026), så landet avgör.
+  if(/SŽ|Slovenske železnice|Potniški promet/i.test(op) || both("SI")){ const u=LINK.sz(p); return {seller:"SŽ", url:u||"https://potniski.sz.si/en/", note:t(u?"n_sz":"n_noprefill")}; }
   if(/HŽ|HZ Putnički|Putnički prijevoz/i.test(op)) return {seller:"HŽ", url:"https://prodaja.hzpp.hr/", note:t("n_noprefill")};
   if(/Crne Gore|ZPCG|ŽPCG/i.test(op)) return {seller:"ŽPCG", url:LINK.zpcg(p), note:t("n_zpcg")};
   if(/Željeznice FBiH|ŽFBiH|ZFBiH/i.test(op)) return {seller:"ŽFBiH", url:"https://www.zfbh.ba/", note:t("n_zfbih")};

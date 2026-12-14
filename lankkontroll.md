@@ -1,0 +1,54 @@
+# Kontroll av köplänkarna per tågbolag
+
+Kontrollerat 14 december 2026. Länkarna kommer från riktiga sökningar i prototypen för den 18 december 2026, och varje länk är öppnad i webbläsaren.
+Inget har köpts, ingen inloggning har gjorts och inga cookierutor har godkänts.
+
+Förklaring: **Ja** = fylls i, **Nej** = fylls inte i, **–** = går inte att kontrollera.
+
+## Länkar som fyller i sökningen
+
+| Bolag / länk | Exempel | Från | Till | Datum | Tid | Anmärkning |
+|---|---|---|---|---|---|---|
+| DB (bahn.de) | Berlin–München | Ja | Ja | Ja | **Ja** | Listan börjar på avgången, med pris |
+| SBB (även Österrike, Italiens Frecce, Liechtenstein) | Zürich–Bern, Wien–Salzburg, Roma–Firenze | Ja | Ja | Ja | **Ja** | |
+| NS | Amsterdam–Utrecht | Ja | Ja | Ja | **Ja** | Visar även några tidigare avgångar |
+| Rejseplanen (DSB) | København–Aarhus | Ja | Ja | Ja | **Ja** | |
+| PKP Intercity | Warszawa–Kraków | Ja | Ja | Ja | **Ja** | Med pris |
+| IDOS (ČD, RegioJet) | Praha–Brno | Ja | Ja | Ja | **Ja** | Cookieruta först |
+| cp.sk (ZSSK) | Bratislava–Košice | Ja | Ja | Ja | **Ja** | Cookieruta först |
+| National Rail | London–Edinburgh | Ja | Ja | Ja | **Ja** | |
+| Vy | Oslo–Bergen | Ja | Ja | Ja | **Ja** | Listan börjar tio minuter före avgången |
+| Irish Rail | Dublin–Cork | Ja | Ja | Ja | **Ja** | |
+| Hellenic Train | Athen–Thessaloniki | Ja | Ja | Ja | Timme | Bara timmen skickas med |
+| South Caucasus Railway | Jerevan–Gjumri | Ja | Ja | Ja | **Ja (rättat)** | Listan börjar nu tio minuter före avgången |
+| SJ | Stockholm–Göteborg | Ja | Ja | Ja | Nej | Rättat 14 dec: SJ:s exakta stationsnamn. Hela dagen visas. |
+| Eurostar | Paris–London | Ja | Ja | Ja | Nej | Hela dagen visas |
+| Renfe | Madrid–Barcelona | Ja | Ja | Ja | Nej | Hela dagen visas, med pris |
+| MÁV | Budapest–Szeged | Ja | Ja | Ja | Nej | En dold parameter för tid finns i MÁV:s kod, men den kunde inte verifieras bakom cookierutan |
+| VR (Finland) | Helsingfors–Tammerfors | Ja | Ja | Ja | Nej | `outboundTime` ignoreras |
+| LTG Link | Vilnius–Kaunas, Riga–Daugavpils | Ja | Ja | Ja | Nej | |
+| Georgian Railway | Tbilisi–Batumi | Ja | Ja | Ja | Nej | Bara två tåg om dagen |
+| ŽPCG | Bar–Podgorica | Ja | Ja | Ja | Nej | Tidtabell med köpknapp per tåg |
+| BDŽ | Sofia–Plovdiv | Ja | Ja | Ja | Nej | Tidtabell, inte biljettköp |
+| CFR Călători | București–Brașov | Ja | Ja | Ja | Nej | Robotkontroll först |
+| SŽ (Slovenien) | Ljubljana–Maribor | – | – | – | Nej | Cloudflare stoppar automatiska besök. Rättat 14 dec: används nu för alla tåg inom Slovenien (förut gick länken till oebb.at). |
+| SNCF Connect | Paris–Lyon | Ja | Ja | Nej | Nej | Bara en sida per sträcka med lägsta pris per dag |
+
+## Bolag utan ifylld sökning
+
+De här bolagen tar inte emot sökningar i adressen, så länken går till startsidan. Avgångstiden står vid knappen i appen.
+
+CP (Portugal), Elron (Estland), SNCB (Belgien), Trenitalia (utom Frecce, som går via SBB), HŽ (Kroatien), TCDD (Turkiet),
+Ukrzaliznytsia, ŽFBiH, MŽT, Trainkos, ADY och VR:s svenska sajt.
+
+## Rättat i samband med kontrollen
+
+1. **Paris RER** (t.ex. Gare du Nord–Gare de Lyon) räknades som ett SNCF-tåg och gav länken `sncf-connect.com/train/trajet/paris/paris`. Nu räknas RER och Transilien som lokaltrafik.
+2. **Slovenien:** Transitous anger ibland ÖBB som bolag för Ljubljana–Maribor. Länken gick då till oebb.at utan sökning. Nu används SŽ:s tidtabell för alla tåg inom Slovenien.
+3. **South Caucasus Railway:** listan börjar nu strax före avgången i stället för vid midnatt.
+
+## Inte kontrollerat
+
+- Zagreb–Split gav inga resor hos Transitous, så HŽ:s länk prövades inte.
+- Ferotrafic (Rumänien) har en parameter för minut på dygnet (`MinutesInDay`), men ingen Ferotrafic-resa ingick i proven.
+- Paris–Lyon med Trenitalias Frecciarossa går till trenitalia.com utan ifylld sökning.
