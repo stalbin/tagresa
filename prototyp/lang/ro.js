@@ -131,4 +131,7 @@ iB12:"Aplicația este gratuită și cu cod deschis. Dacă devine populară, poat
 iB13:"Mersuri: Transitous și sursele sale de date. Date de hartă: OpenStreetMap. Gări: Trainline (ODbL), TCDD, Georgian Railway și South Caucasus Railway. Nume de orașe: Wikidata. Cursuri de schimb: BCE și băncile centrale.",
 tixPickDep:"Linkul nu transmite ora. Notează plecarea de la {time} și alege-o din lista companiei.",
 xfer:"Timp minim pentru schimbări", xferShort:"Schimbările scurte sunt în regulă", xferMin:"Cel puțin {m} min între trenuri",
+tkLabel:"Bilete",
+tkFull:"Bilete obișnuite",
+tkPass:"Permis Interrail – doar rezervări de loc",
 };

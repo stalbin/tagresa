@@ -131,4 +131,7 @@ iB12:"L’application est gratuite et open source. Si elle devient populaire, el
 iB13:"Horaires : Transitous et ses sources de données. Données cartographiques : OpenStreetMap. Gares : Trainline (ODbL), TCDD, Georgian Railway et South Caucasus Railway. Noms de villes : Wikidata. Taux de change : BCE et banques centrales.",
 tixPickDep:"L’heure n’est pas transmise par le lien. Notez le départ de {time} et choisissez-le dans la liste de la compagnie.",
 xfer:"Temps de correspondance minimum", xferShort:"Les correspondances courtes conviennent", xferMin:"Au moins {m} min entre les trains",
+tkLabel:"Billets",
+tkFull:"Billets normaux",
+tkPass:"Pass Interrail – réservations de places uniquement",
 };

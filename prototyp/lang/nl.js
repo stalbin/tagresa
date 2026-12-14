@@ -131,4 +131,7 @@ iB12:"De app is gratis en open source. Als hij populair wordt, kan hij inkomsten
 iB13:"Dienstregelingen: Transitous en zijn databronnen. Kaartgegevens: OpenStreetMap. Stations: Trainline (ODbL), TCDD, Georgian Railway en South Caucasus Railway. Plaatsnamen: Wikidata. Wisselkoersen: ECB en centrale banken.",
 tixPickDep:"De tijd gaat niet mee in de link. Onthoud het vertrek om {time} en kies het in de lijst van de vervoerder.",
 xfer:"Minimale overstaptijd", xferShort:"Korte overstappen zijn prima", xferMin:"Minstens {m} min tussen treinen",
+tkLabel:"Kaartjes",
+tkFull:"Gewone kaartjes",
+tkPass:"Interrail Pass – alleen zitplaatsreserveringen",
 };

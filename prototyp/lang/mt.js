@@ -131,4 +131,7 @@ iB12:"L-app hija b’xejn u b’kodiċi miftuħ. Jekk issir popolari, tista’ t
 iB13:"Skedi: Transitous u s-sorsi tad-dejta tiegħu. Dejta tal-mapep: OpenStreetMap. Stazzjonijiet: Trainline (ODbL), TCDD, Georgian Railway u South Caucasus Railway. Ismijiet tal-bliet: Wikidata. Rati tal-kambju: BĊE u l-banek ċentrali.",
 tixPickDep:"Il-link ma jgħaddix il-ħin. Innota t-tluq tal-{time} u agħżlu fil-lista tal-kumpanija.",
 xfer:"Ħin minimu għall-bidla", xferShort:"Bidliet qosra huma tajbin", xferMin:"Mill-inqas {m} min bejn il-ferroviji",
+tkLabel:"Biljetti",
+tkFull:"Biljetti normali",
+tkPass:"Pass Interrail – riżervazzjonijiet tas-siġġu biss",
 };

@@ -131,4 +131,7 @@ iB12:"L’app és gratuïta i de codi obert. Si es fa popular, pot necessitar in
 iB13:"Horaris: Transitous i les seves fonts de dades. Dades de mapa: OpenStreetMap. Estacions: Trainline (ODbL), TCDD, Georgian Railway i South Caucasus Railway. Noms de ciutats: Wikidata. Tipus de canvi: BCE i bancs centrals.",
 tixPickDep:"L’enllaç no inclou l’hora. Anota la sortida de les {time} i tria-la a la llista de la companyia.",
 xfer:"Temps mínim de transbord", xferShort:"Els transbords curts estan bé", xferMin:"Com a mínim {m} min entre trens",
+tkLabel:"Bitllets",
+tkFull:"Bitllets normals",
+tkPass:"Passi Interrail – només reserves de seient",
 };

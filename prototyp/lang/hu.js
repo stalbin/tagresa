@@ -131,4 +131,7 @@ iB12:"Az alkalmazás ingyenes és nyílt forráskódú. Ha népszerű lesz, bev�
 iB13:"Menetrendek: Transitous és adatforrásai. Térképadatok: OpenStreetMap. Állomások: Trainline (ODbL), TCDD, Georgian Railway és South Caucasus Railway. Városnevek: Wikidata. Árfolyamok: EKB és központi bankok.",
 tixPickDep:"A link nem viszi át az időpontot. Jegyezd fel a(z) {time} indulást, és válaszd ki a társaság listájában.",
 xfer:"Legrövidebb átszállási idő", xferShort:"A rövid átszállás is jó", xferMin:"Legalább {m} perc a vonatok között",
+tkLabel:"Jegyek",
+tkFull:"Normál jegyek",
+tkPass:"Interrail bérlet – csak helyjegyek",
 };

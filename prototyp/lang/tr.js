@@ -131,4 +131,7 @@ iB12:"Uygulama ücretsizdir ve açık kaynaklıdır. Popüler olursa, daha fazla
 iB13:"Tarifeler: Transitous ve veri kaynakları. Harita verileri: OpenStreetMap. İstasyonlar: Trainline (ODbL), TCDD, Georgian Railway ve South Caucasus Railway. Şehir adları: Wikidata. Döviz kurları: ECB ve merkez bankaları.",
 tixPickDep:"Bağlantı saati aktarmaz. {time} kalkışını not edin ve şirketin listesinden seçin.",
 xfer:"En kısa aktarma süresi", xferShort:"Kısa aktarmalar olur", xferMin:"Trenler arasında en az {m} dk",
+tkLabel:"Biletler",
+tkFull:"Normal biletler",
+tkPass:"Interrail Pass – yalnızca koltuk rezervasyonu",
 };

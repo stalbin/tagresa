@@ -131,4 +131,7 @@ iB12:"Die App ist kostenlos und quelloffen. Wenn sie beliebt wird, braucht sie v
 iB13:"Fahrpläne: Transitous und seine Datenquellen. Kartendaten: OpenStreetMap. Bahnhöfe: Trainline (ODbL), TCDD, Georgian Railway und South Caucasus Railway. Städtenamen: Wikidata. Wechselkurse: EZB und Zentralbanken.",
 tixPickDep:"Die Uhrzeit wird nicht übernommen. Merke dir die Abfahrt um {time} und wähle sie in der Liste der Bahn.",
 xfer:"Mindestumstiegszeit", xferShort:"Kurze Umstiege sind okay", xferMin:"Mindestens {m} Min. zwischen den Zügen",
+tkLabel:"Fahrkarten",
+tkFull:"Normale Fahrkarten",
+tkPass:"Interrail-Pass – nur Platzreservierungen",
 };

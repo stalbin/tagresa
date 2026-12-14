@@ -131,4 +131,7 @@ iB12:"Aplikacija je brezplačna in odprtokodna. Če postane priljubljena, bo mor
 iB13:"Vozni redi: Transitous in njegovi viri podatkov. Kartografski podatki: OpenStreetMap. Postaje: Trainline (ODbL), TCDD, Georgian Railway in South Caucasus Railway. Imena mest: Wikidata. Menjalni tečaji: ECB in centralne banke.",
 tixPickDep:"Povezava ne prenese časa. Zapišite si odhod ob {time} in ga izberite na seznamu prevoznika.",
 xfer:"Najkrajši čas za prestop", xferShort:"Kratki prestopi so v redu", xferMin:"Vsaj {m} min med vlaki",
+tkLabel:"Vozovnice",
+tkFull:"Običajne vozovnice",
+tkPass:"Vozovnica Interrail – samo rezervacije sedežev",
 };

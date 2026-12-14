@@ -131,4 +131,7 @@ iB12:"Aplikacja jest bezpłatna i ma otwarty kod. Jeśli stanie się popularna, 
 iB13:"Rozkłady: Transitous i jego źródła danych. Dane mapowe: OpenStreetMap. Stacje: Trainline (ODbL), TCDD, Georgian Railway i South Caucasus Railway. Nazwy miast: Wikidata. Kursy walut: EBC i banki centralne.",
 tixPickDep:"Link nie przekazuje godziny. Zapamiętaj odjazd o {time} i wybierz go z listy przewoźnika.",
 xfer:"Minimalny czas na przesiadkę", xferShort:"Krótkie przesiadki są w porządku", xferMin:"Co najmniej {m} min między pociągami",
+tkLabel:"Bilety",
+tkFull:"Zwykłe bilety",
+tkPass:"Bilet Interrail – tylko rezerwacje miejsc",
 };

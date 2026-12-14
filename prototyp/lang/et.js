@@ -131,4 +131,7 @@ iB12:"Rakendus on tasuta ja avatud lähtekoodiga. Kui see muutub populaarseks, v
 iB13:"Sõiduplaanid: Transitous ja selle andmeallikad. Kaardiandmed: OpenStreetMap. Jaamad: Trainline (ODbL), TCDD, Georgian Railway ja South Caucasus Railway. Linnanimed: Wikidata. Vahetuskursid: EKP ja keskpangad.",
 tixPickDep:"Aeg lingiga kaasa ei lähe. Pane tähele väljumist kell {time} ja vali see ettevõtte loendist.",
 xfer:"Minimaalne ümberistumisaeg", xferShort:"Lühikesed ümberistumised sobivad", xferMin:"Vähemalt {m} min rongide vahel",
+tkLabel:"Piletid",
+tkFull:"Tavalised piletid",
+tkPass:"Interraili pass – ainult kohareserveeringud",
 };

@@ -131,4 +131,7 @@ iB12:"Sovellus on maksuton ja avointa lähdekoodia. Jos siitä tulee suosittu, s
 iB13:"Aikataulut: Transitous ja sen tietolähteet. Karttatiedot: OpenStreetMap. Asemat: Trainline (ODbL), TCDD, Georgian Railway ja South Caucasus Railway. Kaupunkien nimet: Wikidata. Valuuttakurssit: EKP ja keskuspankit.",
 tixPickDep:"Aika ei siirry linkin mukana. Kirjoita muistiin lähtö klo {time} ja valitse se yhtiön listasta.",
 xfer:"Vaihtoaika vähintään", xferShort:"Lyhyet vaihdot käyvät", xferMin:"Vähintään {m} min junien välillä",
+tkLabel:"Liput",
+tkFull:"Tavalliset liput",
+tkPass:"Interrail-passi – vain paikkavaraukset",
 };

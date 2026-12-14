@@ -131,4 +131,7 @@ iB12:"Aplikacija je besplatna i otvorenog koda. Ako postane popularna, mogla bi 
 iB13:"Vozni redovi: Transitous i njegovi izvori podataka. Kartografski podaci: OpenStreetMap. Kolodvori: Trainline (ODbL), TCDD, Georgian Railway i South Caucasus Railway. Nazivi gradova: Wikidata. Tečajevi: ESB i središnje banke.",
 tixPickDep:"Poveznica ne prenosi vrijeme. Zapišite polazak u {time} i odaberite ga na popisu prijevoznika.",
 xfer:"Najkraće vrijeme za presjedanje", xferShort:"Kratka presjedanja su u redu", xferMin:"Najmanje {m} min između vlakova",
+tkLabel:"Karte",
+tkFull:"Obične karte",
+tkPass:"Interrail propusnica – samo rezervacije mjesta",
 };

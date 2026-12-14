@@ -131,4 +131,7 @@ iB12:"Appið er ókeypis og með opinn hugbúnað. Ef það verður vinsælt gæ
 iB13:"Tímatöflur: Transitous og gagnalindir þess. Kortagögn: OpenStreetMap. Stöðvar: Trainline (ODbL), TCDD, Georgian Railway og South Caucasus Railway. Borgaheiti: Wikidata. Gengi: Seðlabanki Evrópu og seðlabankar.",
 tixPickDep:"Tíminn fylgir ekki tenglinum. Taktu eftir brottförinni kl. {time} og veldu hana á lista félagsins.",
 xfer:"Lágmarkstími fyrir skipti", xferShort:"Stutt skipti eru í lagi", xferMin:"Minnst {m} mín. milli lesta",
+tkLabel:"Miðar",
+tkFull:"Venjulegir miðar",
+tkPass:"Interrail-passi – aðeins sætapantanir",
 };

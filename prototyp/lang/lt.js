@@ -131,4 +131,7 @@ iB12:"Programėlė nemokama ir atvirojo kodo. Jei ji taps populiari, jai gali pr
 iB13:"Tvarkaraščiai: Transitous ir jo duomenų šaltiniai. Žemėlapių duomenys: OpenStreetMap. Stotys: Trainline (ODbL), TCDD, Georgian Railway ir South Caucasus Railway. Miestų pavadinimai: Wikidata. Valiutų kursai: ECB ir centriniai bankai.",
 tixPickDep:"Laikas per nuorodą neperduodamas. Įsidėmėkite išvykimą {time} ir pasirinkite jį bendrovės sąraše.",
 xfer:"Mažiausias persėdimo laikas", xferShort:"Trumpi persėdimai tinka", xferMin:"Bent {m} min tarp traukinių",
+tkLabel:"Bilietai",
+tkFull:"Įprasti bilietai",
+tkPass:"Interrail bilietas – tik vietų rezervacijos",
 };

@@ -131,4 +131,7 @@ iB12:"Lietotne ir bezmaksas un ar atvērtu pirmkodu. Ja tā kļūs populāra, ta
 iB13:"Saraksti: Transitous un tā datu avoti. Kartes dati: OpenStreetMap. Stacijas: Trainline (ODbL), TCDD, Georgian Railway un South Caucasus Railway. Pilsētu nosaukumi: Wikidata. Valūtas kursi: ECB un centrālās bankas.",
 tixPickDep:"Laiks saitē netiek nodots. Pieraksti atiešanu plkst. {time} un izvēlies to uzņēmuma sarakstā.",
 xfer:"Minimālais pārsēšanās laiks", xferShort:"Īsas pārsēšanās der", xferMin:"Vismaz {m} min starp vilcieniem",
+tkLabel:"Biļetes",
+tkFull:"Parastās biļetes",
+tkPass:"Interrail caurlaide – tikai vietu rezervācijas",
 };

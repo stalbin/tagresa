@@ -131,4 +131,7 @@ iB12:"Aplikace je zdarma a má otevřený kód. Pokud se stane populární, mů�
 iB13:"Jízdní řády: Transitous a jeho zdroje dat. Mapová data: OpenStreetMap. Stanice: Trainline (ODbL), TCDD, Georgian Railway a South Caucasus Railway. Názvy měst: Wikidata. Směnné kurzy: ECB a centrální banky.",
 tixPickDep:"Odkaz čas nepředá. Poznamenejte si odjezd v {time} a vyberte ho v seznamu dopravce.",
 xfer:"Minimální čas na přestup", xferShort:"Krátké přestupy nevadí", xferMin:"Alespoň {m} min mezi vlaky",
+tkLabel:"Jízdenky",
+tkFull:"Běžné jízdenky",
+tkPass:"Interrail pas – jen místenky",
 };
