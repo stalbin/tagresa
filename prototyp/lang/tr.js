@@ -139,4 +139,5 @@ optTitle:"İsteğe bağlı koltuk rezervasyonu",
 optNote:"Zorunlu değil ama koltuk garantiler. bahn.de yalnızca rezervasyonu satar.",
 rw_pkp:"Giriş yapın, pass'inizi abonman olarak (Season tickets) ekleyin ve aramada seçin. EIP trenlerinde rezervasyon zorunludur.",
 rw_irBe:"Şirket kendi sitesinde pass rezervasyonu satmıyor. Interrail veya b-europe üzerinden ayırtın.",
+ferry:"Feribot", ferryTitle:"Yol üzerindeki feribotlar", ferryNote:"Feribot tarifeleri genellikle uygulamada yoktur. Kalkışları ve fiyatları denizcilik şirketinde görün. Liman istasyondan biraz uzakta olabilir.", ferryIr:"Birçok feribot şirketi Interrail pasıyla indirim yapar.", ferryIrLink:"Interrail avantajları", n_ferry:"Feribot bileti denizcilik şirketinden alınır. Liman istasyondan biraz uzakta olabilir.",
 };

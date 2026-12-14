@@ -139,4 +139,5 @@ optTitle:"Freiwillige Platzreservierung",
 optNote:"Nicht nötig, sichert aber einen Sitzplatz. bahn.de verkauft die Reservierung allein.",
 rw_pkp:"Melde dich an, füge den Pass als Zeitkarte (Season tickets) hinzu und wähle ihn bei der Suche. Auf EIP ist eine Reservierung Pflicht.",
 rw_irBe:"Das Unternehmen verkauft Reservierungen für Pässe nicht auf der eigenen Website. Über Interrail oder b-europe buchen.",
+ferry:"Fähre", ferryTitle:"Fähren auf dem Weg", ferryNote:"Die Fahrpläne der Fähren sind meist nicht in der App. Abfahrten und Preise finden Sie bei der Reederei. Der Hafen kann etwas entfernt vom Bahnhof liegen.", ferryIr:"Viele Reedereien geben mit einem Interrail-Pass Rabatt.", ferryIrLink:"Interrail-Vorteile", n_ferry:"Das Fährticket kaufen Sie bei der Reederei. Der Hafen kann etwas entfernt vom Bahnhof liegen.",
 };

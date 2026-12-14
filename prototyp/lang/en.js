@@ -139,4 +139,5 @@ optTitle:"Optional seat reservation",
 optNote:"Not required, but guarantees a seat. bahn.de sells the reservation on its own.",
 rw_pkp:"Log in, add your pass as a season ticket (Season tickets) and select it when you search. Seat reservation is required on EIP.",
 rw_irBe:"The company does not sell pass reservations on its own website. Book via Interrail or b-europe.",
+ferry:"Ferry", ferryTitle:"Ferries on the way", ferryNote:"Ferry timetables are usually not in the app. See departures and prices at the ferry company. The port may be some distance from the station.", ferryIr:"Many ferry companies give a discount with an Interrail pass.", ferryIrLink:"Interrail benefits", n_ferry:"Buy the ferry ticket from the ferry company. The port may be some distance from the station.",
 };

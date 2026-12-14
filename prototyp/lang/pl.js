@@ -139,4 +139,5 @@ optTitle:"Dobrowolna rezerwacja miejsca",
 optNote:"Nieobowiązkowa, ale gwarantuje miejsce siedzące. bahn.de sprzedaje samą rezerwację.",
 rw_pkp:"Zaloguj się, dodaj bilet Interrail jako bilet okresowy (Season tickets) i wybierz go podczas wyszukiwania. W EIP rezerwacja jest obowiązkowa.",
 rw_irBe:"Przewoźnik nie sprzedaje rezerwacji do biletów Interrail na własnej stronie. Rezerwuj przez Interrail lub b-europe.",
+ferry:"Prom", ferryTitle:"Promy po drodze", ferryNote:"Rozkładów promów zwykle nie ma w aplikacji. Odjazdy i ceny sprawdzisz u armatora. Port może być w pewnej odległości od dworca.", ferryIr:"Wielu armatorów daje zniżkę z biletem Interrail.", ferryIrLink:"Korzyści Interrail", n_ferry:"Bilet na prom kupuje się u armatora. Port może być w pewnej odległości od dworca.",
 };

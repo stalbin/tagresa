@@ -78,3 +78,22 @@ Länken öppnar bolagets sajt på användarens språk om sajten har det, annars 
 
 Oförändrat: Renfe (sajten stannade på spanska trots språkparameter), SNCF Connect och SŽ (spärrar automatiska besök), CFR och Ferotrafic (alltid engelska), National Rail och Irish Rail (engelska).
 Startsidorna (ÖBB, Trenitalia, Italo, SNCB, ČD, DSB, CP, Elron m.fl.) går till engelsk version om användarens språk inte är bolagets eget.
+
+## Färjor (14 december 2026)
+
+**Färjor i sökningen.** `FERRY` ingår nu i sökningen hos Transitous. Färjeben får ⛴️, räknas inte som nattåg och ingår inte i Interrail-passets resdagar.
+En resa med färja visas bara om den är högst 25 % längre än den snabbaste resan.
+I praktiken ger det färjor främst i Norge (Hurtigruten, Bodø–Lofoten). Viking Line Stockholm–Åbo finns hos Transitous men väljs inte i vanliga sökningar mellan stationer, troligen för att terminalerna saknar gångväg till stationerna.
+
+**Tips om färjelinjer.** En lista med 70 linjer och 28 rederier visas under resultaten när omvägen via hamnarna är högst 30 % längre än fågelvägen.
+Öhamnar (Rønne, Palma, Bastia, Olbia, Porto Torres) visas bara när resan börjar eller slutar nära ön.
+Rederiernas startsidor svarade vid kontrollen. TT-Line, Viking Line (utom .se) och Baleària stoppar automatiska besök, så där används bara startsidan.
+I pass-läget länkar rutan till Interrails förmåner (interrail.com/en/interrail-passes/deals).
+
+| Sökning | Linjer som visas |
+|---|---|
+| Stockholm–Berlin | Ystad–Świnoujście, Trelleborg–Świnoujście, Trelleborg–Rostock, Gedser–Rostock |
+| London–Amsterdam | Harwich–Hoek van Holland, Dover–Dunkerque, Dover–Calais |
+| Paris–London | Dieppe–Newhaven, Calais–Dover, Dunkerque–Dover |
+| Oslo–Kiel | Oslo–Frederikshavn, Oslo–Kiel, Langesund–Hirtshals, Göteborg–Kiel |
+| München–Wien | inga |

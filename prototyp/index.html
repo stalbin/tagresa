@@ -741,7 +741,10 @@ function renderResults(){
 // I webbläsaren räcker Referer. Den riktiga appen sätter User-Agent med appnamn, version och projektets kontakt.
 const TRANSITOUS = "https://api.transitous.org";
 const RAIL = ["HIGHSPEED_RAIL","LONG_DISTANCE","NIGHT_RAIL","REGIONAL_FAST_RAIL","REGIONAL_RAIL","RAIL"];
-const MODES = [...RAIL,"SUBURBAN","SUBWAY","TRAM"].join(",");   // tunnelbana och spårvagn bara för byten inom en stad
+const MODES = [...RAIL,"SUBURBAN","SUBWAY","TRAM","FERRY"].join(",");   // tunnelbana och spårvagn bara för byten inom en stad
+// Färjor (14 dec 2026): Transitous har färjor där rederiets tidtabell är öppna data, t.ex. Viking Line Stockholm–Åbo,
+// Åland och Norges kustfärjor (Hurtigruten, Bodø–Lofoten). De stora internationella linjerna saknas; de visas som tips (FERRIES nedan).
+const isFerry = l => l.mode==="FERRY";
 const LONG = ["HIGHSPEED_RAIL","LONG_DISTANCE","NIGHT_RAIL"];
 const tcache = new Map();
 let liveToken = 0;
@@ -963,11 +966,11 @@ function analyse(it, trimStart, trimEnd){
     const shortX = wait<15 && a.agencyName!==b.agencyName && !LOCAL.includes(a.mode) && !LOCAL.includes(b.mode);
     changes.push({at:b.from.name, wait, walk, nightWait, shortX, same:a.to.name===b.from.name});
   }
-  const nightTrain = legs.some(l=>l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19));
+  const nightTrain = legs.some(l=>!isFerry(l) && (l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19)));
   const nights = new Set(legs.map(l=>dayKey(l.startTime,l.from.tz))).size - 1;
   const minutes = (new Date(last.endTime)-new Date(first.startTime))/60000;
   const ops = [...new Set(legs.map(l=>l.agencyName).filter(Boolean))];
-  return {it, legs, first, last, changes, nightTrain, nights, minutes, ops,
+  return {it, legs, first, last, changes, nightTrain, nights, minutes, ops, ferry: legs.some(isFerry),
     stationNight: changes.some(c=>c.nightWait), shortX: changes.some(c=>c.shortX),
     key: legs.map(l=>l.tripId).join("|")};
 }
@@ -1005,8 +1008,10 @@ async function renderLiveResults(demo){
     // Glesa sträckor (t.ex. Kiruna–Narvik, ett tåg om dagen) ger samma tåg flera dagar i följd; visa bara valt datum om det finns avgångar då
     const sameDay = list.filter(a=>dayKey(a.first.startTime,a.first.from.tz)===state.date);
     if(sameDay.length) list = sameDay;
+    // Resor med färja visas bara om de inte är mycket längre än den snabbaste resan (Transitous föreslår ibland omvägar via Mariehamn).
+    { const fastest = Math.min(...list.map(a=>a.minutes)); list = list.filter(a=>!a.ferry || a.minutes<=fastest*1.25); }
     if(!list.length){
-      $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("noTrains")}</h3><p class="hint">${t("noTrainsTxt",{from:latinTxt(f.name), to:latinTxt(tt.name)})}</p></div>` + SRC;
+      $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("noTrains")}</h3><p class="hint">${t("noTrainsTxt",{from:latinTxt(f.name), to:latinTxt(tt.name)})}</p></div>` + ferryTipsHTML(state.from, state.to) + SRC;
       bindView(); return;
     }
     state.liveList = list;
@@ -1020,13 +1025,14 @@ async function renderLiveResults(demo){
           <span class="chip">${durTxt(a.minutes)}</span>
           <span class="chip">${a.changes.length ? t("changesN",{n:a.changes.length}) : t("direct")}</span>
           ${a.nightTrain?`<span class="chip night">🌙 ${t("nightTrain")}</span>`:''}
+          ${a.ferry?`<span class="chip">⛴️ ${t("ferry")}</span>`:''}
           ${a.stationNight?`<span class="chip warn">${t("stationNight")}</span>`:''}
           ${a.shortX?`<span class="chip warn">${t("shortX")}</span>`:''}
         </div>
         <div class="ops">${a.ops.join(" · ")}</div>
         ${state.irPass?`<div class="irline" data-ir="${i}">${irCardLine(a)}</div>`:''}
       </div>`;}).join("") +
-      `<p class="hint">${t("resultsHint")}</p>` + SRC;
+      ferryTipsHTML(state.from, state.to) + `<p class="hint">${t("resultsHint")}</p>` + SRC;
     bindView();
     document.querySelectorAll(".seeprice").forEach(l=>l.onclick=e=>{
       e.stopPropagation();
@@ -1250,6 +1256,110 @@ function sellerFor(p){
 const SITES = [[/SNCF/i,"https://www.sncf-connect.com/"],[/European Sleeper/i,"https://www.europeansleeper.eu/"],[/Österreichische|ÖBB/i,"https://www.oebb.at/"+L_EN("de","de/","en/")],
   [/Snälltåget/i,"https://www.snalltaget.se/"],[/Trenitalia/i,"https://www.trenitalia.com/"+L_EN("it","it","en")+".html"],[/Italo|NTV/i,"https://www.italotreno.com/"+L_EN("it","it","en")],[/NS International/i,"https://www.nsinternational.com/"],[/^NS$|Nederlandse Spoorwegen/i,"https://www.ns.nl/"+L_EN("nl","","en")],
   [/SNCB|NMBS/i,"https://www.belgiantrain.be/"+siteLang(["nl","fr","de"])],[/PKP|Intercity/i,"https://www.intercity.pl/"+L_EN("pl","pl/","en/")],[/České|ČD/i,"https://www.cd.cz/"+L_EN("cs","","en/")],[/^DSB/i,"https://www.dsb.dk/"+L_EN("da","","en/")],[/Renfe/i,"https://www.renfe.com/es/"+siteLang(["es","ca"])],[/Iryo/i,"https://iryo.eu/"+siteLang(["es"])],[/Ouigo/i,"https://www.ouigo.com/"+L_EN("fr","","en/")]];
+// ---------- Färjor ----------
+// Rederiernas sajter på användarens språk om sajten har det, annars engelska. Startsidorna svarade 14 dec 2026
+// (TT-Line, Viking Line och Baleària stoppar automatiska besök, så bara deras startsidor används).
+const FERRY_OPS = {
+  stena:    {name:"Stena Line", re:/Stena/i, url:()=>"https://www.stenaline."+({sv:"se",de:"de",pl:"pl",nl:"nl",da:"dk",nb:"no"}[LANG]||"co.uk")},
+  tt:       {name:"TT-Line", re:/TT-?Line/i, url:()=>"https://www.ttline.com/"},
+  dfds:     {name:"DFDS", re:/DFDS/i, url:()=>"https://www.dfds.com/"+({sv:"sv-se/passagerarfartyg",da:"da-dk/passagerfaerger",de:"de-de/passagierfaehren",nl:"nl-nl/overtochten-passagiers",fr:"fr-fr/ferries-passagers",lt:"lt-lt/keleiviniai-keltai",et:"et-ee/reisilaevad",pl:"pl-pl/promy-pasazerskie"}[LANG]||"en/passenger-ferries")},
+  tallink:  {name:"Tallink Silja", re:/Tallink|Silja/i, url:()=>"https://www.tallink.com/"+siteLang(["sv","fi","et","lv","de"])},
+  viking:   {name:"Viking Line", re:/Viking Line/i, url:()=>({sv:"https://www.vikingline.se/",fi:"https://www.vikingline.fi/",et:"https://www.vikingline.ee/"}[LANG]||"https://www.vikingline.com/")},
+  eckero:   {name:"Eckerö Line", re:/Eckerö Line/i, url:()=>"https://www.eckeroline."+({fi:"fi",et:"ee"}[LANG]||"com")},
+  finnlines:{name:"Finnlines", re:/Finnlines/i, url:()=>"https://www.finnlines.com/"+(["sv","de","fi"].includes(LANG)?LANG:"")},
+  wasa:     {name:"Wasaline", re:/Wasa ?line/i, url:()=>"https://www.wasaline.com/"+L_EN("fi","","en")},
+  polferries:{name:"Polferries", re:/Polferries/i, url:()=>"https://www.polferries."+L_EN("pl","pl","com")},
+  unity:    {name:"Unity Line", re:/Unity Line/i, url:()=>"https://www.unityline."+({pl:"pl",sv:"se"}[LANG]||"eu")},
+  color:    {name:"Color Line", re:/Color Line/i, url:()=>"https://www.colorline."+({nb:"no",de:"de",sv:"se",da:"dk"}[LANG]||"com")},
+  fjord:    {name:"Fjord Line", re:/Fjord Line/i, url:()=>"https://www.fjordline.com/"+(LANG==="nb"?"":siteLang(["sv","da","de"]))},
+  bornholm: {name:"Bornholmslinjen", re:/Bornholm/i, url:()=>"https://www.bornholmslinjen."+({da:"dk",sv:"se",de:"de"}[LANG]||"com")},
+  scandlines:{name:"Scandlines", re:/Scandlines/i, url:()=>"https://www.scandlines."+({de:"de",da:"dk",sv:"se"}[LANG]||"com")},
+  po:       {name:"P&O Ferries", re:/P&O/i, url:()=>"https://www.poferries.com/"+(["fr","nl","de"].includes(LANG)?LANG:"")},
+  irish:    {name:"Irish Ferries", re:/Irish Ferries/i, url:()=>"https://www.irishferries.com/"},
+  brittany: {name:"Brittany Ferries", re:/Brittany/i, url:()=>({fr:"https://www.brittany-ferries.fr/",en:"https://www.brittany-ferries.co.uk/"}[LANG]||"https://www.brittanyferries.com/")},
+  grimaldi: {name:"Grimaldi Lines", re:/Grimaldi/i, url:()=>"https://www.grimaldi-lines.com/"+L_EN("it","it/","en/")},
+  minoan:   {name:"Minoan Lines", re:/Minoan/i, url:()=>"https://www.minoan.gr/"},
+  superfast:{name:"Superfast Ferries", re:/Superfast/i, url:()=>"https://www.superfast.com/"},
+  anek:     {name:"ANEK Lines", re:/ANEK/i, url:()=>"https://www.anek.gr/"},
+  corsica:  {name:"Corsica Ferries", re:/Corsica Ferries/i, url:()=>"https://www.corsica-ferries."+({fr:"fr",it:"it",de:"de"}[LANG]||"co.uk")},
+  moby:     {name:"Moby", re:/Moby/i, url:()=>L_EN("it","https://www.moby.it/","https://www.mobylines.com/")},
+  tirrenia: {name:"Tirrenia", re:/Tirrenia/i, url:()=>"https://www.tirrenia.it/"},
+  gnv:      {name:"GNV", re:/\bGNV\b|Grandi Navi/i, url:()=>"https://www.gnv.it/"+L_EN("it","it","en")},
+  balearia: {name:"Baleària", re:/Bale[aà]ria/i, url:()=>"https://www.balearia.com/"},
+  trasmed:  {name:"Trasmed", re:/Trasmed/i, url:()=>"https://www.trasmed.com/"},
+  jadrolinija:{name:"Jadrolinija", re:/Jadrolinija/i, url:()=>"https://www.jadrolinija.hr/"+L_EN("hr","","en")},
+};
+// Hamnar [lat, lon] (ungefärliga lägen för terminalerna).
+const PORTS = {Trelleborg:[55.371,13.156], Rostock:[54.152,12.100], "Travemünde":[53.948,10.858], "Świnoujście":[53.905,14.262], Ystad:[55.426,13.826],
+  "Rønne":[55.098,14.693], "Malmö":[55.630,12.990], "Göteborg":[57.700,11.930], Kiel:[54.315,10.137], Frederikshavn:[57.440,10.546], Karlskrona:[56.110,15.660],
+  Gdynia:[54.530,18.530], "Nynäshamn":[58.900,17.950], "Gdańsk":[54.390,18.670], Ventspils:[57.400,21.550], Karlshamn:[56.160,14.850], "Klaipėda":[55.700,21.130],
+  "Kapellskär":[59.720,19.070], Paldiski:[59.350,24.050], Naantali:[60.470,22.020], Stockholm:[59.320,18.090], Helsinki:[60.160,24.960], Turku:[60.435,22.220],
+  Tallinn:[59.445,24.770], "Rīga":[56.970,24.100], "Umeå":[63.690,20.350], Vaasa:[63.080,21.570], Oslo:[59.900,10.740], "København":[55.700,12.600],
+  Kristiansand:[58.140,8.000], Hirtshals:[57.590,9.960], Bergen:[60.390,5.320], Stavanger:[58.970,5.730], Langesund:[59.000,9.750], Sandefjord:[59.130,10.230],
+  "Strömstad":[58.940,11.170], Gedser:[54.570,11.930], "Rødby":[54.650,11.350], Puttgarden:[54.500,11.230],
+  Dover:[51.120,1.330], Calais:[50.970,1.870], Dunkerque:[51.020,2.200], Newhaven:[50.790,0.060], Dieppe:[49.930,1.080], Portsmouth:[50.810,-1.090],
+  Caen:[49.280,-0.250], "Saint-Malo":[48.640,-2.020], "Le Havre":[49.480,0.110], Plymouth:[50.360,-4.160], Roscoff:[48.720,-3.970], Santander:[43.460,-3.800],
+  Bilbao:[43.330,-3.030], Harwich:[51.950,1.260], "Hoek van Holland":[51.980,4.130], Hull:[53.740,-0.280], Rotterdam:[51.950,4.150], Newcastle:[55.000,-1.450],
+  Amsterdam:[52.460,4.600], Holyhead:[53.310,-4.630], Dublin:[53.350,-6.200], Liverpool:[53.400,-3.010], Belfast:[54.620,-5.900], Cairnryan:[54.970,-5.020],
+  Larne:[54.850,-5.800], Fishguard:[52.010,-4.980], Rosslare:[52.250,-6.340], Pembroke:[51.690,-4.950], Cherbourg:[49.650,-1.620],
+  Barcelona:[41.370,2.180], Palma:[39.560,2.630], "València":[39.450,-0.320], Civitavecchia:[42.090,11.790], "Porto Torres":[40.840,8.400], Genova:[44.410,8.900],
+  Livorno:[43.550,10.300], Bastia:[42.700,9.450], Nice:[43.700,7.290], Olbia:[40.920,9.520], Napoli:[40.840,14.260], Palermo:[38.130,13.370],
+  Ancona:[43.620,13.500], Bari:[41.130,16.860], Brindisi:[40.640,17.940], Igoumenitsa:[39.500,20.260], Patras:[38.240,21.720], Split:[43.500,16.440], Dubrovnik:[42.660,18.080]};
+// Viktiga färjelinjer i Europa [hamn, hamn, rederier] (rederiernas egna linjekartor, 2026).
+const FERRIES = [
+  ["Trelleborg","Rostock",["stena","tt"]], ["Trelleborg","Travemünde",["tt"]], ["Trelleborg","Świnoujście",["tt","unity"]], ["Ystad","Świnoujście",["polferries","unity"]],
+  ["Ystad","Rønne",["bornholm"]], ["Malmö","Travemünde",["finnlines"]], ["Göteborg","Kiel",["stena"]], ["Göteborg","Frederikshavn",["stena"]],
+  ["Karlskrona","Gdynia",["stena"]], ["Nynäshamn","Gdańsk",["polferries"]], ["Nynäshamn","Ventspils",["stena"]], ["Karlshamn","Klaipėda",["dfds"]], ["Kiel","Klaipėda",["dfds"]],
+  ["Kapellskär","Paldiski",["dfds"]], ["Kapellskär","Naantali",["finnlines"]], ["Stockholm","Helsinki",["viking","tallink"]], ["Stockholm","Turku",["viking","tallink"]],
+  ["Stockholm","Tallinn",["tallink"]], ["Stockholm","Rīga",["tallink"]], ["Helsinki","Tallinn",["tallink","viking","eckero"]], ["Helsinki","Travemünde",["finnlines"]],
+  ["Umeå","Vaasa",["wasa"]], ["Oslo","Kiel",["color"]], ["Oslo","København",["dfds"]], ["Oslo","Frederikshavn",["stena"]], ["Kristiansand","Hirtshals",["color","fjord"]],
+  ["Bergen","Hirtshals",["fjord"]], ["Stavanger","Hirtshals",["fjord"]], ["Langesund","Hirtshals",["fjord"]], ["Sandefjord","Strömstad",["color","fjord"]],
+  ["Rostock","Gedser",["scandlines"]], ["Puttgarden","Rødby",["scandlines"]],
+  ["Dover","Calais",["po","dfds","irish"]], ["Dover","Dunkerque",["dfds"]], ["Newhaven","Dieppe",["dfds"]], ["Portsmouth","Caen",["brittany"]], ["Portsmouth","Saint-Malo",["brittany"]],
+  ["Portsmouth","Le Havre",["brittany"]], ["Plymouth","Roscoff",["brittany"]], ["Portsmouth","Santander",["brittany"]], ["Portsmouth","Bilbao",["brittany"]],
+  ["Harwich","Hoek van Holland",["stena"]], ["Hull","Rotterdam",["po"]], ["Newcastle","Amsterdam",["dfds"]],
+  ["Holyhead","Dublin",["stena","irish"]], ["Liverpool","Belfast",["stena"]], ["Liverpool","Dublin",["po"]], ["Cairnryan","Belfast",["stena"]], ["Cairnryan","Larne",["po"]],
+  ["Fishguard","Rosslare",["stena"]], ["Pembroke","Rosslare",["irish"]], ["Rosslare","Cherbourg",["stena","brittany"]], ["Dublin","Cherbourg",["irish"]],
+  ["Barcelona","Palma",["balearia","trasmed"]], ["València","Palma",["balearia","trasmed"]], ["Barcelona","Civitavecchia",["grimaldi"]], ["Barcelona","Porto Torres",["grimaldi"]],
+  ["Civitavecchia","Olbia",["tirrenia","moby","gnv"]], ["Livorno","Bastia",["corsica","moby"]], ["Livorno","Olbia",["moby"]], ["Nice","Bastia",["corsica"]],
+  ["Napoli","Palermo",["gnv","tirrenia"]], ["Genova","Palermo",["gnv"]],
+  ["Ancona","Patras",["minoan","superfast","anek"]], ["Ancona","Igoumenitsa",["minoan","superfast","anek"]], ["Bari","Patras",["superfast"]], ["Bari","Igoumenitsa",["superfast"]],
+  ["Brindisi","Igoumenitsa",["grimaldi"]], ["Ancona","Split",["jadrolinija"]], ["Bari","Dubrovnik",["jadrolinija"]],
+];
+// Öar utan tåg vidare (Bornholm, Mallorca, Korsika, Sardinien): linjen visas bara om resan börjar eller slutar nära ön.
+const ISLAND_PORTS = ["Rønne","Palma","Bastia","Olbia","Porto Torres"];
+// Färjelinjer som passar resan: omvägen via hamnarna är högst 30 % längre än fågelvägen mellan start och mål.
+function ferryTips(a, b){
+  if(!a || !b || a.lat==null || b.lat==null) return [];
+  const direct = km(a.lat,a.lon,b.lat,b.lon);
+  if(direct < 100) return [];
+  const out = [];
+  FERRIES.forEach(([x,y,ops])=>{
+    for(const [p,q] of [[x,y],[y,x]]){
+      const P=PORTS[p], Q=PORTS[q], sea=km(P[0],P[1],Q[0],Q[1]);
+      const via = km(a.lat,a.lon,P[0],P[1]) + sea + km(Q[0],Q[1],b.lat,b.lon);
+      const islandOk = (!ISLAND_PORTS.includes(p) || km(a.lat,a.lon,P[0],P[1])<80) && (!ISLAND_PORTS.includes(q) || km(Q[0],Q[1],b.lat,b.lon)<80);
+      if(sea>=20 && islandOk && via <= direct*1.3) out.push({from:p, to:q, ops, r:via/direct});
+    }
+  });
+  return out.sort((u,v)=>u.r-v.r).slice(0,4);
+}
+function ferryTipsHTML(a, b){
+  const tips = ferryTips(a, b);
+  if(!tips.length) return "";
+  return `<div class="card" style="cursor:default"><h3>⛴️ ${t("ferryTitle")}</h3><p class="hint" style="margin-top:4px">${t("ferryNote")}</p>
+    ${tips.map(f=>`<div style="margin:10px 0"><div style="font-size:14px"><strong>${f.from} → ${f.to}</strong></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${f.ops.map(k=>`<a class="btn secondary" style="flex:1;min-width:120px;text-align:center;text-decoration:none" href="${FERRY_OPS[k].url()}" target="_blank" rel="noopener">${FERRY_OPS[k].name} ›</a>`).join("")}</div></div>`).join("")}
+    ${state.irPass?`<p class="hint">${t("ferryIr")} <a href="${IR_DEALS_URL}" target="_blank" rel="noopener" style="color:var(--accent)">${t("ferryIrLink")} ›</a></p>`:""}</div>`;
+}
+const IR_DEALS_URL = "https://www.interrail.com/en/interrail-passes/deals";
+// Färja i en riktig resa (Transitous): rederiets sajt om vi känner igen det, annars adressen i tidtabellsdata.
+function ferrySeller(p){
+  const o = Object.values(FERRY_OPS).find(o=>o.re.test(p.op));
+  const url = o ? o.url() : (p.agencyUrl || null);
+  return {seller: o ? o.name : latinTxt(p.op, p.from), url, note: t("n_ferry")};
+}
+
 // Delar upp resan i biljettdelar: tåg i följd hos samma bolag blir en del.
 // Lokaltrafik (RER, tunnelbana, spårvagn, pendeltåg) har fasta priser och köps på plats, så den får en informationsrad i stället för prissökning.
 function localInfo(p){
@@ -1268,6 +1378,7 @@ function localInfo(p){
 const TIME_OK = new RegExp("^(DB \\(bahn\\.de\\)|"+SBB_NAME.replace(/[/]/g,"\\/")+"|NS|DSB via Rejseplanen|PKP Intercity|IDOS|ZSSK via cp\\.sk|National Rail|Vy|Irish Rail|Hellenic Train|South Caucasus Railway)$");
 const DB_ZONE = ["DE","AT","CH","NL","BE","LU","FR","DK","SE","PL","CZ","GB"];
 function dbCoverable(p){
+  if(p.ferry) return false;
   const [a,b] = [p.sf.c, p.st.c];
   if(!a || !b || !DB_ZONE.includes(a) || !DB_ZONE.includes(b)) return false;
   if(a==="DE" || b==="DE" || /eurostar/i.test(p.op)) return true;
@@ -1281,8 +1392,9 @@ function priceParts(a){
     const local=isLocalLeg(l), last=parts[parts.length-1];
     const line = [l.mode==="SUBWAY"?t("metro"):l.mode==="TRAM"?t("tram"):"", l.routeShortName||l.displayName||""].join(" ").trim();
     const hs = l.mode==="HIGHSPEED_RAIL" || /^(FR|FA|FB|Frecci)/i.test(l.routeShortName||l.displayName||"");
-    if(last && last.op===op && last.local===local){ last.to=l.to; last.lines.push(line); last.allHs = last.allHs && hs; return; }
-    parts.push({op, from:l.from, to:l.to, start:l.startTime, t:localDT(l.startTime,l.from.tz), local, lines:[line], agencyUrl:l.agencyUrl, allHs:hs});
+    const ferry = isFerry(l);
+    if(last && last.op===op && last.local===local && !!last.ferry===ferry){ last.to=l.to; last.lines.push(line); last.allHs = last.allHs && hs; return; }
+    parts.push({op, from:l.from, to:l.to, start:l.startTime, t:localDT(l.startTime,l.from.tz), local, lines:[line], agencyUrl:l.agencyUrl, allHs:hs, ferry});
   });
   parts.forEach(p=>{ if(!p.local){ p.sf=stationAt(p.from); p.st=stationAt(p.to); } });
   // Inom Storbritannien gäller en biljett hela resan oavsett bolag, så följande brittiska tågdelar blir ett köp hos National Rail.
@@ -1292,7 +1404,7 @@ function priceParts(a){
     if(isGB(a) && isGB(b)){ a.to=b.to; a.st=b.st; a.op=a.op===b.op?a.op:`${a.op} + ${b.op}`; a.lines.push(...b.lines); a.allHs=a.allHs&&b.allHs; parts.splice(k,1); }
   }
   // Delar som rör Liechtenstein och säljs av SBB slås ihop med intilliggande SBB-delar till ett köp (t.ex. Schaan-Vaduz–Buchs–Zürich).
-  const sbbSeller = p => !p.local && (sellerFor(p)||{}).seller===SBB_NAME;
+  const sbbSeller = p => !p.local && !p.ferry && (sellerFor(p)||{}).seller===SBB_NAME;
   for(let k=parts.length-1; k>0; k--){
     const a=parts[k-1], b=parts[k];
     if([a.sf,a.st,b.sf,b.st].some(x=>x&&x.c==="LI") && sbbSeller(a) && sbbSeller(b)){
@@ -1301,7 +1413,7 @@ function priceParts(a){
     }
   }
   const single = p => {
-    const s=sellerFor(p);
+    const s = p.ferry ? ferrySeller(p) : sellerFor(p);
     const out={op:p.op, from:p.from.name, to:p.to.name, c:p.sf&&p.sf.c, dep:hm(p.start,p.from.tz)};
     const done = r => ({...r, noTime: !!r.url && !TIME_OK.test(r.seller||"")});   // tiden följer inte med länken: be resenären notera avgången   // avgångstid: bolagens sidor tar bara datum, så tiden visas vid köpknappen
     if(s && (s.url || (s.url===null && s.note))) return done({...out, ...s});   // url:null + note = medvetet ingen länk (t.ex. CFM)
@@ -1342,7 +1454,7 @@ const isNight = l => l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.st
 const shortName = n => n.replace(/\s+(Centralstation|Centraal|Central|stasjon|Hauptbahnhof|Hbf|C)$/i,"").replace(/^Estación de tren\s+/i,"").trim();
 function liveInterrail(a){
   if(a._ir) return a._ir;
-  const legs = a.legs.filter(l=>!isLocalLeg(l));
+  const legs = a.legs.filter(l=>!isLocalLeg(l) && !isFerry(l));   // färjor ingår inte i passet (många rederier ger rabatt)
   // Interrail: ett nattåg som avgår efter 19:00 räknas bara på ankomstdagen; övriga tåg räknas på avgångsdagen.
   const days = new Set(legs.map(l=> isNight(l) && hourIn(l.startTime,l.from.tz)>=19 ? dayKey(l.endTime,l.to.tz) : dayKey(l.startTime,l.from.tz)));
   const res = [];
@@ -1540,9 +1652,9 @@ function renderLiveDetail(){
       const note = c.nightWait ? ` · ${t("nightWait")}` : c.shortX ? ` · ${t("shortXNote")}` : '';
       html += `<div class="stop ${cls}">${where} · ${durTxt(c.wait)}${note}</div>`;
     }
-    const night = l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19);
+    const night = !isFerry(l) && (l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19));
     const train = [l.displayName||l.routeShortName||l.tripShortName, latinTxt(l.agencyName, l.from)].filter(Boolean).join(" · ");
-    html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div></div>`;
+    html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':isFerry(l)?'⛴️ ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div></div>`;
   });
   html += `</div>`;
   const parts = priceParts(a);

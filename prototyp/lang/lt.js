@@ -139,4 +139,5 @@ optTitle:"Neprivaloma vietos rezervacija",
 optNote:"Neprivaloma, bet užtikrina sėdimą vietą. bahn.de parduoda vien rezervaciją.",
 rw_pkp:"Prisijunkite, pridėkite bilietą kaip abonementą (Season tickets) ir pasirinkite jį ieškodami. EIP traukiniuose vietos rezervacija privaloma.",
 rw_irBe:"Bendrovė savo svetainėje neparduoda vietų rezervacijų bilieto turėtojams. Užsakykite per Interrail arba b-europe.",
+ferry:"Keltas", ferryTitle:"Keltai pakeliui", ferryNote:"Keltų tvarkaraščių programėlėje dažniausiai nėra. Išvykimus ir kainas rasite vežėjo svetainėje. Uostas gali būti toliau nuo stoties.", ferryIr:"Daug keltų bendrovių su Interrail bilietu suteikia nuolaidą.", ferryIrLink:"Interrail privalumai", n_ferry:"Kelto bilietą perkate iš keltų bendrovės. Uostas gali būti toliau nuo stoties.",
 };

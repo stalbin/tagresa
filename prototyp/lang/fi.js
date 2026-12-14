@@ -139,4 +139,5 @@ optTitle:"Vapaaehtoinen paikkavaraus",
 optNote:"Ei pakollinen, mutta takaa istumapaikan. bahn.de myy pelkän paikkavarauksen.",
 rw_pkp:"Kirjaudu sisään, lisää passi kausilipuksi (Season tickets) ja valitse se haussa. EIP-junissa paikkavaraus on pakollinen.",
 rw_irBe:"Yhtiö ei myy passin paikkavarauksia omalla sivustollaan. Varaa Interrailin tai b-europen kautta.",
+ferry:"Lautta", ferryTitle:"Laivat matkan varrella", ferryNote:"Laivojen aikatauluja ei yleensä ole sovelluksessa. Katso lähdöt ja hinnat varustamolta. Satama voi olla jonkin matkan päässä asemalta.", ferryIr:"Monet varustamot antavat alennusta Interrail-passilla.", ferryIrLink:"Interrailin edut", n_ferry:"Laivalippu ostetaan varustamolta. Satama voi olla jonkin matkan päässä asemalta.",
 };

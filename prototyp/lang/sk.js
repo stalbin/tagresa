@@ -139,4 +139,5 @@ optTitle:"Nepovinná miestenka",
 optNote:"Nie je povinná, ale zaručí miesto na sedenie. bahn.de predáva samotnú miestenku.",
 rw_pkp:"Prihláste sa, pridajte pas ako časový lístok (Season tickets) a vyberte ho pri hľadaní. V EIP je miestenka povinná.",
 rw_irBe:"Spoločnosť na svojom webe nepredáva miestenky k pasom. Rezervujte cez Interrail alebo b-europe.",
+ferry:"Trajekt", ferryTitle:"Trajekty na ceste", ferryNote:"Cestovné poriadky trajektov v aplikácii väčšinou nie sú. Odchody a ceny nájdete u dopravcu. Prístav môže byť kúsok od stanice.", ferryIr:"Mnohé trajektové spoločnosti dávajú s pasom Interrail zľavu.", ferryIrLink:"Výhody Interrailu", n_ferry:"Lístok na trajekt kúpite u dopravcu. Prístav môže byť kúsok od stanice.",
 };

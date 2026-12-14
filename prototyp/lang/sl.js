@@ -139,4 +139,5 @@ optTitle:"Neobvezna rezervacija sedeža",
 optNote:"Ni obvezna, a zagotavlja sedež. bahn.de prodaja samo rezervacijo.",
 rw_pkp:"Prijavite se, dodajte vozovnico kot terminsko (Season tickets) in jo izberite pri iskanju. Na vlakih EIP je rezervacija obvezna.",
 rw_irBe:"Podjetje na svoji spletni strani ne prodaja rezervacij za vozovnice. Rezervirajte prek Interraila ali b-europe.",
+ferry:"Trajekt", ferryTitle:"Trajekti na poti", ferryNote:"Voznih redov trajektov v aplikaciji običajno ni. Odhode in cene poiščite pri ladjarju. Pristanišče je lahko nekoliko oddaljeno od postaje.", ferryIr:"Številni ladjarji dajejo popust z vozovnico Interrail.", ferryIrLink:"Ugodnosti Interrail", n_ferry:"Vozovnico za trajekt kupite pri ladjarju. Pristanišče je lahko nekoliko oddaljeno od postaje.",
 };

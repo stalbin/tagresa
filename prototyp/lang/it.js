@@ -139,4 +139,5 @@ optTitle:"Prenotazione del posto facoltativa",
 optNote:"Non obbligatoria, ma garantisce un posto. bahn.de vende la sola prenotazione.",
 rw_pkp:"Accedi, aggiungi il pass come abbonamento (Season tickets) e selezionalo nella ricerca. Sugli EIP la prenotazione è obbligatoria.",
 rw_irBe:"La compagnia non vende prenotazioni per pass sul proprio sito. Prenota tramite Interrail o b-europe.",
+ferry:"Traghetto", ferryTitle:"Traghetti lungo il percorso", ferryNote:"Gli orari dei traghetti di solito non sono nell’app. Vedi partenze e prezzi presso la compagnia. Il porto può essere un po’ lontano dalla stazione.", ferryIr:"Molte compagnie di navigazione offrono uno sconto con il pass Interrail.", ferryIrLink:"Vantaggi Interrail", n_ferry:"Il biglietto del traghetto si compra presso la compagnia. Il porto può essere un po’ lontano dalla stazione.",
 };

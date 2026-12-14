@@ -139,4 +139,5 @@ optTitle:"Reserva de seient opcional",
 optNote:"No és obligatòria, però garanteix un seient. bahn.de ven només la reserva.",
 rw_pkp:"Inicia la sessió, afegeix el passi com a abonament (Season tickets) i tria'l en cercar. Als EIP la reserva és obligatòria.",
 rw_irBe:"La companyia no ven reserves per a passis al seu propi web. Reserva a través d'Interrail o b-europe.",
+ferry:"Ferri", ferryTitle:"Ferris pel camí", ferryNote:"Els horaris dels ferris no solen ser a l’app. Consulta sortides i preus a la naviliera. El port pot ser una mica lluny de l’estació.", ferryIr:"Moltes navilieres fan descompte amb el passi Interrail.", ferryIrLink:"Avantatges d’Interrail", n_ferry:"El bitllet de ferri es compra a la naviliera. El port pot ser una mica lluny de l’estació.",
 };

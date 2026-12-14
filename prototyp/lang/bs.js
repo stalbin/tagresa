@@ -139,4 +139,5 @@ optTitle:"Neobavezna rezervacija mjesta",
 optNote:"Nije obavezna, ali garantuje sjedište. bahn.de prodaje samo rezervaciju.",
 rw_pkp:"Prijavite se, dodajte propusnicu kao pretplatnu kartu (Season tickets) i odaberite je pri pretrazi. U EIP vozovima rezervacija je obavezna.",
 rw_irBe:"Kompanija na svojoj stranici ne prodaje rezervacije za propusnice. Rezervišite preko Interraila ili b-europe.",
+ferry:"Trajekt", ferryTitle:"Trajekti na putu", ferryNote:"Redovi plovidbe trajekata uglavnom nisu u aplikaciji. Polaske i cijene potražite kod brodara. Luka može biti malo udaljena od stanice.", ferryIr:"Mnogi brodari daju popust uz Interrail propusnicu.", ferryIrLink:"Pogodnosti Interraila", n_ferry:"Kartu za trajekt kupujete kod brodara. Luka može biti malo udaljena od stanice.",
 };

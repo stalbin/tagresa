@@ -139,4 +139,5 @@ optTitle:"Reserva de lugar opcional",
 optNote:"Não é obrigatória, mas garante um lugar. A bahn.de vende só a reserva.",
 rw_pkp:"Inicie sessão, adicione o passe como passe periódico (Season tickets) e escolha-o na pesquisa. A reserva é obrigatória nos EIP.",
 rw_irBe:"A empresa não vende reservas para passes no seu próprio site. Reserve através da Interrail ou da b-europe.",
+ferry:"Ferry", ferryTitle:"Ferries no caminho", ferryNote:"Os horários dos ferries normalmente não estão na app. Consulte partidas e preços na companhia. O porto pode ficar a alguma distância da estação.", ferryIr:"Muitas companhias de ferry dão desconto com o passe Interrail.", ferryIrLink:"Vantagens Interrail", n_ferry:"O bilhete de ferry compra-se à companhia. O porto pode ficar a alguma distância da estação.",
 };
