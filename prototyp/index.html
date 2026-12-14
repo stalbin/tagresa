@@ -1338,12 +1338,15 @@ function ferryTips(a, b){
   if(direct < 10) return [];   // även korta överfarter som Calais–Dover (ca 40 km)
   const out = [];
   FERRIES.forEach(([x,y,ops])=>{
+    // Bara den riktning som passar resan bäst (annars kan korta linjer som Puttgarden–Rødby visas åt båda hållen).
+    let best = null;
     for(const [p,q] of [[x,y],[y,x]]){
       const P=PORTS[p], Q=PORTS[q], sea=km(P[0],P[1],Q[0],Q[1]);
       const via = km(a.lat,a.lon,P[0],P[1]) + sea + km(Q[0],Q[1],b.lat,b.lon);
       const islandOk = (!ISLAND_PORTS.includes(p) || km(a.lat,a.lon,P[0],P[1])<80) && (!ISLAND_PORTS.includes(q) || km(Q[0],Q[1],b.lat,b.lon)<80);
-      if(sea>=10 && islandOk && via <= direct*1.3) out.push({from:p, to:q, ops, r:via/direct});
+      if(sea>=10 && islandOk && via <= direct*1.3 && (!best || via/direct < best.r)) best = {from:p, to:q, ops, r:via/direct};
     }
+    if(best) out.push(best);
   });
   return out.sort((u,v)=>u.r-v.r).slice(0,4);
 }
