@@ -1342,7 +1342,7 @@ function ferryTips(a, b){
       const P=PORTS[p], Q=PORTS[q], sea=km(P[0],P[1],Q[0],Q[1]);
       const via = km(a.lat,a.lon,P[0],P[1]) + sea + km(Q[0],Q[1],b.lat,b.lon);
       const islandOk = (!ISLAND_PORTS.includes(p) || km(a.lat,a.lon,P[0],P[1])<80) && (!ISLAND_PORTS.includes(q) || km(Q[0],Q[1],b.lat,b.lon)<80);
-      if(sea>=20 && islandOk && via <= direct*1.3) out.push({from:p, to:q, ops, r:via/direct});
+      if(sea>=10 && islandOk && via <= direct*1.3) out.push({from:p, to:q, ops, r:via/direct});
     }
   });
   return out.sort((u,v)=>u.r-v.r).slice(0,4);
