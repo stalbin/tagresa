@@ -6,6 +6,9 @@ Ferð um mörg lönd krefst oft margra miða frá ólíkum lestarfélögum. Þa�
 • Appið sýnir hvaða miða þú þarft og tengir á eigin vef hvers lestarfélags. Þar sem hægt er eru leið og dagsetning þegar útfyllt.
 • Sláðu inn verðin sem þú sérð og appið leggur saman alla ferðina í þínum gjaldmiðli.
 • Berðu saman við Interrail-passa fyrir sömu farþega og farrými.
+• Áttu nú þegar Interrail-passa? Sjáðu hvaða sætisbókanir ferðin þarf og hvar þær eru bókaðar.
+• Sjáðu ferjuleiðir sem henta ferðinni og ferðir um fagrar leiðir eins og Bergensbanen.
+• Er lest uppbókuð? Sjáðu aðrar lestir á sama kafla sama dag eða leitaðu aftur án hennar.
 
 Appið er ókeypis, án auglýsinga og þarf engan aðgang. Það tekur enga þóknun og safnar engum persónuupplýsingum. Tímatöflurnar koma frá opna verkefninu Transitous.
 

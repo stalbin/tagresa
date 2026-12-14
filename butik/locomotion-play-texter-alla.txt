@@ -15,6 +15,9 @@ En resa genom flera länder kräver ofta flera biljetter från olika tågbolag. 
 • Appen visar vilka biljetter du behöver och länkar till varje tågbolags egen sida. Där det går är sträcka och datum redan ifyllda.
 • Skriv in priserna du ser, så räknar appen ihop hela resan i din valuta.
 • Jämför med ett Interrailpass för samma resenärer och klass.
+• Har du redan ett Interrailpass? Se vilka platsbiljetter resan kräver och var de bokas.
+• Se färjelinjer som passar resan och resor längs vackra sträckor som Bergensbanen.
+• Är ett tåg fullbokat? Se andra tåg på samma sträcka samma dag, eller sök om resan utan det.
 
 Appen är gratis, har ingen reklam och kräver inget konto. Den tar ingen provision och samlar inte in några personuppgifter. Tidtabellerna kommer från det öppna projektet Transitous.
 
@@ -40,6 +43,9 @@ A journey through several countries often needs several tickets from different r
 • The app shows which tickets you need and links to each rail company's own website. Where possible, the route and date are already filled in.
 • Enter the prices you see and the app adds up the whole journey in your currency.
 • Compare with an Interrail Pass for the same travellers and class.
+• Already have an Interrail Pass? See which seat reservations the journey needs and where to book them.
+• See ferry routes that suit the journey and journeys along scenic routes such as the Bergen Line.
+• Is a train fully booked? See other trains on the same section that day, or search again without it.
 
 The app is free, has no ads and needs no account. It takes no commission and collects no personal data. Timetables come from the open project Transitous.
 
@@ -65,6 +71,9 @@ A journey through several countries often needs several tickets from different r
 • The app shows which tickets you need and links to each rail company's own website. Where possible, the route and date are already filled in.
 • Enter the prices you see and the app adds up the whole journey in your currency.
 • Compare with an Interrail Pass for the same travellers and class.
+• Already have an Interrail Pass? See which seat reservations the journey needs and where to book them.
+• See ferry routes that suit the journey and journeys along scenic routes such as the Bergen Line.
+• Is a train fully booked? See other trains on the same section that day, or search again without it.
 
 The app is free, has no ads and needs no account. It takes no commission and collects no personal data. Timetables come from the open project Transitous.
 
@@ -90,6 +99,9 @@ En rejse gennem flere lande kræver ofte flere billetter fra forskellige togsels
 • Appen viser, hvilke billetter du skal bruge, og linker til hvert togselskabs egen side. Hvor det er muligt, er strækning og dato allerede udfyldt.
 • Skriv de priser, du ser, så lægger appen hele rejsen sammen i din valuta.
 • Sammenlign med et Interrail-pas for de samme rejsende og klasse.
+• Har du allerede et Interrail-pas? Se hvilke pladsbilletter rejsen kræver, og hvor de bookes.
+• Se færgeruter, der passer til rejsen, og rejser ad smukke strækninger som Bergensbanen.
+• Er et tog udsolgt? Se andre tog på samme strækning samme dag, eller søg igen uden det.
 
 Appen er gratis, har ingen reklamer og kræver ingen konto. Den tager ingen provision og indsamler ingen personoplysninger. Køreplanerne kommer fra det åbne projekt Transitous.
 
@@ -115,6 +127,9 @@ En reise gjennom flere land krever ofte flere billetter fra ulike togselskaper. 
 • Appen viser hvilke billetter du trenger, og lenker til hvert togselskaps egen side. Der det er mulig, er strekning og dato allerede fylt ut.
 • Skriv inn prisene du ser, så legger appen sammen hele reisen i din valuta.
 • Sammenlign med et Interrail-pass for de samme reisende og klassen.
+• Har du allerede et Interrail-pass? Se hvilke plassbilletter reisen krever og hvor de bestilles.
+• Se ferjeruter som passer reisen, og reiser langs vakre strekninger som Bergensbanen.
+• Er et tog fullbooket? Se andre tog på samme strekning samme dag, eller søk på nytt uten det.
 
 Appen er gratis, har ingen reklame og krever ingen konto. Den tar ingen provisjon og samler ikke inn personopplysninger. Rutetidene kommer fra det åpne prosjektet Transitous.
 
@@ -140,6 +155,9 @@ Ferð um mörg lönd krefst oft margra miða frá ólíkum lestarfélögum. Þa�
 • Appið sýnir hvaða miða þú þarft og tengir á eigin vef hvers lestarfélags. Þar sem hægt er eru leið og dagsetning þegar útfyllt.
 • Sláðu inn verðin sem þú sérð og appið leggur saman alla ferðina í þínum gjaldmiðli.
 • Berðu saman við Interrail-passa fyrir sömu farþega og farrými.
+• Áttu nú þegar Interrail-passa? Sjáðu hvaða sætisbókanir ferðin þarf og hvar þær eru bókaðar.
+• Sjáðu ferjuleiðir sem henta ferðinni og ferðir um fagrar leiðir eins og Bergensbanen.
+• Er lest uppbókuð? Sjáðu aðrar lestir á sama kafla sama dag eða leitaðu aftur án hennar.
 
 Appið er ókeypis, án auglýsinga og þarf engan aðgang. Það tekur enga þóknun og safnar engum persónuupplýsingum. Tímatöflurnar koma frá opna verkefninu Transitous.
 
@@ -165,6 +183,9 @@ Usean maan halki kulkeva matka vaatii usein useita lippuja eri rautatieyhtiöilt
 • Sovellus näyttää, mitä lippuja tarvitset, ja linkittää kunkin rautatieyhtiön omalle sivulle. Mahdollisuuksien mukaan reitti ja päivä on jo täytetty.
 • Kirjoita näkemäsi hinnat, niin sovellus laskee koko matkan hinnan omassa valuutassasi.
 • Vertaa Interrail-passiin samoille matkustajille ja samassa luokassa.
+• Onko sinulla jo Interrail-passi? Katso, mitä paikkavarauksia matka vaatii ja missä ne varataan.
+• Katso matkaan sopivat laivareitit ja matkat kauniilla reiteillä, kuten Bergensbanenilla.
+• Onko juna täynnä? Katso muut junat samalla osuudella samana päivänä tai hae uudelleen ilman sitä.
 
 Sovellus on ilmainen, siinä ei ole mainoksia eikä se vaadi tiliä. Se ei ota välityspalkkiota eikä kerää henkilötietoja. Aikataulut tulevat avoimesta Transitous-projektista.
 
@@ -190,6 +211,9 @@ Reis läbi mitme riigi nõuab sageli mitut piletit eri raudteefirmadelt. See on 
 • Rakendus näitab, milliseid pileteid vajad, ja viitab iga raudteefirma enda lehele. Võimaluse korral on teekond ja kuupäev juba täidetud.
 • Sisesta nähtud hinnad ja rakendus liidab kogu reisi hinna sinu valuutas.
 • Võrdle Interrail-passiga samade reisijate ja klassi jaoks.
+• Sul on juba Interrail-pass? Vaata, milliseid kohareserveeringuid reis vajab ja kust neid broneerida.
+• Vaata reisile sobivaid laevaliine ja reise kaunitel lõikudel nagu Bergensbanen.
+• Rong on täis? Vaata sama päeva teisi ronge samal lõigul või otsi uuesti ilma selleta.
 
 Rakendus on tasuta, reklaamivaba ega nõua kontot. See ei võta vahendustasu ega kogu isikuandmeid. Sõiduplaanid pärinevad avatud projektist Transitous.
 
@@ -215,6 +239,9 @@ Brauciens cauri vairākām valstīm bieži prasa vairākas biļetes no dažādie
 • Lietotne parāda, kādas biļetes vajag, un saista ar katra dzelzceļa uzņēmuma vietni. Kur iespējams, maršruts un datums jau ir aizpildīti.
 • Ieraksti redzētās cenas, un lietotne saskaita visu braucienu tavā valūtā.
 • Salīdzini ar Interrail biļeti tiem pašiem ceļotājiem un klasei.
+• Jums jau ir Interrail biļete? Skatiet, kādas vietu rezervācijas vajag un kur tās rezervēt.
+• Skatiet ceļojumam piemērotas prāmju līnijas un braucienus pa skaistiem posmiem, piemēram, Bergensbanen.
+• Vilciens izpārdots? Skatiet citus vilcienus tajā pašā posmā tajā dienā vai meklējiet vēlreiz bez tā.
 
 Lietotne ir bez maksas, bez reklāmām un bez konta. Tā neņem komisiju un nevāc personas datus. Saraksti nāk no atvērtā projekta Transitous.
 
@@ -240,6 +267,9 @@ Kelionei per kelias šalis dažnai reikia kelių bilietų iš skirtingų geleži
 • Programėlė parodo, kokių bilietų reikia, ir nukreipia į kiekvienos geležinkelio bendrovės svetainę. Kur įmanoma, maršrutas ir data jau užpildyti.
 • Įveskite matomas kainas ir programėlė susumuos visą kelionę jūsų valiuta.
 • Palyginkite su Interrail bilietu tiems patiems keleiviams ir klasei.
+• Jau turite Interrail bilietą? Pažiūrėkite, kokių vietų rezervacijų reikia ir kur jas užsisakyti.
+• Matykite kelionei tinkančias keltų linijas ir keliones gražiais ruožais, pvz., Bergensbanen.
+• Traukinys išparduotas? Pažiūrėkite kitus traukinius tame ruože tą dieną arba ieškokite iš naujo be jo.
 
 Programėlė nemokama, be reklamų ir be paskyros. Ji neima komisinių ir nerenka asmens duomenų. Tvarkaraščiai gaunami iš atviro projekto Transitous.
 
@@ -265,6 +295,9 @@ Eine Reise durch mehrere Länder erfordert oft mehrere Fahrkarten von verschiede
 • Die App zeigt, welche Fahrkarten du brauchst, und verlinkt auf die Website der jeweiligen Bahngesellschaft. Wo möglich, sind Strecke und Datum schon ausgefüllt.
 • Gib die Preise ein, die du siehst, und die App rechnet die ganze Reise in deiner Währung zusammen.
 • Vergleiche mit einem Interrail-Pass für dieselben Reisenden und dieselbe Klasse.
+• Schon einen Interrail-Pass? Sehen Sie, welche Reservierungen die Reise braucht und wo man sie bucht.
+• Sehen Sie passende Fährlinien und Reisen über schöne Strecken wie die Bergensbahn.
+• Zug ausgebucht? Sehen Sie andere Züge auf demselben Abschnitt am selben Tag oder suchen Sie ohne ihn neu.
 
 Die App ist kostenlos, werbefrei und braucht kein Konto. Sie nimmt keine Provision und sammelt keine personenbezogenen Daten. Die Fahrpläne stammen aus dem offenen Projekt Transitous.
 
@@ -290,6 +323,9 @@ Een reis door meerdere landen vraagt vaak om meerdere kaartjes van verschillende
 • De app laat zien welke kaartjes je nodig hebt en linkt naar de eigen site van elk spoorbedrijf. Waar mogelijk zijn traject en datum al ingevuld.
 • Vul de prijzen in die je ziet en de app telt de hele reis op in jouw valuta.
 • Vergelijk met een Interrail Pass voor dezelfde reizigers en klasse.
+• Heb je al een Interrail-pas? Zie welke reserveringen de reis nodig heeft en waar je ze boekt.
+• Zie veerverbindingen die bij de reis passen en reizen over mooie routes zoals de Bergensbanen.
+• Trein volgeboekt? Zie andere treinen op hetzelfde traject die dag, of zoek opnieuw zonder die trein.
 
 De app is gratis, zonder advertenties en zonder account. Hij rekent geen commissie en verzamelt geen persoonsgegevens. De dienstregelingen komen van het open project Transitous.
 
@@ -315,6 +351,9 @@ Un voyage à travers plusieurs pays demande souvent plusieurs billets auprès de
 • L'application indique les billets nécessaires et renvoie vers le site de chaque compagnie. Quand c'est possible, le trajet et la date sont déjà remplis.
 • Saisissez les prix que vous voyez et l'application additionne tout le voyage dans votre devise.
 • Comparez avec un Pass Interrail pour les mêmes voyageurs et la même classe.
+• Vous avez déjà un pass Interrail ? Voyez quelles réservations le voyage exige et où les faire.
+• Découvrez les lignes de ferry adaptées au voyage et les trajets panoramiques comme la Bergensbanen.
+• Train complet ? Voyez d’autres trains sur le même tronçon le même jour, ou relancez la recherche sans lui.
 
 L'application est gratuite, sans publicité et sans compte. Elle ne prend aucune commission et ne collecte aucune donnée personnelle. Les horaires viennent du projet ouvert Transitous.
 
@@ -340,6 +379,9 @@ Un viaje por varios países suele requerir varios billetes de distintas compañ�
 • La app muestra qué billetes necesitas y enlaza con la web de cada compañía. Cuando es posible, el trayecto y la fecha ya están rellenados.
 • Introduce los precios que ves y la app suma todo el viaje en tu moneda.
 • Compara con un pase Interrail para los mismos viajeros y la misma clase.
+• ¿Ya tienes un pase Interrail? Mira qué reservas necesita el viaje y dónde hacerlas.
+• Mira líneas de ferry adecuadas para el viaje y viajes por rutas panorámicas como la Bergensbanen.
+• ¿Tren completo? Mira otros trenes en el mismo tramo ese día o busca de nuevo sin él.
 
 La app es gratuita, sin anuncios y sin cuenta. No cobra comisión ni recoge datos personales. Los horarios proceden del proyecto abierto Transitous.
 
@@ -365,6 +407,9 @@ Un viatge per diversos països sovint requereix diversos bitllets de companyies 
 • L'app mostra quins bitllets necessites i enllaça amb el web de cada companyia. Quan és possible, el trajecte i la data ja estan emplenats.
 • Introdueix els preus que veus i l'app suma tot el viatge en la teva moneda.
 • Compara amb un passi Interrail per als mateixos viatgers i la mateixa classe.
+• Ja tens un passi Interrail? Mira quines reserves necessita el viatge i on fer-les.
+• Mira línies de ferri adequades al viatge i viatges per rutes panoràmiques com la Bergensbanen.
+• Tren complet? Mira altres trens al mateix tram aquell dia o torna a cercar sense ell.
 
 L'app és gratuïta, sense anuncis i sense compte. No cobra comissió ni recull dades personals. Els horaris provenen del projecte obert Transitous.
 
@@ -390,6 +435,9 @@ Uma viagem por vários países exige muitas vezes vários bilhetes de diferentes
 • A app mostra os bilhetes de que precisa e liga ao site de cada companhia. Sempre que possível, o percurso e a data já vêm preenchidos.
 • Introduza os preços que vê e a app soma a viagem completa na sua moeda.
 • Compare com um passe Interrail para os mesmos viajantes e a mesma classe.
+• Já tem um passe Interrail? Veja que reservas a viagem exige e onde fazê-las.
+• Veja linhas de ferry adequadas à viagem e viagens por percursos panorâmicos como a Bergensbanen.
+• Comboio esgotado? Veja outros comboios no mesmo troço nesse dia ou pesquise de novo sem ele.
 
 A app é gratuita, sem anúncios e sem conta. Não cobra comissão nem recolhe dados pessoais. Os horários vêm do projeto aberto Transitous.
 
@@ -415,6 +463,9 @@ Un viaggio attraverso più paesi richiede spesso più biglietti di compagnie fer
 • L'app mostra quali biglietti ti servono e rimanda al sito di ogni compagnia. Dove possibile, tratta e data sono già compilate.
 • Inserisci i prezzi che vedi e l'app somma l'intero viaggio nella tua valuta.
 • Confronta con un pass Interrail per gli stessi viaggiatori e la stessa classe.
+• Hai già un pass Interrail? Scopri quali prenotazioni servono e dove farle.
+• Scopri le linee di traghetto adatte al viaggio e i viaggi su tratte panoramiche come la Bergensbanen.
+• Treno al completo? Vedi altri treni sulla stessa tratta quel giorno o cerca di nuovo senza di esso.
 
 L'app è gratuita, senza pubblicità e senza account. Non prende commissioni e non raccoglie dati personali. Gli orari provengono dal progetto aperto Transitous.
 
@@ -440,6 +491,9 @@ Podróż przez kilka krajów często wymaga kilku biletów od różnych przewoź
 • Aplikacja pokazuje, jakich biletów potrzebujesz, i prowadzi do strony każdego przewoźnika. Gdzie to możliwe, trasa i data są już wypełnione.
 • Wpisz ceny, które widzisz, a aplikacja zsumuje całą podróż w Twojej walucie.
 • Porównaj z biletem Interrail dla tych samych podróżnych i tej samej klasy.
+• Masz już bilet Interrail? Zobacz, jakich rezerwacji wymaga podróż i gdzie je zrobić.
+• Zobacz pasujące linie promowe i podróże malowniczymi trasami, takimi jak Bergensbanen.
+• Pociąg wyprzedany? Zobacz inne pociągi na tym odcinku tego dnia lub wyszukaj ponownie bez niego.
 
 Aplikacja jest bezpłatna, bez reklam i bez konta. Nie pobiera prowizji i nie zbiera danych osobowych. Rozkłady jazdy pochodzą z otwartego projektu Transitous.
 
@@ -465,6 +519,9 @@ Cesta přes několik zemí často vyžaduje několik jízdenek od různých dopr
 • Aplikace ukáže, jaké jízdenky potřebujete, a odkáže na web každého dopravce. Kde to jde, jsou trasa a datum už vyplněné.
 • Zadejte ceny, které vidíte, a aplikace sečte celou cestu ve vaší měně.
 • Porovnejte s pasem Interrail pro stejné cestující a stejnou třídu.
+• Máte už pas Interrail? Podívejte se, jaké místenky cesta potřebuje a kde je rezervovat.
+• Podívejte se na vhodné trajektové linky a cesty po malebných tratích, jako je Bergensbanen.
+• Vlak je vyprodaný? Podívejte se na jiné vlaky na stejném úseku téhož dne nebo hledejte znovu bez něj.
 
 Aplikace je zdarma, bez reklam a bez účtu. Nebere žádnou provizi a neshromažďuje osobní údaje. Jízdní řády pocházejí z otevřeného projektu Transitous.
 
@@ -490,6 +547,9 @@ Cesta cez niekoľko krajín si často vyžaduje niekoľko lístkov od rôznych d
 • Aplikácia ukáže, aké lístky potrebujete, a odkáže na web každého dopravcu. Kde sa dá, sú trasa a dátum už vyplnené.
 • Zadajte ceny, ktoré vidíte, a aplikácia spočíta celú cestu vo vašej mene.
 • Porovnajte s pasom Interrail pre rovnakých cestujúcich a rovnakú triedu.
+• Máte už pas Interrail? Pozrite si, aké miestenky cesta potrebuje a kde ich rezervovať.
+• Pozrite si vhodné trajektové linky a cesty po malebných tratiach, ako je Bergensbanen.
+• Vlak je vypredaný? Pozrite si iné vlaky na rovnakom úseku v ten deň alebo hľadajte znova bez neho.
 
 Aplikácia je zadarmo, bez reklám a bez účtu. Neberie žiadnu províziu a nezbiera osobné údaje. Cestovné poriadky pochádzajú z otvoreného projektu Transitous.
 
@@ -515,6 +575,9 @@ Egy több országon átívelő utazáshoz gyakran több jegy kell különböző 
 • Az alkalmazás megmutatja, milyen jegyekre van szükséged, és az egyes vasúttársaságok saját oldalára visz. Ahol lehet, az útvonal és a dátum már ki van töltve.
 • Írd be a látott árakat, és az alkalmazás összeadja a teljes utat a saját pénznemedben.
 • Vesd össze egy Interrail-bérlettel ugyanazokra az utasokra és osztályra.
+• Van már Interrail bérleted? Nézd meg, milyen helyjegy kell az úthoz és hol foglalhatod.
+• Nézd meg az úthoz illő komplinjeket és a festői útvonalakat, például a Bergensbanent.
+• Megtelt egy vonat? Nézd meg az aznapi többi vonatot ugyanazon a szakaszon, vagy keress újra nélküle.
 
 Az alkalmazás ingyenes, reklámmentes, és nem kell hozzá fiók. Nem vesz fel jutalékot, és nem gyűjt személyes adatokat. A menetrendek a nyílt Transitous projektből származnak.
 
@@ -540,6 +603,9 @@ O călătorie prin mai multe țări cere adesea mai multe bilete de la companii 
 • Aplicația arată ce bilete îți trebuie și trimite la site-ul fiecărei companii. Unde se poate, ruta și data sunt deja completate.
 • Introdu prețurile pe care le vezi și aplicația adună toată călătoria în moneda ta.
 • Compară cu un permis Interrail pentru aceiași călători și aceeași clasă.
+• Ai deja un permis Interrail? Vezi ce rezervări îți trebuie și unde le faci.
+• Vezi linii de feribot potrivite pentru călătorie și călătorii pe trasee pitorești ca Bergensbanen.
+• Tren complet? Vezi alte trenuri pe același tronson în aceeași zi sau caută din nou fără el.
 
 Aplicația este gratuită, fără reclame și fără cont. Nu ia comision și nu colectează date personale. Mersul trenurilor vine din proiectul deschis Transitous.
 
@@ -565,6 +631,9 @@ Locomotion улеснява дългите пътувания с влак из �
 • Приложението показва кои билети са ти нужни и води към сайта на всяка компания. Където е възможно, маршрутът и датата вече са попълнени.
 • Въведи цените, които виждаш, и приложението сумира цялото пътуване в твоята валута.
 • Сравни с карта Interrail за същите пътници и класа.
+• Вече имате карта Interrail? Вижте какви резервации са нужни и къде се правят.
+• Вижте подходящи фериботни линии и пътувания по живописни отсечки като Bergensbanen.
+• Влакът е изчерпан? Вижте други влакове в същия участък същия ден или потърсете отново без него.
 
 Приложението е безплатно, без реклами и без профил. Не взема комисиона и не събира лични данни. Разписанията идват от отворения проект Transitous.
 
@@ -590,6 +659,9 @@ LÅNG BESKRIVNING:
 • Η εφαρμογή δείχνει ποια εισιτήρια χρειάζεσαι και οδηγεί στον ιστότοπο κάθε εταιρείας. Όπου γίνεται, η διαδρομή και η ημερομηνία είναι ήδη συμπληρωμένες.
 • Γράψε τις τιμές που βλέπεις και η εφαρμογή αθροίζει όλο το ταξίδι στο νόμισμά σου.
 • Σύγκρινε με μια κάρτα Interrail για τους ίδιους ταξιδιώτες και την ίδια θέση.
+• Έχετε ήδη κάρτα Interrail; Δείτε ποιες κρατήσεις θέσεων χρειάζεστε και πού γίνονται.
+• Δείτε ακτοπλοϊκές γραμμές για το ταξίδι και διαδρομές σε γραφικές γραμμές όπως η Bergensbanen.
+• Γεμάτο τρένο; Δείτε άλλα τρένα στο ίδιο τμήμα την ίδια μέρα ή αναζητήστε ξανά χωρίς αυτό.
 
 Η εφαρμογή είναι δωρεάν, χωρίς διαφημίσεις και χωρίς λογαριασμό. Δεν παίρνει προμήθεια και δεν συλλέγει προσωπικά δεδομένα. Τα δρομολόγια προέρχονται από το ανοιχτό έργο Transitous.
 
@@ -615,6 +687,9 @@ Putovanje kroz više zemalja često traži više karata različitih željezničk
 • Aplikacija pokazuje koje karte trebaš i vodi na stranicu svakog prijevoznika. Gdje je moguće, relacija i datum već su upisani.
 • Upiši cijene koje vidiš i aplikacija zbraja cijelo putovanje u tvojoj valuti.
 • Usporedi s Interrail propusnicom za iste putnike i isti razred.
+• Već imate Interrail propusnicu? Pogledajte koje rezervacije putovanje treba i gdje ih rezervirati.
+• Pogledajte prikladne trajektne linije i putovanja slikovitim prugama poput Bergensbanen.
+• Vlak je rasprodan? Pogledajte druge vlakove na istoj dionici tog dana ili ponovno pretražite bez njega.
 
 Aplikacija je besplatna, bez oglasa i bez računa. Ne uzima proviziju i ne prikuplja osobne podatke. Vozni redovi dolaze iz otvorenog projekta Transitous.
 
@@ -640,6 +715,9 @@ Locomotion олакшава дуга путовања возом по Европ
 • Апликација показује које карте ти требају и води на сајт сваког превозника. Где је могуће, релација и датум су већ уписани.
 • Упиши цене које видиш и апликација сабира цело путовање у твојој валути.
 • Упореди са Interrail пропусницом за исте путнике и исти разред.
+• Већ имате Interrail пропусницу? Погледајте које резервације путовање тражи и где их резервисати.
+• Погледајте погодне трајектне линије и путовања сликовитим пругама као што је Bergensbanen.
+• Воз је распродат? Погледајте друге возове на истој деоници тог дана или поново претражите без њега.
 
 Апликација је бесплатна, без огласа и без налога. Не узима провизију и не прикупља личне податке. Редови вожње потичу из отвореног пројекта Transitous.
 
@@ -665,6 +743,9 @@ Potovanje skozi več držav pogosto zahteva več vozovnic različnih železnišk
 • Aplikacija pokaže, katere vozovnice potrebuješ, in te usmeri na spletno stran vsakega prevoznika. Kjer je mogoče, sta relacija in datum že vpisana.
 • Vpiši cene, ki jih vidiš, in aplikacija sešteje celotno potovanje v tvoji valuti.
 • Primerjaj z vozovnico Interrail za iste potnike in isti razred.
+• Že imate vozovnico Interrail? Poglejte, katere rezervacije potovanje potrebuje in kje jih rezervirati.
+• Oglejte si ustrezne trajektne linije in potovanja po slikovitih progah, kot je Bergensbanen.
+• Je vlak razprodan? Oglejte si druge vlake na istem odseku isti dan ali znova iščite brez njega.
 
 Aplikacija je brezplačna, brez oglasov in brez računa. Ne jemlje provizije in ne zbira osebnih podatkov. Vozni redi prihajajo iz odprtega projekta Transitous.
 
@@ -690,6 +771,9 @@ Locomotion ги олеснува долгите патувања со воз н�
 • Апликацијата покажува кои билети ти требаат и води до страницата на секоја компанија. Каде што е можно, релацијата и датумот се веќе пополнети.
 • Внеси ги цените што ги гледаш и апликацијата го собира целото патување во твојата валута.
 • Спореди со Interrail пропусница за истите патници и иста класа.
+• Веќе имате Interrail пропусница? Видете кои резервации ги бара патувањето и каде се прават.
+• Видете погодни траектни линии и патувања по живописни пруги како Bergensbanen.
+• Возот е распродаден? Видете други возови на истата делница истиот ден или пребарајте повторно без него.
 
 Апликацијата е бесплатна, без реклами и без профил. Не зема провизија и не собира лични податоци. Возните редови доаѓаат од отворениот проект Transitous.
 
@@ -715,6 +799,9 @@ Një udhëtim nëpër disa vende shpesh kërkon disa bileta nga kompani të ndry
 • Aplikacioni tregon cilat bileta të duhen dhe të çon te faqja e secilës kompani. Kur është e mundur, linja dhe data janë plotësuar tashmë.
 • Shkruaj çmimet që sheh dhe aplikacioni mbledh gjithë udhëtimin në monedhën tënde.
 • Krahaso me një pas Interrail për të njëjtët udhëtarë dhe të njëjtën klasë.
+• Keni tashmë kartë Interrail? Shihni cilat rezervime i duhen udhëtimit dhe ku bëhen.
+• Shihni linja tragetesh që i përshtaten udhëtimit dhe udhëtime në rrugë piktoreske si Bergensbanen.
+• Treni është plot? Shihni trena të tjerë në të njëjtin seksion atë ditë ose kërkoni sërish pa të.
 
 Aplikacioni është falas, pa reklama dhe pa llogari. Nuk merr komision dhe nuk mbledh të dhëna personale. Oraret vijnë nga projekti i hapur Transitous.
 
@@ -740,6 +827,9 @@ Birkaç ülkeden geçen bir yolculuk çoğu zaman farklı demiryolu şirketlerin
 • Uygulama hangi biletlere ihtiyacınız olduğunu gösterir ve her demiryolu şirketinin kendi sitesine bağlantı verir. Mümkün olduğunda güzergâh ve tarih önceden doldurulur.
 • Gördüğünüz fiyatları girin; uygulama tüm yolculuğu kendi para biriminizde toplar.
 • Aynı yolcular ve aynı sınıf için bir Interrail pasosuyla karşılaştırın.
+• Zaten bir Interrail pasınız mı var? Yolculuğun hangi rezervasyonları gerektirdiğini ve nereden yapılacağını görün.
+• Yolculuğa uygun feribot hatlarını ve Bergensbanen gibi manzaralı hatlardaki yolculukları görün.
+• Tren dolu mu? Aynı gün aynı kesimdeki diğer trenleri görün veya o tren olmadan yeniden arayın.
 
 Uygulama ücretsizdir, reklam içermez ve hesap gerektirmez. Komisyon almaz ve kişisel veri toplamaz. Tarifeler açık proje Transitous'tan gelir.
 
@@ -765,6 +855,9 @@ Locomotion спрощує довгі подорожі потягом Європ�
 • Застосунок показує, які квитки потрібні, і веде на сайт кожної компанії. Де можливо, маршрут і дату вже заповнено.
 • Введіть ціни, які бачите, і застосунок підсумує всю подорож у вашій валюті.
 • Порівняйте з пропуском Interrail для тих самих пасажирів і класу.
+• Уже маєте квиток Interrail? Дізнайтеся, які бронювання потрібні і де їх зробити.
+• Перегляньте відповідні поромні лінії та поїздки мальовничими ділянками, як-от Bergensbanen.
+• Поїзд заповнений? Перегляньте інші поїзди на тій самій ділянці того дня або шукайте знову без нього.
 
 Застосунок безкоштовний, без реклами й без облікового запису. Він не бере комісії та не збирає персональних даних. Розклади надходять із відкритого проєкту Transitous.
 
@@ -790,6 +883,9 @@ Locomotion ამარტივებს გრძელ მოგზაურ�
 • აპი გაჩვენებთ, რომელი ბილეთები გჭირდებათ, და გადაგიყვანთ თითოეული კომპანიის საიტზე. სადაც შესაძლებელია, მარშრუტი და თარიღი უკვე შევსებულია.
 • შეიყვანეთ ფასები, რომლებსაც ხედავთ, და აპი დაითვლის მთელ მოგზაურობას თქვენს ვალუტაში.
 • შეადარეთ Interrail-ის საშვს იმავე მგზავრებისა და კლასისთვის.
+• უკვე გაქვთ Interrail-ის საშვი? ნახეთ, რა დაჯავშნაა საჭირო და სად კეთდება.
+• ნახეთ მგზავრობისთვის შესაფერისი საბორნე ხაზები და ლამაზი მონაკვეთები, როგორიცაა Bergensbanen.
+• მატარებელი სავსეა? ნახეთ სხვა მატარებლები იმავე მონაკვეთზე იმავე დღეს ან მოძებნეთ ხელახლა მის გარეშე.
 
 აპი უფასოა, რეკლამის გარეშე და ანგარიშის გარეშე. ის არ იღებს საკომისიოს და არ აგროვებს პერსონალურ მონაცემებს. განრიგები მოდის ღია პროექტიდან Transitous.
 
@@ -815,6 +911,9 @@ Locomotion-ը հեշտացնում է երկար գնացքային ճանապա
 • Հավելվածը ցույց է տալիս, թե ինչ տոմսեր են պետք, և տանում է յուրաքանչյուր ընկերության կայք։ Որտեղ հնարավոր է, երթուղին և ամսաթիվն արդեն լրացված են։
 • Մուտքագրեք ձեր տեսած գները, և հավելվածը կհաշվի ամբողջ ճանապարհորդությունը ձեր արժույթով։
 • Համեմատեք Interrail անցագրի հետ նույն ուղևորների և դասի համար։
+• Արդեն ունե՞ք Interrail անցագիր։ Տեսեք, թե ինչ ամրագրումներ են պետք և որտեղ դրանք անել։
+• Տեսեք ուղևորությանը համապատասխան լաստանավային գծեր և գեղատեսիլ հատվածներ, ինչպես Bergensbanen-ը։
+• Գնացքը լի՞ է։ Տեսեք նույն հատվածի այլ գնացքներ նույն օրը կամ կրկին որոնեք առանց դրա։
 
 Հավելվածն անվճար է, առանց գովազդի և առանց հաշվի։ Այն միջնորդավճար չի վերցնում և անձնական տվյալներ չի հավաքում։ Չվացուցակները ստացվում են բաց Transitous նախագծից։
 
@@ -840,6 +939,9 @@ LÅNG BESKRIVNING:
 • يعرض التطبيق التذاكر التي تحتاجها ويوجّهك إلى موقع كل شركة سكك حديدية. حيثما أمكن، يكون المسار والتاريخ معبّأين مسبقًا.
 • أدخل الأسعار التي تراها وسيجمع التطبيق تكلفة الرحلة كاملة بعملتك.
 • قارن مع تذكرة Interrail للمسافرين أنفسهم والدرجة نفسها.
+• لديك تذكرة إنتررايل؟ اعرف حجوزات المقاعد التي تحتاجها الرحلة وأين تُحجز.
+• اطّلع على خطوط العبّارات المناسبة للرحلة والرحلات على مسارات خلّابة مثل Bergensbanen.
+• القطار محجوز بالكامل؟ اطّلع على قطارات أخرى على المقطع نفسه في اليوم نفسه أو ابحث مجددًا بدونه.
 
 التطبيق مجاني وبلا إعلانات ولا يحتاج إلى حساب. لا يأخذ عمولة ولا يجمع بيانات شخصية. تأتي الجداول الزمنية من المشروع المفتوح Transitous.
 

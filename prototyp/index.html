@@ -2006,14 +2006,14 @@ function openSheet(){
 $("gear").onclick=openSheet;
 // välkomstrutan: visas första gången, öppnas igen med ⓘ
 function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); }catch(e){} }
-// ⓘ öppnar den längre informationstexten (iT1..iT13 rubriker, iB1..iB13 text; "- " = punkt, *x* = kursiv)
+// ⓘ öppnar den längre informationstexten (iT1..iT16 rubriker, iB1..iB16 text, iB4b läggs till iB4; "- " = punkt, *x* = kursiv)
 function openInfo(){
   const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   let html="";
-  for(let i=1;i<=13;i++){
+  for(const i of [1,2,3,4,5,6,14,15,16,7,8,9,10,11,12,13]){
     html+="<h3>"+esc(t("iT"+i))+"</h3>";
     let list=false;
-    for(const line of t("iB"+i).split("\n")){
+    for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")).split("\n")){
       const li=line.startsWith("- ");
       if(li && !list){ html+="<ul>"; list=true; }
       if(!li && list){ html+="</ul>"; list=false; }

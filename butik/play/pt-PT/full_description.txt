@@ -6,6 +6,9 @@ Uma viagem por vários países exige muitas vezes vários bilhetes de diferentes
 • A app mostra os bilhetes de que precisa e liga ao site de cada companhia. Sempre que possível, o percurso e a data já vêm preenchidos.
 • Introduza os preços que vê e a app soma a viagem completa na sua moeda.
 • Compare com um passe Interrail para os mesmos viajantes e a mesma classe.
+• Já tem um passe Interrail? Veja que reservas a viagem exige e onde fazê-las.
+• Veja linhas de ferry adequadas à viagem e viagens por percursos panorâmicos como a Bergensbanen.
+• Comboio esgotado? Veja outros comboios no mesmo troço nesse dia ou pesquise de novo sem ele.
 
 A app é gratuita, sem anúncios e sem conta. Não cobra comissão nem recolhe dados pessoais. Os horários vêm do projeto aberto Transitous.
 

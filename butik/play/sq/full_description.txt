@@ -6,6 +6,9 @@ Një udhëtim nëpër disa vende shpesh kërkon disa bileta nga kompani të ndry
 • Aplikacioni tregon cilat bileta të duhen dhe të çon te faqja e secilës kompani. Kur është e mundur, linja dhe data janë plotësuar tashmë.
 • Shkruaj çmimet që sheh dhe aplikacioni mbledh gjithë udhëtimin në monedhën tënde.
 • Krahaso me një pas Interrail për të njëjtët udhëtarë dhe të njëjtën klasë.
+• Keni tashmë kartë Interrail? Shihni cilat rezervime i duhen udhëtimit dhe ku bëhen.
+• Shihni linja tragetesh që i përshtaten udhëtimit dhe udhëtime në rrugë piktoreske si Bergensbanen.
+• Treni është plot? Shihni trena të tjerë në të njëjtin seksion atë ditë ose kërkoni sërish pa të.
 
 Aplikacioni është falas, pa reklama dhe pa llogari. Nuk merr komision dhe nuk mbledh të dhëna personale. Oraret vijnë nga projekti i hapur Transitous.
 

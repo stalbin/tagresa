@@ -6,6 +6,9 @@ Eine Reise durch mehrere Länder erfordert oft mehrere Fahrkarten von verschiede
 • Die App zeigt, welche Fahrkarten du brauchst, und verlinkt auf die Website der jeweiligen Bahngesellschaft. Wo möglich, sind Strecke und Datum schon ausgefüllt.
 • Gib die Preise ein, die du siehst, und die App rechnet die ganze Reise in deiner Währung zusammen.
 • Vergleiche mit einem Interrail-Pass für dieselben Reisenden und dieselbe Klasse.
+• Schon einen Interrail-Pass? Sehen Sie, welche Reservierungen die Reise braucht und wo man sie bucht.
+• Sehen Sie passende Fährlinien und Reisen über schöne Strecken wie die Bergensbahn.
+• Zug ausgebucht? Sehen Sie andere Züge auf demselben Abschnitt am selben Tag oder suchen Sie ohne ihn neu.
 
 Die App ist kostenlos, werbefrei und braucht kein Konto. Sie nimmt keine Provision und sammelt keine personenbezogenen Daten. Die Fahrpläne stammen aus dem offenen Projekt Transitous.
 

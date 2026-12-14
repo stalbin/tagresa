@@ -6,6 +6,9 @@ Potovanje skozi več držav pogosto zahteva več vozovnic različnih železnišk
 • Aplikacija pokaže, katere vozovnice potrebuješ, in te usmeri na spletno stran vsakega prevoznika. Kjer je mogoče, sta relacija in datum že vpisana.
 • Vpiši cene, ki jih vidiš, in aplikacija sešteje celotno potovanje v tvoji valuti.
 • Primerjaj z vozovnico Interrail za iste potnike in isti razred.
+• Že imate vozovnico Interrail? Poglejte, katere rezervacije potovanje potrebuje in kje jih rezervirati.
+• Oglejte si ustrezne trajektne linije in potovanja po slikovitih progah, kot je Bergensbanen.
+• Je vlak razprodan? Oglejte si druge vlake na istem odseku isti dan ali znova iščite brez njega.
 
 Aplikacija je brezplačna, brez oglasov in brez računa. Ne jemlje provizije in ne zbira osebnih podatkov. Vozni redi prihajajo iz odprtega projekta Transitous.
 

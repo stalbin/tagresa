@@ -6,6 +6,9 @@ Podróż przez kilka krajów często wymaga kilku biletów od różnych przewoź
 • Aplikacja pokazuje, jakich biletów potrzebujesz, i prowadzi do strony każdego przewoźnika. Gdzie to możliwe, trasa i data są już wypełnione.
 • Wpisz ceny, które widzisz, a aplikacja zsumuje całą podróż w Twojej walucie.
 • Porównaj z biletem Interrail dla tych samych podróżnych i tej samej klasy.
+• Masz już bilet Interrail? Zobacz, jakich rezerwacji wymaga podróż i gdzie je zrobić.
+• Zobacz pasujące linie promowe i podróże malowniczymi trasami, takimi jak Bergensbanen.
+• Pociąg wyprzedany? Zobacz inne pociągi na tym odcinku tego dnia lub wyszukaj ponownie bez niego.
 
 Aplikacja jest bezpłatna, bez reklam i bez konta. Nie pobiera prowizji i nie zbiera danych osobowych. Rozkłady jazdy pochodzą z otwartego projektu Transitous.
 

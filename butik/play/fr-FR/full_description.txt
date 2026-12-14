@@ -6,6 +6,9 @@ Un voyage à travers plusieurs pays demande souvent plusieurs billets auprès de
 • L'application indique les billets nécessaires et renvoie vers le site de chaque compagnie. Quand c'est possible, le trajet et la date sont déjà remplis.
 • Saisissez les prix que vous voyez et l'application additionne tout le voyage dans votre devise.
 • Comparez avec un Pass Interrail pour les mêmes voyageurs et la même classe.
+• Vous avez déjà un pass Interrail ? Voyez quelles réservations le voyage exige et où les faire.
+• Découvrez les lignes de ferry adaptées au voyage et les trajets panoramiques comme la Bergensbanen.
+• Train complet ? Voyez d’autres trains sur le même tronçon le même jour, ou relancez la recherche sans lui.
 
 L'application est gratuite, sans publicité et sans compte. Elle ne prend aucune commission et ne collecte aucune donnée personnelle. Les horaires viennent du projet ouvert Transitous.
 

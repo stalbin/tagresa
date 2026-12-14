@@ -6,6 +6,9 @@ A journey through several countries often needs several tickets from different r
 • The app shows which tickets you need and links to each rail company's own website. Where possible, the route and date are already filled in.
 • Enter the prices you see and the app adds up the whole journey in your currency.
 • Compare with an Interrail Pass for the same travellers and class.
+• Already have an Interrail Pass? See which seat reservations the journey needs and where to book them.
+• See ferry routes that suit the journey and journeys along scenic routes such as the Bergen Line.
+• Is a train fully booked? See other trains on the same section that day, or search again without it.
 
 The app is free, has no ads and needs no account. It takes no commission and collects no personal data. Timetables come from the open project Transitous.
 

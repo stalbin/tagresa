@@ -1,7 +1,7 @@
 PROMOTIONAL TEXT (121/170):
 Hitta tågen genom Europa och rätt biljetter hos varje tågbolag. Jämför med Interrail. Gratis, utan reklam och utan konto.
 
-DESCRIPTION (955/4000):
+DESCRIPTION (1222/4000):
 Locomotion gör det enklare att resa långt med tåg i Europa.
 
 En resa genom flera länder kräver ofta flera biljetter från olika tågbolag. Det är krångligt och får många att välja flyg eller bil. Locomotion hjälper dig att hitta tågen och rätt biljetter.
@@ -10,6 +10,9 @@ En resa genom flera länder kräver ofta flera biljetter från olika tågbolag. 
 • Appen visar vilka biljetter du behöver och länkar till varje tågbolags egen sida. Där det går är sträcka och datum redan ifyllda.
 • Skriv in priserna du ser, så räknar appen ihop hela resan i din valuta.
 • Jämför med ett Interrailpass för samma resenärer och klass.
+• Har du redan ett Interrailpass? Se vilka platsbiljetter resan kräver och var de bokas.
+• Se färjelinjer som passar resan och resor längs vackra sträckor som Bergensbanen.
+• Är ett tåg fullbokat? Se andra tåg på samma sträcka samma dag, eller sök om resan utan det.
 
 Appen är gratis, har ingen reklam och kräver inget konto. Den tar ingen provision och samlar inte in några personuppgifter. Tidtabellerna kommer från det öppna projektet Transitous.
 

@@ -6,6 +6,9 @@ Egy több országon átívelő utazáshoz gyakran több jegy kell különböző 
 • Az alkalmazás megmutatja, milyen jegyekre van szükséged, és az egyes vasúttársaságok saját oldalára visz. Ahol lehet, az útvonal és a dátum már ki van töltve.
 • Írd be a látott árakat, és az alkalmazás összeadja a teljes utat a saját pénznemedben.
 • Vesd össze egy Interrail-bérlettel ugyanazokra az utasokra és osztályra.
+• Van már Interrail bérleted? Nézd meg, milyen helyjegy kell az úthoz és hol foglalhatod.
+• Nézd meg az úthoz illő komplinjeket és a festői útvonalakat, például a Bergensbanent.
+• Megtelt egy vonat? Nézd meg az aznapi többi vonatot ugyanazon a szakaszon, vagy keress újra nélküle.
 
 Az alkalmazás ingyenes, reklámmentes, és nem kell hozzá fiók. Nem vesz fel jutalékot, és nem gyűjt személyes adatokat. A menetrendek a nyílt Transitous projektből származnak.
 

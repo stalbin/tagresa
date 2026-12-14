@@ -6,6 +6,9 @@ Usean maan halki kulkeva matka vaatii usein useita lippuja eri rautatieyhtiöilt
 • Sovellus näyttää, mitä lippuja tarvitset, ja linkittää kunkin rautatieyhtiön omalle sivulle. Mahdollisuuksien mukaan reitti ja päivä on jo täytetty.
 • Kirjoita näkemäsi hinnat, niin sovellus laskee koko matkan hinnan omassa valuutassasi.
 • Vertaa Interrail-passiin samoille matkustajille ja samassa luokassa.
+• Onko sinulla jo Interrail-passi? Katso, mitä paikkavarauksia matka vaatii ja missä ne varataan.
+• Katso matkaan sopivat laivareitit ja matkat kauniilla reiteillä, kuten Bergensbanenilla.
+• Onko juna täynnä? Katso muut junat samalla osuudella samana päivänä tai hae uudelleen ilman sitä.
 
 Sovellus on ilmainen, siinä ei ole mainoksia eikä se vaadi tiliä. Se ei ota välityspalkkiota eikä kerää henkilötietoja. Aikataulut tulevat avoimesta Transitous-projektista.
 

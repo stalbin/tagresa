@@ -6,6 +6,9 @@ Reis läbi mitme riigi nõuab sageli mitut piletit eri raudteefirmadelt. See on 
 • Rakendus näitab, milliseid pileteid vajad, ja viitab iga raudteefirma enda lehele. Võimaluse korral on teekond ja kuupäev juba täidetud.
 • Sisesta nähtud hinnad ja rakendus liidab kogu reisi hinna sinu valuutas.
 • Võrdle Interrail-passiga samade reisijate ja klassi jaoks.
+• Sul on juba Interrail-pass? Vaata, milliseid kohareserveeringuid reis vajab ja kust neid broneerida.
+• Vaata reisile sobivaid laevaliine ja reise kaunitel lõikudel nagu Bergensbanen.
+• Rong on täis? Vaata sama päeva teisi ronge samal lõigul või otsi uuesti ilma selleta.
 
 Rakendus on tasuta, reklaamivaba ega nõua kontot. See ei võta vahendustasu ega kogu isikuandmeid. Sõiduplaanid pärinevad avatud projektist Transitous.
 

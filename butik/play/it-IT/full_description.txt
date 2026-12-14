@@ -6,6 +6,9 @@ Un viaggio attraverso più paesi richiede spesso più biglietti di compagnie fer
 • L'app mostra quali biglietti ti servono e rimanda al sito di ogni compagnia. Dove possibile, tratta e data sono già compilate.
 • Inserisci i prezzi che vedi e l'app somma l'intero viaggio nella tua valuta.
 • Confronta con un pass Interrail per gli stessi viaggiatori e la stessa classe.
+• Hai già un pass Interrail? Scopri quali prenotazioni servono e dove farle.
+• Scopri le linee di traghetto adatte al viaggio e i viaggi su tratte panoramiche come la Bergensbanen.
+• Treno al completo? Vedi altri treni sulla stessa tratta quel giorno o cerca di nuovo senza di esso.
 
 L'app è gratuita, senza pubblicità e senza account. Non prende commissioni e non raccoglie dati personali. Gli orari provengono dal progetto aperto Transitous.
 

@@ -6,6 +6,9 @@ O călătorie prin mai multe țări cere adesea mai multe bilete de la companii 
 • Aplicația arată ce bilete îți trebuie și trimite la site-ul fiecărei companii. Unde se poate, ruta și data sunt deja completate.
 • Introdu prețurile pe care le vezi și aplicația adună toată călătoria în moneda ta.
 • Compară cu un permis Interrail pentru aceiași călători și aceeași clasă.
+• Ai deja un permis Interrail? Vezi ce rezervări îți trebuie și unde le faci.
+• Vezi linii de feribot potrivite pentru călătorie și călătorii pe trasee pitorești ca Bergensbanen.
+• Tren complet? Vezi alte trenuri pe același tronson în aceeași zi sau caută din nou fără el.
 
 Aplicația este gratuită, fără reclame și fără cont. Nu ia comision și nu colectează date personale. Mersul trenurilor vine din proiectul deschis Transitous.
 

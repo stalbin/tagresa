@@ -6,6 +6,9 @@ En rejse gennem flere lande kræver ofte flere billetter fra forskellige togsels
 • Appen viser, hvilke billetter du skal bruge, og linker til hvert togselskabs egen side. Hvor det er muligt, er strækning og dato allerede udfyldt.
 • Skriv de priser, du ser, så lægger appen hele rejsen sammen i din valuta.
 • Sammenlign med et Interrail-pas for de samme rejsende og klasse.
+• Har du allerede et Interrail-pas? Se hvilke pladsbilletter rejsen kræver, og hvor de bookes.
+• Se færgeruter, der passer til rejsen, og rejser ad smukke strækninger som Bergensbanen.
+• Er et tog udsolgt? Se andre tog på samme strækning samme dag, eller søg igen uden det.
 
 Appen er gratis, har ingen reklamer og kræver ingen konto. Den tager ingen provision og indsamler ingen personoplysninger. Køreplanerne kommer fra det åbne projekt Transitous.
 

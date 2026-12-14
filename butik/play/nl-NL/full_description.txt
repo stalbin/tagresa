@@ -6,6 +6,9 @@ Een reis door meerdere landen vraagt vaak om meerdere kaartjes van verschillende
 • De app laat zien welke kaartjes je nodig hebt en linkt naar de eigen site van elk spoorbedrijf. Waar mogelijk zijn traject en datum al ingevuld.
 • Vul de prijzen in die je ziet en de app telt de hele reis op in jouw valuta.
 • Vergelijk met een Interrail Pass voor dezelfde reizigers en klasse.
+• Heb je al een Interrail-pas? Zie welke reserveringen de reis nodig heeft en waar je ze boekt.
+• Zie veerverbindingen die bij de reis passen en reizen over mooie routes zoals de Bergensbanen.
+• Trein volgeboekt? Zie andere treinen op hetzelfde traject die dag, of zoek opnieuw zonder die trein.
 
 De app is gratis, zonder advertenties en zonder account. Hij rekent geen commissie en verzamelt geen persoonsgegevens. De dienstregelingen komen van het open project Transitous.
 

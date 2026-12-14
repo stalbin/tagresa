@@ -6,6 +6,9 @@ Cesta přes několik zemí často vyžaduje několik jízdenek od různých dopr
 • Aplikace ukáže, jaké jízdenky potřebujete, a odkáže na web každého dopravce. Kde to jde, jsou trasa a datum už vyplněné.
 • Zadejte ceny, které vidíte, a aplikace sečte celou cestu ve vaší měně.
 • Porovnejte s pasem Interrail pro stejné cestující a stejnou třídu.
+• Máte už pas Interrail? Podívejte se, jaké místenky cesta potřebuje a kde je rezervovat.
+• Podívejte se na vhodné trajektové linky a cesty po malebných tratích, jako je Bergensbanen.
+• Vlak je vyprodaný? Podívejte se na jiné vlaky na stejném úseku téhož dne nebo hledejte znovu bez něj.
 
 Aplikace je zdarma, bez reklam a bez účtu. Nebere žádnou provizi a neshromažďuje osobní údaje. Jízdní řády pocházejí z otevřeného projektu Transitous.
 

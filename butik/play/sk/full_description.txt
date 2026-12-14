@@ -6,6 +6,9 @@ Cesta cez niekoľko krajín si často vyžaduje niekoľko lístkov od rôznych d
 • Aplikácia ukáže, aké lístky potrebujete, a odkáže na web každého dopravcu. Kde sa dá, sú trasa a dátum už vyplnené.
 • Zadajte ceny, ktoré vidíte, a aplikácia spočíta celú cestu vo vašej mene.
 • Porovnajte s pasom Interrail pre rovnakých cestujúcich a rovnakú triedu.
+• Máte už pas Interrail? Pozrite si, aké miestenky cesta potrebuje a kde ich rezervovať.
+• Pozrite si vhodné trajektové linky a cesty po malebných tratiach, ako je Bergensbanen.
+• Vlak je vypredaný? Pozrite si iné vlaky na rovnakom úseku v ten deň alebo hľadajte znova bez neho.
 
 Aplikácia je zadarmo, bez reklám a bez účtu. Neberie žiadnu províziu a nezbiera osobné údaje. Cestovné poriadky pochádzajú z otvoreného projektu Transitous.
 

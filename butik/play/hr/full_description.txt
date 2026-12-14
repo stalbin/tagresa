@@ -6,6 +6,9 @@ Putovanje kroz više zemalja često traži više karata različitih željezničk
 • Aplikacija pokazuje koje karte trebaš i vodi na stranicu svakog prijevoznika. Gdje je moguće, relacija i datum već su upisani.
 • Upiši cijene koje vidiš i aplikacija zbraja cijelo putovanje u tvojoj valuti.
 • Usporedi s Interrail propusnicom za iste putnike i isti razred.
+• Već imate Interrail propusnicu? Pogledajte koje rezervacije putovanje treba i gdje ih rezervirati.
+• Pogledajte prikladne trajektne linije i putovanja slikovitim prugama poput Bergensbanen.
+• Vlak je rasprodan? Pogledajte druge vlakove na istoj dionici tog dana ili ponovno pretražite bez njega.
 
 Aplikacija je besplatna, bez oglasa i bez računa. Ne uzima proviziju i ne prikuplja osobne podatke. Vozni redovi dolaze iz otvorenog projekta Transitous.
 

@@ -6,6 +6,9 @@ Un viatge per diversos països sovint requereix diversos bitllets de companyies 
 • L'app mostra quins bitllets necessites i enllaça amb el web de cada companyia. Quan és possible, el trajecte i la data ja estan emplenats.
 • Introdueix els preus que veus i l'app suma tot el viatge en la teva moneda.
 • Compara amb un passi Interrail per als mateixos viatgers i la mateixa classe.
+• Ja tens un passi Interrail? Mira quines reserves necessita el viatge i on fer-les.
+• Mira línies de ferri adequades al viatge i viatges per rutes panoràmiques com la Bergensbanen.
+• Tren complet? Mira altres trens al mateix tram aquell dia o torna a cercar sense ell.
 
 L'app és gratuïta, sense anuncis i sense compte. No cobra comissió ni recull dades personals. Els horaris provenen del projecte obert Transitous.
 

@@ -6,6 +6,9 @@ Kelionei per kelias šalis dažnai reikia kelių bilietų iš skirtingų geleži
 • Programėlė parodo, kokių bilietų reikia, ir nukreipia į kiekvienos geležinkelio bendrovės svetainę. Kur įmanoma, maršrutas ir data jau užpildyti.
 • Įveskite matomas kainas ir programėlė susumuos visą kelionę jūsų valiuta.
 • Palyginkite su Interrail bilietu tiems patiems keleiviams ir klasei.
+• Jau turite Interrail bilietą? Pažiūrėkite, kokių vietų rezervacijų reikia ir kur jas užsisakyti.
+• Matykite kelionei tinkančias keltų linijas ir keliones gražiais ruožais, pvz., Bergensbanen.
+• Traukinys išparduotas? Pažiūrėkite kitus traukinius tame ruože tą dieną arba ieškokite iš naujo be jo.
 
 Programėlė nemokama, be reklamų ir be paskyros. Ji neima komisinių ir nerenka asmens duomenų. Tvarkaraščiai gaunami iš atviro projekto Transitous.
 

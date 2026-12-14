@@ -6,6 +6,9 @@ En reise gjennom flere land krever ofte flere billetter fra ulike togselskaper. 
 • Appen viser hvilke billetter du trenger, og lenker til hvert togselskaps egen side. Der det er mulig, er strekning og dato allerede fylt ut.
 • Skriv inn prisene du ser, så legger appen sammen hele reisen i din valuta.
 • Sammenlign med et Interrail-pass for de samme reisende og klassen.
+• Har du allerede et Interrail-pass? Se hvilke plassbilletter reisen krever og hvor de bestilles.
+• Se ferjeruter som passer reisen, og reiser langs vakre strekninger som Bergensbanen.
+• Er et tog fullbooket? Se andre tog på samme strekning samme dag, eller søk på nytt uten det.
 
 Appen er gratis, har ingen reklame og krever ingen konto. Den tar ingen provisjon og samler ikke inn personopplysninger. Rutetidene kommer fra det åpne prosjektet Transitous.
 
