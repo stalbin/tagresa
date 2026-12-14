@@ -50,4 +50,4 @@ Skillnaden är liten åt båda hållen (3–7 %). Bytet i København är 15 minu
 
 SJ känner inte igen ”København H”, bara ”Köpenhamn H”. Appen skickar i dag bara SJ-länkar för resor inom Sverige, så det påverkar inte appen än.
 
-SBB använder ett eget id för Lindau-Reutin (8002301), inte UIC-numret 8003693. Därför ger appens SBB-länk ingen sökning för delar som börjar eller slutar i Lindau-Reutin.
+SBB använder ett eget id för Lindau-Reutin (8002301), inte UIC-numret 8003693, och stationen saknar UIC-nummer i Trainlines data. Rättat 14 dec 2026: appen använder nu SBB:s id för Lindau-Reutin.
