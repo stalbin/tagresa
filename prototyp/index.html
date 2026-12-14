@@ -998,7 +998,7 @@ function scenicDetoursHTML(shown){
   if(state.via) return "";
   const list = scenicDetours(state.from, state.to, shown);
   if(!list.length) return "";
-  return `<div class="card" style="cursor:default"><h3>🏞️ ${t("scDetTitle")}</h3><p class="hint" style="margin-top:4px">${t("scDetNote")}</p>
+  return `<div class="card" id="scenicdet" style="cursor:default"><h3>🏞️ ${t("scDetTitle")}</h3><p class="hint" style="margin-top:4px">${t("scDetNote")}</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${list.map(s=>`<a class="btn secondary" style="flex:1;min-width:140px;text-align:center;text-decoration:none" href="#" data-via="${s.n}">${s.n} ›</a>`).join("")}</div></div>`;
 }
 
@@ -1029,7 +1029,11 @@ async function renderLiveResults(demo){
       bindView(); return;
     }
     state.liveList = list;
-    const ferryTop = ferryTips(state.from, state.to).length ? `<p class="hint" style="margin-top:0"><a href="#ferries" id="toferry" style="color:var(--accent)">⛴️ ${t("ferryTitle")} ↓</a></p>` : "";
+    // Genvägar högst upp till rutorna under resultaten (färjor och vackrare vägar)
+    const shownSc = new Set(list.flatMap(a=>scenicOf(a).map(s=>s.n)));
+    const tops = [ferryTips(state.from, state.to).length ? `<a href="#ferries" data-jump="ferries" style="color:var(--accent)">⛴️ ${t("ferryTitle")} ↓</a>` : "",
+      !state.via && scenicDetours(state.from, state.to, shownSc).length ? `<a href="#scenicdet" data-jump="scenicdet" style="color:var(--accent)">🏞️ ${t("scDetTitle")} ↓</a>` : ""].filter(Boolean);
+    const ferryTop = tops.length ? `<p class="hint" style="margin-top:0">${tops.join(" · ")}</p>` : "";
     $("main").innerHTML = head + ferryTop + list.map((a,i)=>{
       const extra = Math.round((new Date(dayKey(a.last.endTime,a.last.to.tz))-new Date(dayKey(a.first.startTime,a.first.from.tz)))/864e5);
       return `<div class="card" data-i="${i}">
@@ -1048,9 +1052,9 @@ async function renderLiveResults(demo){
         <div class="ops">${a.ops.join(" · ")}</div>
         ${state.irPass?`<div class="irline" data-ir="${i}">${irCardLine(a)}</div>`:''}
       </div>`;}).join("") +
-      ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(new Set(list.flatMap(a=>scenicOf(a).map(s=>s.n)))) + `<p class="hint">${t("resultsHint")}</p>` + SRC;
+      ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(shownSc) + `<p class="hint">${t("resultsHint")}</p>` + SRC;
     bindView();
-    if($("toferry")) $("toferry").onclick=e=>{ e.preventDefault(); $("ferries").scrollIntoView({block:"start", behavior:"smooth"}); };
+    document.querySelectorAll("[data-jump]").forEach(l=>l.onclick=e=>{ e.preventDefault(); const b=$(l.dataset.jump); if(b) b.scrollIntoView({block:"start", behavior:"smooth"}); });
     document.querySelectorAll(".seeprice").forEach(l=>l.onclick=e=>{
       e.stopPropagation();
       if(l.dataset.tix!=null){ e.preventDefault(); state.liveIt=state.liveList[+l.dataset.tix]; state.screen="live"; state.scrollTix=true; render(); }
