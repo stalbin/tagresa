@@ -2016,7 +2016,7 @@ function openInfo(){
   for(const i of [1,2,3,4,5,6,14,15,16,7,8,9,10,11,12,13]){
     html+="<h3>"+esc(t("iT"+i))+"</h3>";
     let list=false;
-    for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")).split("\n")){
+    for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")+(i===12?"\n"+t("iB12b"):"")).split("\n")){
       const li=line.startsWith("- ");
       if(li && !list){ html+="<ul>"; list=true; }
       if(!li && list){ html+="</ul>"; list=false; }
