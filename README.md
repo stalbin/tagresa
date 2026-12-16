@@ -36,7 +36,7 @@ Prototypen kan också köras direkt med en lokal webbserver i `prototyp/`.
 
 Koden: [GNU Affero General Public License v3.0](LICENSE). Stationsdatan i `prototyp/stations.js` bygger på Trainlines öppna stationsdata och omfattas av ODbL 1.0. Ortnamn från Wikidata är CC0.
 
-© 2026 Clara Verba Kultur, Hässlås, Sverige.
+© 2026, se [www.claraverba.com](https://www.claraverba.com).
 
 ## Testa på Android
 
