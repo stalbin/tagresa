@@ -106,6 +106,7 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
 .mini .ring{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px;box-shadow:0 0 0 7px var(--accent-soft)}
 .mini .tl{margin-top:4px}.mini .leg{padding:2px 0 8px}
 .wdots{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}.wdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.wdots i.on{background:var(--accent)}
+[hidden]{display:none!important}
 .wnav{display:flex;gap:8px;position:sticky;bottom:-24px;background:var(--phone);padding:8px 0 24px;margin-bottom:-24px}.wnav .btn{flex:1}
 .qbtn{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;text-decoration:none;margin-inline-start:4px;vertical-align:1px}
 .irlist li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
@@ -2213,9 +2214,14 @@ function welcomePage(){
   $("wclose").textContent = t(wPage===last ? "wOk" : "next");
   $("wsheet").querySelector(".panel").scrollTop = 0;
 }
-function welcomeGo(d){ const n = wPage+d; if(n>7){ closeWelcome(); return; } if(n<0) return; wPage = n; welcomePage(); }
+function welcomeGo(d){ if(wPage<0){ closeWelcome(); return; } const n = wPage+d; if(n>7){ closeWelcome(); return; } if(n<0) return; wPage = n; welcomePage(); }
 function openWelcome(){ wPage = 0; welcomePage(); $("wsheet").classList.add("open"); }
-function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); }catch(e){} }
+function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); localStorage.setItem("tagresa-welcomed2","1"); }catch(e){} }
+// Den som redan sett den gamla välkomsttexten (före bildspelet) får en gång en kort ruta om instruktionerna med bilder.
+function openNews(){ wPage = -1;
+  $("wbody").innerHTML = `<h2>${t("newsTitle")}</h2><p>${t("newsTxt")}</p><button class="btn secondary" id="wshow" style="margin-bottom:10px">${t("newsShow")}</button>`;
+  $("wshow").onclick = openWelcome; $("wback").hidden = true; $("wclose").textContent = t("done");
+  $("wsheet").classList.add("open"); }
 // ⓘ öppnar den längre informationstexten (iT1..iT16 rubriker, iB1..iB16 text, iB4b läggs till iB4; "- " = punkt, *x* = kursiv)
 // Dricks i iOS-appen: appen skickar produkterna (namn och pris från App Store) och resultatet av köpet hit.
 window.tipProducts = list => { const box=$("tipbox"), b=$("tipbtns"); if(!box||!b||!list||!list.length) return;
@@ -2255,7 +2261,7 @@ $("wclose").onclick=()=>welcomeGo(1); $("wback").onclick=()=>welcomeGo(-1);
 { let x0=null; const w=$("wsheet"); w.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
   w.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) welcomeGo(dx<0?1:-1); }); }
 $("wsheet").onclick=e=>{ if(e.target.id==="wsheet") closeWelcome(); };
-try{ if(!localStorage.getItem("tagresa-welcomed")) openWelcome(); }catch(e){ openWelcome(); }
+try{ if(!localStorage.getItem("tagresa-welcomed")) openWelcome(); else if(!localStorage.getItem("tagresa-welcomed2")) openNews(); }catch(e){ openWelcome(); }
 $("close").onclick=()=>$("sheet").classList.remove("open");
 $("sheet").onclick=e=>{ if(e.target.id==="sheet") $("sheet").classList.remove("open"); };
 $("cur").onchange=e=>{ state.currency=e.target.value; save(); render(); };
