@@ -86,7 +86,7 @@ Startsidorna (ÖBB, Trenitalia, Italo, SNCB, ČD, DSB, CP, Elron m.fl.) går til
 En resa med färja visas bara om den är högst 25 % längre än den snabbaste resan.
 I praktiken ger det färjor främst i Norge (Hurtigruten, Bodø–Lofoten). Viking Line Stockholm–Åbo finns hos Transitous men väljs inte i vanliga sökningar mellan stationer, troligen för att terminalerna saknar gångväg till stationerna.
 
-**Tips om färjelinjer.** En lista med 70 linjer och 28 rederier visas under resultaten när omvägen via hamnarna är högst 30 % längre än fågelvägen.
+**Tips om färjelinjer.** En lista med 71 linjer och 28 rederier (Finnlines Malmö–Świnoujście tillagd 20 dec) visas under resultaten när omvägen via hamnarna är högst 30 % längre än fågelvägen.
 Öhamnar (Rønne, Palma, Bastia, Olbia, Porto Torres) visas bara när resan börjar eller slutar nära ön.
 Rederiernas startsidor svarade vid kontrollen. TT-Line, Viking Line (utom .se) och Baleària stoppar automatiska besök, så där används bara startsidan.
 I pass-läget länkar rutan till Interrails förmåner (interrail.com/en/interrail-passes/deals).
