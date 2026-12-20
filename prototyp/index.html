@@ -83,6 +83,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-s
 summary{cursor:pointer;color:var(--text);font-weight:600}
 .sheet{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;z-index:20}
 .sheet.open{display:flex}
+@media (max-width:499px){.sheet{position:fixed}}   /* på mobil följer rutorna skärmen, inte hela sidans höjd */
 .welcome{max-height:88%;overflow:auto}.welcome h2{margin:0 0 8px;font-size:20px}.welcome p{margin:0 0 10px;line-height:1.45}.welcome h3{margin:16px 0 6px;font-size:16px}.welcome ul{margin:0 0 10px;padding-inline-start:20px;line-height:1.45}.welcome li{margin-bottom:6px}.welcome a{overflow-wrap:anywhere}
 .sheet .panel{background:var(--phone);width:100%;border-radius:20px 20px 0 0;padding:18px 16px 24px}
 .toast{position:absolute;left:16px;right:16px;bottom:20px;background:var(--text);color:var(--phone);padding:12px 14px;border-radius:12px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:30}
@@ -98,6 +99,15 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
 .cmp small{display:block;color:var(--muted);font-size:12px}
 .cmp .price{font-size:16px}
 .irlist{font-size:13px;margin:6px 0 0;padding:0;list-style:none}
+/* miniatyrer av appens rutor i välkomsten och hjälpen (byggs med appens egna texter) */
+.mini{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg);margin:8px 0 12px;pointer-events:none;user-select:none;font-size:13px;line-height:1.35}
+.mini .card{margin-bottom:8px;padding:10px;cursor:default}.mini .card:last-child{margin-bottom:0}.mini .card h3{font-size:14px}
+.mini .field{padding:6px 10px;margin-bottom:6px}.mini .field div{font-size:14px}.mini .btn{padding:8px;font-size:13px}.mini .price{font-size:14px}
+.mini .ring{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px;box-shadow:0 0 0 7px var(--accent-soft)}
+.mini .tl{margin-top:4px}.mini .leg{padding:2px 0 8px}
+.wdots{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}.wdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.wdots i.on{background:var(--accent)}
+.wnav{display:flex;gap:8px;position:sticky;bottom:-24px;background:var(--phone);padding:8px 0 24px;margin-bottom:-24px}.wnav .btn{flex:1}
+.qbtn{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;text-decoration:none;margin-inline-start:4px;vertical-align:1px}
 .irlist li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
 .irlist li:last-child{border-bottom:0}
 .verdict{font-size:14px;font-weight:600;margin:4px 0 8px}
@@ -164,10 +174,8 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
   </div>
   <div class="sheet" id="wsheet">
     <div class="panel welcome">
-      <h2 data-t="wTitle">Välkommen!</h2>
-      <p data-t="w1"></p><p data-t="w2"></p><p data-t="w3"></p>
-      <p class="hint" data-t="w4"></p>
-      <button class="btn" id="wclose" data-t="wOk">Kom igång</button>
+      <div id="wbody"></div>
+      <div class="wnav"><button class="btn secondary" id="wback" hidden>Tillbaka</button><button class="btn" id="wclose">Kom igång</button></div>
     </div>
   </div>
   <div class="sheet" id="isheet">
@@ -1096,7 +1104,7 @@ async function renderLiveResults(demo){
         <div class="ops">${a.ops.join(" · ")}</div>
         ${state.irPass?`<div class="irline" data-ir="${i}">${irCardLine(a)}</div>`:''}
       </div>`;}).join("") +
-      ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(shownSc) + `<p class="hint">${t("resultsHint")}</p>` + SRC;
+      ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(shownSc) + `<p class="hint">${t("resultsHint")} ${qBtn(3)}</p>` + SRC;
     bindView();
     document.querySelectorAll("[data-jump]").forEach(l=>l.onclick=e=>{ e.preventDefault(); const b=$(l.dataset.jump); if(b) b.scrollIntoView({block:"start", behavior:"smooth"}); });
     document.querySelectorAll(".seeprice").forEach(l=>l.onclick=e=>{
@@ -1988,7 +1996,7 @@ function renderLiveDetail(){
     const optHTML = opt.length ? `<h4 style="margin-top:14px">💺 ${t("optTitle")}</h4><p class="why">${t("optNote")}</p><ul class="irlist">${opt.map(({l,w})=>`<li style="display:block;padding:8px 0"><div><strong>${hm(l.startTime,l.from.tz)} ${[l.displayName||l.routeShortName, latinTxt(l.agencyName,l.from)].filter(Boolean).join(" · ")}: ${shortName(l.from.name)}–${shortName(l.to.name)}</strong></div>
       <a class="btn secondary" style="display:block;text-align:center;text-decoration:none;margin-top:6px" href="${w.url}" target="_blank" rel="noopener">${t("rwBookAt",{seller:w.seller})} ›</a></li>`).join("")}</ul>` : "";
     if(!ir.outside.length) html += `<div class="block" id="resfirst" style="margin-top:14px">${ir.res.length ? resWhereHTML(ir).replace('<h4 style="margin-top:14px">','<h4>').replace('</h4>',`</h4><p class="why">${t("tkPassHint")}</p>`) : `<h4>🎟️ ${t("rwTitle")}</h4><p class="why">${t("noRes")}</p>`}${optHTML}</div>`; }
-  html += `<div class="block" id="tix" style="margin-top:14px"><h4>${t("tixTitle")}</h4>
+  html += `<div class="block" id="tix" style="margin-top:14px"><h4>${t("tixTitle")} ${qBtn(4)}</h4>
     <p class="why">${t("tixWhy")}</p>
     ${parts.map((p,idx)=> p.local
       ? `<div class="stop" style="margin:10px 0"><div><strong>🚇 ${p.line?p.line+": ":""}${p.from} → ${p.to}</strong></div><div style="margin-top:2px">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent)">${p.seller} ›</a>`:""}</div></div>`
@@ -2106,16 +2114,61 @@ function openSheet(){
   $("sheet").classList.add("open");
 }
 $("gear").onclick=openSheet;
-// välkomstrutan: visas första gången, öppnas igen med ⓘ
+// Miniatyrer av appens rutor till välkomsten och hjälpen. Bygger på appens egna texter, så de följer språket.
+// Exemplet Stockholm–Berlin är påhittat (tider och priser är bara illustration).
+function miniHTML(kind){
+  const cur = state.currency, money = eur => RATES[cur] ? fmt(fromEUR(eur,cur),cur) : fmt(eur,"EUR");
+  const card = (dep, arr, chips, ops, ring) => `<div class="card"><div class="top"><h3>${dep} → ${arr}</h3><div class="price"><span class="${ring?'ring':''}" style="font-size:13px;color:var(--accent)">${t("seePrices")} · ${t("buysN",{n:2})} ›</span></div></div>
+    <div class="times">Stockholm C → Berlin Hbf</div><div class="chips">${chips}</div><div class="times" style="font-size:12px">${ops}</div></div>`;
+  const part = (from, to, op, ring) => `<div style="margin:8px 0"><div style="font-size:12px"><strong>${from} → ${to}</strong> <span class="orig">${op}</span></div>
+    <div class="btn secondary ${ring?'ring':''}" style="text-align:center;margin-top:4px">${t("seeAt",{seller:op})} ›</div></div>`;
+  switch(kind){
+    case "search": return `<div class="mini"><div class="ring" style="padding:2px">
+      <div class="field"><small>${t("from")}</small><div>Stockholm C</div></div><div class="field"><small>${t("to")}</small><div>Berlin Hbf</div></div>
+      <div class="field" style="margin-bottom:0"><small>${t("date")}</small><div>2027-05-14</div></div></div>
+      <div class="btn" style="text-align:center;margin-top:10px">${t("search")}</div></div>`;
+    case "results": return `<div class="mini">${card("06:21","19:12",`<span class="chip good">${t("best")}</span><span class="chip">${t("changesN",{n:2})}</span>`,"SJ · DSB · DB",true)}
+      ${card("10:21","23:05",`<span class="chip">${t("changesN",{n:3})}</span>`,"SJ · DB",false)}</div>`;
+    case "buy": case "parts": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">${t("tixTitle")}</h4>
+      ${part("Stockholm C","København H","SJ",kind==="buy")}${part("København H","Berlin Hbf","DB",kind==="buy")}
+      ${kind==="parts"?"":`<div class="why" style="margin:4px 0 0">${t("tixPickDep",{time:"06:21"})}</div>`}</div></div>`;
+    case "links": return `<div class="mini"><div class="card">${part("Stockholm C","København H","SJ",true)}
+      <div class="why" style="margin:4px 0 0"><span class="ring" style="padding:0 2px">${t("tixPickDep",{time:"06:21"})}</span></div></div></div>`;
+    case "prices": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">🧾 ${t("plTitle")}</h4><ul class="irlist">
+      <li><span>Stockholm C → København H<br><span class="orig">SJ</span></span><span>${money(89)}</span></li>
+      <li><span>København H → Berlin Hbf<br><span class="orig">DB</span></span><span>${money(54.9)}</span></li></ul>
+      <div class="cmp ring" style="grid-template-columns:1fr;margin-top:8px"><div class="win"><small>${t("total")}, ${t("xOfYBuys",{a:2,b:2})}</small><div class="price">≈ ${money(143.9)}</div></div></div></div></div>`;
+    case "irpass": return `<div class="mini"><div class="card ring"><h4 style="margin:0 0 4px">🎟️ ${t("rwTitle")}</h4>
+      <div style="font-size:12px"><strong>06:21 Stockholm C → København H</strong></div><div class="btn secondary" style="text-align:center;margin-top:4px">${t("rwBookAt",{seller:"SJ"})} ›</div></div></div>`;
+    case "ferry": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">⛴️ ${t("ferryTitle")}</h4><div style="font-size:13px"><strong>Gedser → Rostock</strong></div>
+      <div class="btn secondary" style="text-align:center;margin-top:4px">Scandlines ›</div>
+      <div class="ring" style="margin-top:8px;color:var(--accent);font-size:13px;padding:2px 4px">🚌 ${t("portBusTo",{st:"Nykøbing F", port:"Gedser"})}</div></div></div>`;
+  }
+  return "";
+}
+// välkomstrutan: först introduktionen, sedan fyra steg med miniatyrer (svep eller knappar)
+let wPage = 0;
+function welcomePage(){
+  const steps = [["search","wS1"],["results","wS2"],["buy","wS3"],["prices","wS4"]], last = steps.length;
+  const body = wPage===0
+    ? `<h2>${t("wTitle")}</h2><p>${t("w1")}</p><p>${t("w2")}</p><p>${t("w3")}</p><p class="hint">${t("w4")}</p>`
+    : `<h2>${wPage}. ${t("wS"+wPage+"t")}</h2><p>${t(steps[wPage-1][1])}</p>${miniHTML(steps[wPage-1][0])}`;
+  $("wbody").innerHTML = body + `<div class="wdots">${[0,...steps.keys()].map((_,i)=>`<i class="${i===wPage?'on':''}"></i>`).join("")}</div>`;
+  $("wback").hidden = wPage===0; $("wback").textContent = t("back");
+  $("wclose").textContent = t(wPage===last ? "wOk" : "next");
+  $("wsheet").querySelector(".panel").scrollTop = 0;
+}
+function welcomeGo(d){ const n = wPage+d; if(n>4){ closeWelcome(); return; } if(n<0) return; wPage = n; welcomePage(); }
+function openWelcome(){ wPage = 0; welcomePage(); $("wsheet").classList.add("open"); }
 function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); }catch(e){} }
 // ⓘ öppnar den längre informationstexten (iT1..iT16 rubriker, iB1..iB16 text, iB4b läggs till iB4; "- " = punkt, *x* = kursiv)
-function openInfo(){
+function openInfo(sec){
   const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   let html="";
   for(const i of [1,2,3,4,5,6,14,15,16,7,8,9,10,11,12,13]){
-    html+="<h3>"+esc(t("iT"+i))+"</h3>";
+    html+=`<h3 id="ih${i}">`+esc(t("iT"+i))+"</h3>"+({3:miniHTML("parts"),4:miniHTML("links"),14:miniHTML("irpass"),15:miniHTML("ferry")}[i]||"");
     let list=false;
-    for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")+(i===12?"\n"+t("iB12b"):"")).split("\n")){
+    for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")+(i===12?"\n"+t("iB12b"):"")+(i===8?"\n"+t("iB8b"):"")).split("\n")){
       const li=line.startsWith("- ");
       if(li && !list){ html+="<ul>"; list=true; }
       if(!li && list){ html+="</ul>"; list=false; }
@@ -2126,15 +2179,20 @@ function openInfo(){
     }
     if(list) html+="</ul>";
   }
-  $("itext").innerHTML=html; $("isheet").scrollTop=0; $("isheet").querySelector(".panel").scrollTop=0;
+  $("itext").innerHTML=html; $("isheet").scrollTop=0; const pn=$("isheet").querySelector(".panel"); pn.scrollTop=0;
   $("isheet").classList.add("open");
+  if(sec){ const h=$("ih"+sec); if(h) pn.scrollTop = h.offsetTop - pn.offsetTop - 8; }   // ?-knapparna öppnar rätt avsnitt
 }
-$("info").onclick=openInfo;
+$("info").onclick=()=>openInfo();
+document.addEventListener("click", e=>{ const q=e.target.closest("[data-help]"); if(q){ e.preventDefault(); openInfo(+q.dataset.help); } });
+function qBtn(sec){ return `<a href="#" class="qbtn" data-help="${sec}" aria-label="${t("about")}">?</a>`; }
 $("iclose").onclick=()=>$("isheet").classList.remove("open");
 $("isheet").onclick=e=>{ if(e.target.id==="isheet") $("isheet").classList.remove("open"); };
-$("wclose").onclick=closeWelcome;
+$("wclose").onclick=()=>welcomeGo(1); $("wback").onclick=()=>welcomeGo(-1);
+{ let x0=null; const w=$("wsheet"); w.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
+  w.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) welcomeGo(dx<0?1:-1); }); }
 $("wsheet").onclick=e=>{ if(e.target.id==="wsheet") closeWelcome(); };
-try{ if(!localStorage.getItem("tagresa-welcomed")) $("wsheet").classList.add("open"); }catch(e){ $("wsheet").classList.add("open"); }
+try{ if(!localStorage.getItem("tagresa-welcomed")) openWelcome(); }catch(e){ openWelcome(); }
 $("close").onclick=()=>$("sheet").classList.remove("open");
 $("sheet").onclick=e=>{ if(e.target.id==="sheet") $("sheet").classList.remove("open"); };
 $("cur").onchange=e=>{ state.currency=e.target.value; save(); render(); };
