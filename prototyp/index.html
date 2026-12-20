@@ -2115,41 +2115,86 @@ function openSheet(){
 }
 $("gear").onclick=openSheet;
 // Miniatyrer av appens rutor till välkomsten och hjälpen. Bygger på appens egna texter, så de följer språket.
-// Exemplet Stockholm–Berlin är påhittat (tider och priser är bara illustration).
+// Exempelresa per språk i bilderna: från-station i ett land med språket, ett byte, två bolag (= 2 köp).
+// [från, byte, till, bolag 1, bolag 2, avgång, ankomst, avgång 2, ankomst 2, pris 1 €, pris 2 €]. Påhittade tider och priser, bara illustration.
+// Arabiska, armeniska och georgiska saknar tågland i Europa och får Paris–Berlin.
+const EX_PB = ["Paris Est","Frankfurt (Main) Hbf","Berlin Hbf","SNCF","DB","07:55","16:08","09:55","18:21",69,49.9];
+const EX = {
+  sv:["Stockholm C","København H","Berlin Hbf","SJ","DB","06:21","19:12","10:21","23:05",89,54.9],
+  nb:["Oslo S","Göteborg C","København H","Vy","SJ","07:03","15:48","11:03","19:40",45,39],
+  da:["København H","Hamburg Hbf","Amsterdam Centraal","DSB","DB","07:36","18:01","09:36","20:01",59,49.9],
+  is:["København H","Hamburg Hbf","Berlin Hbf","DSB","DB","07:36","15:04","09:36","17:04",59,29.9],
+  fi:["Stockholm C","København H","Hamburg Hbf","SJ","DB","06:21","17:13","08:21","19:13",89,49.9],
+  et:["Tallinn","Valga","Rīga","Elron","Vivi","06:54","13:10","15:02","21:30",15,9],
+  lv:["Rīga","Vilnius","Warszawa Centralna","LTG Link","PKP Intercity","06:40","17:55","11:30","22:40",25,35],
+  lt:["Vilnius","Kaunas","Warszawa Centralna","LTG Link","PKP Intercity","06:12","15:30","10:05","19:35",9,35],
+  pl:["Warszawa Centralna","Berlin Hbf","Amsterdam Centraal","PKP Intercity","DB","06:35","19:02","08:35","21:02",39,59.9],
+  de:["München Hbf","Wien Hbf","Budapest-Keleti","ÖBB","MÁV","07:28","16:19","09:28","18:19",49.9,29],
+  nl:["Amsterdam Centraal","Köln Hbf","München Hbf","NS","DB","07:00","15:28","09:00","17:28",39,59.9],
+  en:["London St Pancras International","Bruxelles-Midi","Köln Hbf","Eurostar","DB","07:01","14:15","09:01","16:15",89,29.9],
+  fr:["Paris Gare de Lyon","Milano Centrale","Roma Termini","SNCF","Trenitalia","06:26","16:10","10:26","20:10",59,45],
+  es:["Madrid Puerta de Atocha","Barcelona Sants","Marseille Saint-Charles","Renfe","SNCF","07:00","16:27","09:00","18:27",45,49],
+  ca:["Barcelona Sants","Lyon Part-Dieu","Genève","Renfe","SNCF","08:25","16:20","10:25","18:20",59,25],
+  pt:["Porto Campanhã","Vigo-Guixar","Madrid Chamartín","CP","Renfe","07:52","17:03","13:00","22:20",15,39],
+  it:["Milano Centrale","Zürich HB","Frankfurt (Main) Hbf","SBB","DB","07:10","15:13","09:10","17:13",39,49.9],
+  cs:["Praha hl.n.","Wien Hbf","Venezia Santa Lucia","ČD","ÖBB","06:52","19:05","08:52","21:05",29,39.9],
+  sk:["Bratislava hl.st.","Wien Hbf","Salzburg Hbf","ZSSK","ÖBB","06:38","11:08","08:38","13:08",9,29.9],
+  sl:["Ljubljana","Villach Hbf","München Hbf","SŽ","ÖBB","07:05","13:33","11:05","17:33",19,39.9],
+  hr:["Zagreb Glavni kolodvor","Ljubljana","Wien Hbf","HŽPP","ÖBB","07:15","15:47","09:15","17:47",15,39.9],
+  bs:["Zagreb Glavni kolodvor","Wien Hbf","München Hbf","HŽPP","ÖBB","07:15","18:28","09:15","20:28",29,49.9],
+  sr:["Beograd Centar","Subotica","Budapest-Keleti","Srbijavoz","MÁV","06:00","12:40","10:00","16:40",9,25],
+  mk:["Скопје","Гевгелија","Θεσσαλονίκη","ЖРСМ","Hellenic Train","07:30","13:50","15:30","21:50",8,9],
+  bg:["София","Русе","București Nord","БДЖ","CFR Călători","07:00","15:45","16:00","00:40",15,12],
+  ro:["București Nord","Budapest-Keleti","Wien Hbf","CFR Călători","MÁV","06:45","22:59","15:30","10:19",49,19],
+  hu:["Budapest-Keleti","Wien Hbf","München Hbf","MÁV","ÖBB","06:40","15:32","08:40","17:32",19,49.9],
+  el:["Θεσσαλονίκη","Σόφια","București Nord","Hellenic Train","БДЖ","07:00","22:05","15:00","06:30",19,25],
+  sq:["Podgorica","Beograd Centar","Budapest-Keleti","ŽPCG","Srbijavoz","09:00","22:10","21:00","10:15",24,25],
+  mt:["Catania Centrale","Roma Termini","Milano Centrale","Trenitalia","Italo","07:05","19:15","09:05","21:15",49.9,39.9],
+  tr:["İstanbul (Halkalı)","Sofia","București Nord","TCDD","БДЖ","22:40","14:10","22:40","19:55",25,15],
+  uk:["Київ-Пасажирський","Przemyśl Główny","Kraków Główny","Укрзалізниця","PKP Intercity","06:52","19:45","18:23","10:05",35,15],
+  ar:EX_PB, hy:EX_PB, ka:EX_PB};
+// Färjan i bilden: [från, till, rederi, station, hamn]. Annars Gedser–Rostock.
+const EX_FERRY = { fi:["Helsinki","Tallinn","Tallink","Helsinki","Helsinki"], et:["Tallinn","Helsinki","Tallink","Tallinn","Tallinn"],
+  mt:["Valletta","Pozzallo","Virtu Ferries","Modica","Pozzallo"], el:["Πάτρα","Ancona","Superfast","Πάτρα","Πάτρα"],
+  it:["Ancona","Split","Jadrolinija","Ancona","Ancona"], hr:["Split","Ancona","Jadrolinija","Split","Split"],
+  nb:["Oslo","Kiel","Color Line","Oslo S","Oslo (Hjortneskaia)"], pl:["Gdynia","Karlskrona","Stena Line","Gdynia Główna","Gdynia"],
+  en:["Holyhead","Dublin","Irish Ferries","Holyhead","Holyhead"], es:["Algeciras","Tanger Med","FRS","Algeciras","Algeciras"] };
 function miniHTML(kind){
   const cur = state.currency, money = eur => RATES[cur] ? fmt(fromEUR(eur,cur),cur) : fmt(eur,"EUR");
+  const [A,B,C,O1,O2,D1,R1,D2,R2,P1,P2] = EX[LANG] || EX_PB, SUM = Math.round((P1+P2)*100)/100;
+  const [FA,FB,FO,FS,FP] = EX_FERRY[LANG] || ["Gedser","Rostock","Scandlines","Nykøbing F","Gedser"];
   const card = (dep, arr, chips, ops, ring) => `<div class="card"><div class="top"><h3>${dep} → ${arr}</h3><div class="price"><span class="${ring?'ring':''}" style="font-size:13px;color:var(--accent)">${t("seePrices")} · ${t("buysN",{n:2})} ›</span></div></div>
-    <div class="times">Stockholm C → Berlin Hbf</div><div class="chips">${chips}</div><div class="times" style="font-size:12px">${ops}</div></div>`;
+    <div class="times">${A} → ${C}</div><div class="chips">${chips}</div><div class="times" style="font-size:12px">${ops}</div></div>`;
   const part = (from, to, op, ring) => `<div style="margin:8px 0"><div style="font-size:12px"><strong>${from} → ${to}</strong> <span class="orig">${op}</span></div>
     <div class="btn secondary ${ring?'ring':''}" style="text-align:center;margin-top:4px">${t("seeAt",{seller:op})} ›</div></div>`;
   switch(kind){
     case "search": return `<div class="mini"><div class="ring" style="padding:2px">
-      <div class="field"><small>${t("from")}</small><div>Stockholm C</div></div><div class="field"><small>${t("to")}</small><div>Berlin Hbf</div></div>
+      <div class="field"><small>${t("from")}</small><div>${A}</div></div><div class="field"><small>${t("to")}</small><div>${C}</div></div>
       <div class="field" style="margin-bottom:0"><small>${t("date")}</small><div>2027-05-14</div></div></div>
       <div class="btn" style="text-align:center;margin-top:10px">${t("search")}</div></div>`;
-    case "results": return `<div class="mini">${card("06:21","19:12",`<span class="chip good">${t("best")}</span><span class="chip">${t("changesN",{n:2})}</span>`,"SJ · DSB · DB",true)}
-      ${card("10:21","23:05",`<span class="chip">${t("changesN",{n:3})}</span>`,"SJ · DB",false)}</div>`;
+    case "results": return `<div class="mini">${card(D1,R1,`<span class="chip good">${t("best")}</span><span class="chip">${t("changesN",{n:1})}</span>`,`${O1} · ${O2}`,true)}
+      ${card(D2,R2,`<span class="chip">${t("changesN",{n:2})}</span>`,`${O1} · ${O2}`,false)}</div>`;
     case "buy": case "parts": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">${t("tixTitle")}</h4>
-      ${part("Stockholm C","København H","SJ",kind==="buy")}${part("København H","Berlin Hbf","DB",kind==="buy")}
-      ${kind==="parts"?"":`<div class="why" style="margin:4px 0 0">${t("tixPickDep",{time:"06:21"})}</div>`}</div></div>`;
-    case "links": return `<div class="mini"><div class="card">${part("Stockholm C","København H","SJ",true)}
-      <div class="why" style="margin:4px 0 0"><span class="ring" style="padding:0 2px">${t("tixPickDep",{time:"06:21"})}</span></div></div></div>`;
+      ${part(A,B,O1,kind==="buy")}${part(B,C,O2,kind==="buy")}
+      ${kind==="parts"?"":`<div class="why" style="margin:4px 0 0">${t("tixPickDep",{time:D1})}</div>`}</div></div>`;
+    case "links": return `<div class="mini"><div class="card">${part(A,B,O1,true)}
+      <div class="why" style="margin:4px 0 0"><span class="ring" style="padding:0 2px">${t("tixPickDep",{time:D1})}</span></div></div></div>`;
     case "prices": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">🧾 ${t("plTitle")}</h4><ul class="irlist">
-      <li><span>Stockholm C → København H<br><span class="orig">SJ</span></span><span>${money(89)}</span></li>
-      <li><span>København H → Berlin Hbf<br><span class="orig">DB</span></span><span>${money(54.9)}</span></li></ul>
-      <div class="cmp ring" style="grid-template-columns:1fr;margin-top:8px"><div class="win"><small>${t("total")}, ${t("xOfYBuys",{a:2,b:2})}</small><div class="price">≈ ${money(143.9)}</div></div></div></div>
-      ${(()=>{ const ps=PASSES.find(p=>p.days>=1), pass=ps.price[2].adult, tixWin = 143.9 <= pass;
+      <li><span>${A} → ${B}<br><span class="orig">${O1}</span></span><span>${money(P1)}</span></li>
+      <li><span>${B} → ${C}<br><span class="orig">${O2}</span></span><span>${money(P2)}</span></li></ul>
+      <div class="cmp ring" style="grid-template-columns:1fr;margin-top:8px"><div class="win"><small>${t("total")}, ${t("xOfYBuys",{a:2,b:2})}</small><div class="price">≈ ${money(SUM)}</div></div></div></div>
+      ${(()=>{ const ps=PASSES.find(p=>p.days>=1), pass=ps.price[2].adult, tixWin = SUM <= pass;
         return `<div class="card ring" style="margin-top:8px"><h4 style="margin:0 0 6px">🎫 ${t("cmpTitle")}</h4><div class="cmp" style="margin-bottom:6px">
-        <div class="${tixWin?'win':''}"><small>${t("regTix")}</small><div class="price">≈ ${money(143.9)}</div><small>${t("yourPrices",{n:2})}</small></div>
+        <div class="${tixWin?'win':''}"><small>${t("regTix")}</small><div class="price">≈ ${money(SUM)}</div><small>${t("yourPrices",{n:2})}</small></div>
         <div class="${tixWin?'':'win'}"><small>${t("irCls",{cls:t("cls2")})}</small><div class="price">≈ ${money(pass)}</div><small>${t("passFor",{p:ps.days,n:1})}</small></div></div>
-        <div class="verdict" style="font-size:13px;margin:0">${tixWin?t("vTix"):t("vIrRes",{diff:money(143.9-pass),res:""}).trim()}</div></div>`; })()}</div>`;
+        <div class="verdict" style="font-size:13px;margin:0">${tixWin?t("vTix"):t("vIrRes",{diff:money(SUM-pass),res:""}).trim()}</div></div>`; })()}</div>`;
     case "irpass": return `<div class="mini"><div class="card ring"><h4 style="margin:0 0 4px">🎟️ ${t("rwTitle")}</h4>
-      <div style="font-size:12px"><strong>06:21 Stockholm C → København H</strong></div><div class="btn secondary" style="text-align:center;margin-top:4px">${t("rwBookAt",{seller:"SJ"})} ›</div></div></div>`;
+      <div style="font-size:12px"><strong>${D1} ${A} → ${B}</strong></div><div class="btn secondary" style="text-align:center;margin-top:4px">${t("rwBookAt",{seller:O1})} ›</div></div></div>`;
     case "choices": { const f=(lab,opts,on,why)=>`<div class="field" style="margin-bottom:8px"><small>${t(lab)}</small><div class="chips" style="margin-top:4px">${opts.map((o,i)=>`<span class="chip ${i===on?'good':''}">${o}</span>`).join("")}</div><p class="why" style="margin:6px 0 0">${t(why)}</p></div>`;
       return `<div class="mini">${f("tkLabel",[t("tkFull"),t("tkPass")],0,"chTk")}${f("wish",[t("wishNight"),t("wishDay"),t("wishFew"),t("wishScenic")],0,"chWish")}${f("xfer",[t("xferShort"),...[30,45,60].map(m=>t("xferMin",{m}))],3,"chXfer")}</div>`; }
-    case "ferry": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">⛴️ ${t("ferryTitle")}</h4><div style="font-size:13px"><strong>Gedser → Rostock</strong></div>
-      <div class="btn secondary" style="text-align:center;margin-top:4px">Scandlines ›</div>
-      <div class="ring" style="margin-top:8px;color:var(--accent);font-size:13px;padding:2px 4px">🚌 ${t("portBusTo",{st:"Nykøbing F", port:"Gedser"})}</div></div></div>`;
+    case "ferry": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">⛴️ ${t("ferryTitle")}</h4><div style="font-size:13px"><strong>${FA} → ${FB}</strong></div>
+      <div class="btn secondary" style="text-align:center;margin-top:4px">${FO} ›</div>
+      <div class="ring" style="margin-top:8px;color:var(--accent);font-size:13px;padding:2px 4px">🚌 ${t("portBusTo",{st:FS, port:FP})}</div></div></div>`;
   }
   return "";
 }
