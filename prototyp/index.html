@@ -1454,6 +1454,8 @@ const FERRY_OPS = {
   scandlines:{name:"Scandlines", re:/Scandlines/i, url:()=>"https://www.scandlines."+({de:"de",da:"dk",sv:"se"}[LANG]||"com")},
   po:       {name:"P&O Ferries", re:/P&O/i, url:()=>"https://www.poferries.com/"+(["fr","nl","de"].includes(LANG)?LANG:"")},
   irish:    {name:"Irish Ferries", re:/Irish Ferries/i, url:()=>"https://www.irishferries.com/"},
+  steampacket:{name:"Isle of Man Steam Packet", re:/Steam Packet/i, url:()=>"https://www.steam-packet.com/"},
+  condor:   {name:"Condor Ferries", re:/Condor/i, url:()=>"https://www.condorferries.co.uk/"},
   brittany: {name:"Brittany Ferries", re:/Brittany/i, url:()=>({fr:"https://www.brittany-ferries.fr/",en:"https://www.brittany-ferries.co.uk/"}[LANG]||"https://www.brittanyferries.com/")},
   grimaldi: {name:"Grimaldi Lines", re:/Grimaldi/i, url:()=>"https://www.grimaldi-lines.com/"+L_EN("it","it/","en/")},
   minoan:   {name:"Minoan Lines", re:/Minoan/i, url:()=>"https://www.minoan.gr/"},
@@ -1477,10 +1479,10 @@ const PORTS = {Trelleborg:[55.369,13.150], Rostock:[54.152,12.100], "Travemünde
   Tallinn:[59.445,24.770], "Rīga":[56.970,24.100], "Umeå (Holmsund)":[63.690,20.350], Vaasa:[63.080,21.570], Oslo:[59.903,10.741], "Oslo (Hjortneskaia)":[59.907,10.709], "København":[55.698,12.595],
   Kristiansand:[58.140,8.000], Hirtshals:[57.590,9.960], Bergen:[60.390,5.320], Stavanger:[58.970,5.730], Langesund:[59.000,9.750], Sandefjord:[59.130,10.230],
   "Strömstad":[58.940,11.170], Gedser:[54.570,11.930], "Rødby":[54.655,11.352], Puttgarden:[54.501,11.226],
-  Dover:[51.127,1.334], Calais:[50.970,1.870], Dunkerque:[51.020,2.200], Newhaven:[50.790,0.060], Dieppe:[49.934,1.090], Portsmouth:[50.810,-1.090],
-  Caen:[49.280,-0.250], "Saint-Malo":[48.640,-2.020], "Le Havre":[49.480,0.110], Plymouth:[50.360,-4.160], Roscoff:[48.720,-3.970], Santander:[43.460,-3.800],
+  Dover:[51.127,1.334], Calais:[50.970,1.870], Dunkerque:[51.020,2.200], Newhaven:[50.790,0.060], Dieppe:[49.934,1.090], Portsmouth:[50.8125,-1.089],
+  Caen:[49.280,-0.250], "Saint-Malo":[48.640,-2.020], "Le Havre":[49.480,0.110], Plymouth:[50.360,-4.160], Roscoff:[48.721,-3.966], Santander:[43.460,-3.800],
   Bilbao:[43.330,-3.030], Harwich:[51.950,1.260], "Hoek van Holland":[51.980,4.130], Hull:[53.740,-0.280], Rotterdam:[51.950,4.150], Newcastle:[55.000,-1.450],
-  Amsterdam:[52.460,4.600], Holyhead:[53.310,-4.630], Dublin:[53.348,-6.199], Liverpool:[53.399,-3.012], Belfast:[54.620,-5.900], Cairnryan:[54.970,-5.020],
+  Amsterdam:[52.460,4.600], Holyhead:[53.310,-4.630], Dublin:[53.348,-6.199], Liverpool:[53.399,-3.012], "Liverpool (Pier Head)":[53.405,-2.997], Heysham:[54.033,-2.917], Douglas:[54.147,-4.475], "Cork (Ringaskiddy)":[51.829,-8.322], "St Peter Port":[49.456,-2.533], "St Helier":[49.180,-2.115], Belfast:[54.620,-5.900], Cairnryan:[54.970,-5.020],
   Larne:[54.850,-5.800], Fishguard:[52.010,-4.980], Rosslare:[52.250,-6.340], Pembroke:[51.690,-4.950], Cherbourg:[49.650,-1.620],
   Barcelona:[41.370,2.180], Palma:[39.560,2.630], "València":[39.450,-0.320], Civitavecchia:[42.090,11.790], "Porto Torres":[40.840,8.400], Genova:[44.410,8.900],
   Livorno:[43.550,10.300], Bastia:[42.700,9.450], Nice:[43.700,7.290], Olbia:[40.920,9.520], Napoli:[40.840,14.260], Palermo:[38.130,13.370],
@@ -1498,11 +1500,17 @@ const FERRIES = [
   ["Umeå (Holmsund)","Vaasa",["wasa"]], ["Oslo (Hjortneskaia)","Kiel",["color"]], ["Oslo","København",["dfds"]], ["Oslo","Frederikshavn",["stena"]], ["Kristiansand","Hirtshals",["color","fjord"]],
   ["Bergen","Hirtshals",["fjord"]], ["Stavanger","Hirtshals",["fjord"]], ["Langesund","Hirtshals",["fjord"]], ["Sandefjord","Strömstad",["color","fjord"]],
   ["Rostock","Gedser",["scandlines"]], ["Puttgarden","Rødby",["scandlines"]],
-  ["Dover","Calais",["po","dfds","irish"]], ["Dover","Dunkerque",["dfds"]], ["Newhaven","Dieppe",["dfds"]], ["Portsmouth","Caen",["brittany"]], ["Portsmouth","Saint-Malo",["brittany"]],
-  ["Portsmouth","Le Havre",["brittany"]], ["Plymouth","Roscoff",["brittany"]], ["Portsmouth","Santander",["brittany"]], ["Portsmouth","Bilbao",["brittany"]],
+  ["Dover","Calais",["po"]], ["Newhaven","Dieppe",["dfds"]], ["Portsmouth","Caen",["brittany"]], ["Portsmouth","Saint-Malo",["brittany"]],
+  ["Plymouth","Roscoff",["brittany"]], ["Portsmouth","Santander",["brittany"]], ["Portsmouth","Bilbao",["brittany"]],
   ["Harwich","Hoek van Holland",["stena"]], ["Hull","Rotterdam",["po"]], ["Newcastle","Amsterdam",["dfds"]],
-  ["Holyhead","Dublin",["stena","irish"]], ["Liverpool","Belfast",["stena"]], ["Liverpool","Dublin",["po"]], ["Cairnryan","Belfast",["stena"]], ["Cairnryan","Larne",["po"]],
-  ["Fishguard","Rosslare",["stena"]], ["Pembroke","Rosslare",["irish"]], ["Rosslare","Cherbourg",["stena","brittany"]], ["Dublin","Cherbourg",["irish"]],
+  ["Holyhead","Dublin",["stena","irish"]], ["Liverpool","Belfast",["stena"]], ["Cairnryan","Belfast",["stena"]], ["Cairnryan","Larne",["po"]],
+  ["Fishguard","Rosslare",["stena"]], ["Pembroke","Rosslare",["irish"]], ["Rosslare","Cherbourg",["brittany"]], ["Portsmouth","Cherbourg",["brittany"]], ["Plymouth","Santander",["brittany"]],
+  ["Cork (Ringaskiddy)","Roscoff",["brittany"]], ["Rosslare","Bilbao",["brittany"]],
+  ["Heysham","Douglas",["steampacket"]], ["Liverpool (Pier Head)","Douglas",["steampacket"]], ["Larne","Douglas",["steampacket"]], ["Dublin","Douglas",["steampacket"]],
+  ["Portsmouth","St Peter Port",["condor"]], ["St Peter Port","Saint-Malo",["condor"]], ["Portsmouth","St Helier",["dfds"]], ["St Helier","Saint-Malo",["dfds"]],
+  // Storbritannien och Irland kontrollerat 20 dec 2026: bara linjer som tar fotgängare (DFDS och Irish Ferries tar inga på Dover–Calais/Dunkerque;
+  // Portsmouth–Le Havre, Poole–Cherbourg och P&O Liverpool–Dublin är nedlagda; Stena har lämnat Rosslare–Cherbourg). P&O Dover–Calais: fotgängare bara dagtid.
+  ["Dublin","Cherbourg",["irish"]],
   ["Barcelona","Palma",["balearia","trasmed"]], ["València","Palma",["balearia","trasmed"]], ["Barcelona","Civitavecchia",["grimaldi"]], ["Barcelona","Porto Torres",["grimaldi"]],
   ["Civitavecchia","Olbia",["tirrenia","moby","gnv"]], ["Livorno","Bastia",["corsica","moby"]], ["Livorno","Olbia",["moby"]], ["Nice","Bastia",["corsica"]],
   ["Napoli","Palermo",["gnv","tirrenia"]], ["Genova","Palermo",["gnv"]],
@@ -1513,7 +1521,7 @@ const FERRIES = [
   ["Brindisi","Igoumenitsa",["grimaldi"]], ["Ancona","Split",["jadrolinija"]], ["Bari","Dubrovnik",["jadrolinija"]],
 ];
 // Öar utan tåg vidare (Bornholm, Mallorca, Korsika, Sardinien): linjen visas bara om resan börjar eller slutar nära ön.
-const ISLAND_PORTS = ["Rønne","Palma","Bastia","Olbia","Porto Torres"];
+const ISLAND_PORTS = ["Rønne","Palma","Bastia","Olbia","Porto Torres","Douglas","St Peter Port","St Helier"];
 // Färjelinjer som passar resan: omvägen via hamnarna är högst 30 % längre än fågelvägen mellan start och mål.
 function ferryTips(a, b){
   if(!a || !b || a.lat==null || b.lat==null) return [];
@@ -1547,7 +1555,7 @@ const IR_DEALS_URL = "https://www.interrail.com/en/interrail-passes/deals";
 // Kontrollerat hos Transitous 20 dec 2026 (t.ex. buss 740 Nykøbing F–Gedser, X85 Oldenburg–Puttgarden, 631 till Kapellskär, buss 35 till Malmö Norra Hamnen Verkö vid Finnlines terminal).
 // Saknas i Transitous: Umeå och Vasa (rederiets sida i PORT_OP nedan) samt Paldiski, Gdańsk, Dunkerque och Rotterdam (Europoort).
 const PORT_ACCESS = {Gedser:18785, "Rødby":18785, "Malmö":17523, Puttgarden:7186, Rostock:7749, Karlskrona:19116, Karlshamn:19115, "Kapellskär":19102,
-  Naantali:28909, Langesund:39745, "Göteborg (Masthugget)":17520, "Göteborg (Majnabbe)":17520, Trelleborg:38971, Gdynia:19069, Frederikshavn:18620, Dublin:26686, Liverpool:8264, "Nynäshamn":1015603706, "Stockholm (Stadsgården)":19102, "Stockholm (Värtahamnen)":19102, "Stockholm (Frihamnen)":19102, Helsinki:28744, "Rīga":28296, Oslo:39500, "Oslo (Hjortneskaia)":39500, "Kiel (Ostuferhafen)":7663, "Klaipėda":35231, "København":17515, Dieppe:186,
+  Naantali:28909, Langesund:39745, "Göteborg (Masthugget)":17520, "Göteborg (Majnabbe)":17520, Trelleborg:38971, Gdynia:19069, Frederikshavn:18620, Dublin:26686, "Cork (Ringaskiddy)":26688, "Liverpool (Pier Head)":8264, Portsmouth:7978, Roscoff:4822, Liverpool:8264, "Nynäshamn":1015603706, "Stockholm (Stadsgården)":19102, "Stockholm (Värtahamnen)":19102, "Stockholm (Frihamnen)":19102, Helsinki:28744, "Rīga":28296, Oslo:39500, "Oslo (Hjortneskaia)":39500, "Kiel (Ostuferhafen)":7663, "Klaipėda":35231, "København":17515, Dieppe:186,
   "Świnoujście":19091,   // PKP:s station ligger vid terminalen, men tågen från Tyskland (UBB) stannar i Centrum på andra sidan Świna; buss 4/5 via tunneln
   Dover:25156, Calais:148, Caen:1206, Hull:7794, Newcastle:8352, Amsterdam:5894, Belfast:8152, Cairnryan:7875, Cherbourg:83, Plymouth:8363};
 const PORT_MODES = "BUS,COACH,TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,RAIL";
