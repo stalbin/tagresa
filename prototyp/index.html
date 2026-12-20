@@ -625,6 +625,9 @@ const disp = s => !s ? "" : LANG==="sv" ? s.name : (s.ln && s.ln[LANG]!=null ? s
 // Inne i Android- eller iOS-appen (sidan läses från appens egna filer): ingen prototyptext och inget exempel med påhittade priser,
 // eftersom butikerna inte godtar demoversioner. Webbprototypen visar dem som förut.
 const IN_APP = location.protocol==="file:" || location.hostname==="appassets.androidplatform.net";
+// iOS-appen läser sidan som fil och har en dricksknapp via App Store (Apple tillåter inte länkar till egna donationer);
+// Android-appen och webben visar i stället länken till GitHub Sponsors.
+const IS_IOS = location.protocol==="file:" && !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tip);
 if(IN_APP) document.querySelectorAll(".dummy").forEach(e=>e.style.display="none");
 const isDemoTrip = () => !IN_APP && LANG==="sv" && state.from && state.to && state.from.c==="NO" && norm(state.from.name).startsWith("bergen") && state.to.c==="ES" && norm(state.to.name).startsWith("madrid");
 
@@ -2214,13 +2217,19 @@ function welcomeGo(d){ const n = wPage+d; if(n>7){ closeWelcome(); return; } if(
 function openWelcome(){ wPage = 0; welcomePage(); $("wsheet").classList.add("open"); }
 function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); }catch(e){} }
 // ⓘ öppnar den längre informationstexten (iT1..iT16 rubriker, iB1..iB16 text, iB4b läggs till iB4; "- " = punkt, *x* = kursiv)
+// Dricks i iOS-appen: appen skickar produkterna (namn och pris från App Store) och resultatet av köpet hit.
+window.tipProducts = list => { const box=$("tipbox"), b=$("tipbtns"); if(!box||!b||!list||!list.length) return;
+  b.innerHTML = list.map(p=>`<button class="btn secondary" style="flex:1;min-width:30%" data-tip="${p.id}">${p.name}<br><small>${p.price}</small></button>`).join("");
+  b.querySelectorAll("[data-tip]").forEach(x=>x.onclick=()=>{ $("tipmsg").textContent=""; window.webkit.messageHandlers.tip.postMessage({action:"buy", id:x.dataset.tip}); });
+  box.hidden = false; };
+window.tipResult = r => { const m=$("tipmsg"); if(m) m.textContent = r==="ok" ? t("tipThanks") : r==="pending" ? t("tipPending") : r==="cancel" ? "" : t("tipFail"); };
 function openInfo(sec){
   const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   let html="";
   for(const i of [1,2,3,4,5,6,14,15,16,7,8,9,10,11,12,13]){
     html+=`<h3 id="ih${i}">`+esc(t("iT"+i))+"</h3>"+({1:["search","choices","results"],3:["parts"],4:["links"],5:["prices"],14:["irpass"],15:["ferry"]}[i]||[]).map(miniHTML).join("");
     let list=false;
-    for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")+(i===12?"\n"+t("iB12b"):"")+(i===8?"\n"+t("iB8b"):"")).split("\n")){
+    for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")+(i===12?"\n"+t("iB12b")+(IS_IOS?"":"\n"+t("iB12c")):"")+(i===8?"\n"+t("iB8b"):"")).split("\n")){
       const li=line.startsWith("- ");
       if(li && !list){ html+="<ul>"; list=true; }
       if(!li && list){ html+="</ul>"; list=false; }
@@ -2231,7 +2240,9 @@ function openInfo(sec){
     }
     if(list) html+="</ul>";
   }
-  $("itext").innerHTML=html; $("isheet").scrollTop=0; const pn=$("isheet").querySelector(".panel"); pn.scrollTop=0;
+  $("itext").innerHTML=html;
+  if(IS_IOS){ const h=$("ih13"); if(h) h.insertAdjacentHTML("beforebegin",`<div id="tipbox" hidden><h3>${t("tipTitle")}</h3><p>${t("tipTxt")}</p><div id="tipbtns" style="display:flex;gap:8px;flex-wrap:wrap"></div><p class="hint" id="tipmsg"></p></div>`);
+    window.webkit.messageHandlers.tip.postMessage({action:"products"}); } $("isheet").scrollTop=0; const pn=$("isheet").querySelector(".panel"); pn.scrollTop=0;
   $("isheet").classList.add("open");
   if(sec){ const h=$("ih"+sec); if(h) pn.scrollTop = h.offsetTop - pn.offsetTop - 8; }   // ?-knapparna öppnar rätt avsnitt
 }
