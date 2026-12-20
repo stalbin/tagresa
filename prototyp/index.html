@@ -2140,6 +2140,8 @@ function miniHTML(kind){
       <div class="cmp ring" style="grid-template-columns:1fr;margin-top:8px"><div class="win"><small>${t("total")}, ${t("xOfYBuys",{a:2,b:2})}</small><div class="price">≈ ${money(143.9)}</div></div></div></div></div>`;
     case "irpass": return `<div class="mini"><div class="card ring"><h4 style="margin:0 0 4px">🎟️ ${t("rwTitle")}</h4>
       <div style="font-size:12px"><strong>06:21 Stockholm C → København H</strong></div><div class="btn secondary" style="text-align:center;margin-top:4px">${t("rwBookAt",{seller:"SJ"})} ›</div></div></div>`;
+    case "choices": { const f=(lab,opts,on,why)=>`<div class="field" style="margin-bottom:8px"><small>${t(lab)}</small><div class="chips" style="margin-top:4px">${opts.map((o,i)=>`<span class="chip ${i===on?'good':''}">${o}</span>`).join("")}</div><p class="why" style="margin:6px 0 0">${t(why)}</p></div>`;
+      return `<div class="mini">${f("tkLabel",[t("tkFull"),t("tkPass")],0,"chTk")}${f("wish",[t("wishNight"),t("wishDay"),t("wishFew"),t("wishScenic")],0,"chWish")}${f("xfer",[t("xferShort"),...[30,45,60].map(m=>t("xferMin",{m}))],3,"chXfer")}</div>`; }
     case "ferry": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">⛴️ ${t("ferryTitle")}</h4><div style="font-size:13px"><strong>Gedser → Rostock</strong></div>
       <div class="btn secondary" style="text-align:center;margin-top:4px">Scandlines ›</div>
       <div class="ring" style="margin-top:8px;color:var(--accent);font-size:13px;padding:2px 4px">🚌 ${t("portBusTo",{st:"Nykøbing F", port:"Gedser"})}</div></div></div>`;
@@ -2149,16 +2151,16 @@ function miniHTML(kind){
 // välkomstrutan: först introduktionen, sedan fyra steg med miniatyrer (svep eller knappar)
 let wPage = 0;
 function welcomePage(){
-  const steps = [["search","wS1"],["results","wS2"],["buy","wS3"],["prices","wS4"]], last = steps.length;
+  const steps = [["search","wS1"],["choices","wS5"],["results","wS2"],["buy","wS3"],["prices","wS4"]], last = steps.length;
   const body = wPage===0
     ? `<h2>${t("wTitle")}</h2><p>${t("w1")}</p><p>${t("w2")}</p><p>${t("w3")}</p><p class="hint">${t("w4")}</p>`
-    : `<h2>${wPage}. ${t("wS"+wPage+"t")}</h2><p>${t(steps[wPage-1][1])}</p>${miniHTML(steps[wPage-1][0])}`;
+    : `<h2>${wPage}. ${t(steps[wPage-1][1]+"t")}</h2><p>${t(steps[wPage-1][1])}</p>${miniHTML(steps[wPage-1][0])}`;
   $("wbody").innerHTML = body + `<div class="wdots">${[0,...steps.keys()].map((_,i)=>`<i class="${i===wPage?'on':''}"></i>`).join("")}</div>`;
   $("wback").hidden = wPage===0; $("wback").textContent = t("back");
   $("wclose").textContent = t(wPage===last ? "wOk" : "next");
   $("wsheet").querySelector(".panel").scrollTop = 0;
 }
-function welcomeGo(d){ const n = wPage+d; if(n>4){ closeWelcome(); return; } if(n<0) return; wPage = n; welcomePage(); }
+function welcomeGo(d){ const n = wPage+d; if(n>5){ closeWelcome(); return; } if(n<0) return; wPage = n; welcomePage(); }
 function openWelcome(){ wPage = 0; welcomePage(); $("wsheet").classList.add("open"); }
 function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); }catch(e){} }
 // ⓘ öppnar den längre informationstexten (iT1..iT16 rubriker, iB1..iB16 text, iB4b läggs till iB4; "- " = punkt, *x* = kursiv)
@@ -2166,7 +2168,7 @@ function openInfo(sec){
   const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   let html="";
   for(const i of [1,2,3,4,5,6,14,15,16,7,8,9,10,11,12,13]){
-    html+=`<h3 id="ih${i}">`+esc(t("iT"+i))+"</h3>"+({3:miniHTML("parts"),4:miniHTML("links"),14:miniHTML("irpass"),15:miniHTML("ferry")}[i]||"");
+    html+=`<h3 id="ih${i}">`+esc(t("iT"+i))+"</h3>"+({1:miniHTML("choices"),3:miniHTML("parts"),4:miniHTML("links"),14:miniHTML("irpass"),15:miniHTML("ferry")}[i]||"");
     let list=false;
     for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")+(i===12?"\n"+t("iB12b"):"")+(i===8?"\n"+t("iB8b"):"")).split("\n")){
       const li=line.startsWith("- ");
