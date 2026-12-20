@@ -1583,13 +1583,13 @@ const PORT_OP = {
   "Umeå (Holmsund)": {op:"Wasaline", url:()=>({fi:"https://www.wasaline.com/fi/jatkoyhteysliikenne-uumajassa/", sv:"https://www.wasaline.com/anslutningstrafik-i-umea/"}[LANG]||"https://www.wasaline.com/en/transfer-traffic-in-umea/")},
   Vaasa:  {op:"Wasaline", url:()=>({fi:"https://www.wasaline.com/fi/jatkoyhteysliikenne-vaasassa/", sv:"https://www.wasaline.com/anslutningstrafik-i-vasa/"}[LANG]||"https://www.wasaline.com/en/transfer-traffic-in-vasa/")},
 };
-function portBusLink(port, dir){
+function portBusLink(port, dir, at){
   const o = PORT_OP[port];
   if(o) return `<div style="margin-top:6px"><a href="${o.url()}" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px">🚌 ${t("portBusOp",{port, op:o.op})} ›</a></div>`;
   const s = ST_BY_ID.get(PORT_ACCESS[port]);
   if(!s) return "";
   const k = port+"|"+dir;
-  return `<div style="margin-top:6px"><a href="#" data-pbus="${k}" style="color:var(--accent);font-size:14px">🚌 ${t(dir==="to"?"portBusTo":"portBusFrom",{st:disp(s), port})}</a><div class="hint" data-pbusout="${k}"></div></div>`;
+  return `<div style="margin-top:6px"><a href="#" data-pbus="${k}"${at?` data-pbat="${at}"`:""} style="color:var(--accent);font-size:14px">🚌 ${t(dir==="to"?"portBusTo":"portBusFrom",{st:disp(s), port})}</a><div class="hint" data-pbusout="${k}"></div></div>`;
 }
 // Bussar mellan station och hamn samma dag, hämtas först när man klickar (sparar anrop till Transitous).
 async function portBus(a){
@@ -1611,15 +1611,24 @@ async function portBus(a){
     }
     const icon = m => ({BUS:"🚌",COACH:"🚌",TRAM:"🚊",SUBWAY:"🚇"})[m] || "🚆";
     const seen = new Set();
-    const rows = (j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK") && dayKey(it.startTime,it.legs[0].from.tz)===state.date)
-      .filter(it=>!seen.has(it.startTime) && seen.add(it.startTime))
-      .map(it=>{ const L=it.legs.filter(l=>l.mode!=="WALK"), f=it.legs[0], e=it.legs[it.legs.length-1];
+    const its = (j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK") && dayKey(it.startTime,it.legs[0].from.tz)===state.date)
+      .filter(it=>!seen.has(it.startTime) && seen.add(it.startTime));
+    const goTo = a.dataset.pbat ? Math.max(0, its.findIndex(it=>it.startTime>=a.dataset.pbat)) : 0;
+    const rows = its.map(it=>{ const L=it.legs.filter(l=>l.mode!=="WALK"), f=it.legs[0], e=it.legs[it.legs.length-1];
         return `${hm(it.startTime,f.from.tz)}–${hm(it.endTime,e.to.tz)} · ${L.map(l=>icon(l.mode)+" "+latinTxt(l.routeShortName||"").replace(/[<>&"]/g,"")).join(" + ")} · ${durTxt(Math.round(it.duration/60))}`; });
     const walkTxt = walk ? "🚶 "+t("portBusWalk",{min:Math.round(walk.duration/60)}) : "";
-    out.innerHTML = rows.length ? `<div style="max-height:220px;overflow-y:auto;border:1px solid var(--line,#ccc);border-radius:8px;padding:4px 8px;margin:4px 0">${rows.join("<br>")}</div>`+(walkTxt?walkTxt+"<br>":"")+`<i>${t("portBusHint")}</i>` : walkTxt || t("portBusNone");
+    out.innerHTML = rows.length ? `<div style="max-height:220px;overflow-y:auto;border:1px solid var(--line,#ccc);border-radius:8px;padding:4px 8px;margin:4px 0">${rows.map(r=>`<div>${r}</div>`).join("")}</div>`+(walkTxt?walkTxt+"<br>":"")+`<i>${t("portBusHint")}</i>` : walkTxt || t("portBusNone");
+    const box = out.firstElementChild; if(rows.length && goTo && box && box.style.overflowY){ const r = box.children[goTo]; if(r) box.scrollTop = r.offsetTop - box.offsetTop - 4; }
   }catch(e){ out.textContent = t("failed"); }
 }
 document.addEventListener("click", e=>{ const a=e.target.closest("[data-pbus]"); if(a){ e.preventDefault(); portBus(a); } });
+// Färja i en riktig resa: hamnen med känd buss (PORT_ACCESS) inom 3 km från färjans kaj.
+function nearPort(p){ let best=null, bd=3; for(const k in PORT_ACCESS){ const P=PORTS[k]; if(!P) continue; const d=km(p.lat,p.lon,P[0],P[1]); if(d<bd){ bd=d; best=k; } } return best; }
+function ferryPortBus(l){
+  const a = nearPort(l.from), b = nearPort(l.to);
+  const h = (a?portBusLink(a,"to",new Date(Date.parse(l.startTime)-3*3600e3).toISOString()):"") + (b?portBusLink(b,"from",l.endTime):"");   // listan rullar till tiden kring färjan
+  return h ? `<div style="margin:-2px 0 8px 12px">${h}</div>` : "";
+}
 // Färja i en riktig resa (Transitous): rederiets sajt om vi känner igen det, annars adressen i tidtabellsdata.
 function ferrySeller(p){
   const o = Object.values(FERRY_OPS).find(o=>o.re.test(p.op));
@@ -1965,6 +1974,7 @@ function renderLiveDetail(){
     const night = !isFerry(l) && (l.mode==="NIGHT_RAIL" || (l.duration>=5*3600 && hourIn(l.startTime,l.from.tz)>=19));
     const train = [l.displayName||l.routeShortName||l.tripShortName, latinTxt(l.agencyName, l.from)].filter(Boolean).join(" · ");
     html += `<div class="leg ${night?'night':''}"><div class="t">${night?'🌙 ':isFerry(l)?'⛴️ ':''}${hm(l.startTime,l.from.tz)} ${l.from.name} → ${hm(l.endTime,l.to.tz)} ${l.to.name}</div><div class="m">${train}${l.headsign?` ${t("towards",{h:l.headsign})}`:''} · ${durTxt(l.duration/60)}</div>${scenicAt(a,l).map(s=>`<div class="m" style="color:var(--text)">🏞️ <strong>${t("scenic")}: ${s.n}</strong> (${t("sc_"+s.k)})${s.pano?`<br><span class="orig">${t("sc_pano",{train:s.pano})}</span>`:''}</div>`).join("")}${isLocalLeg(l)||isFerry(l)?"":fullHTML(i)}</div>`;
+    if(isFerry(l)) html += ferryPortBus(l);   // buss mellan station och hamn, som i färjerutan
   });
   html += `</div>`;
   const parts = priceParts(a);
