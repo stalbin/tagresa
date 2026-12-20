@@ -2156,16 +2156,16 @@ function miniHTML(kind){
 // välkomstrutan: först introduktionen, sedan fyra steg med miniatyrer (svep eller knappar)
 let wPage = 0;
 function welcomePage(){
-  const steps = [["search","wS1"],["choices","wS5"],["results","wS2"],["buy","wS3"],["prices","wS4"]], last = steps.length;
+  const steps = [["search","wS1"],["choices","wS5"],["results","wS2"],["buy","wS3"],["prices","wS4"],["irpass","wS6","iT14"],["ferry","wS7","ferryTitle"]], last = steps.length;
   const body = wPage===0
     ? `<h2>${t("wTitle")}</h2><p>${t("w1")}</p><p>${t("w2")}</p><p>${t("w3")}</p><p>${t("w5")}</p><p class="hint">${t("w4")}</p>`
-    : `<h2>${wPage}. ${t(steps[wPage-1][1]+"t")}</h2><p>${t(steps[wPage-1][1])}</p>${miniHTML(steps[wPage-1][0])}${steps[wPage-1][1]==="wS3"?`<p>${t("wS3b")}</p>`:""}`;
+    : `<h2>${wPage}. ${t(steps[wPage-1][2]||steps[wPage-1][1]+"t")}</h2><p>${t(steps[wPage-1][1])}</p>${miniHTML(steps[wPage-1][0])}${steps[wPage-1][1]==="wS3"?`<p>${t("wS3b")}</p>`:""}`;
   $("wbody").innerHTML = body + `<div class="wdots">${[0,...steps.keys()].map((_,i)=>`<i class="${i===wPage?'on':''}"></i>`).join("")}</div>`;
   $("wback").hidden = wPage===0; $("wback").textContent = t("back");
   $("wclose").textContent = t(wPage===last ? "wOk" : "next");
   $("wsheet").querySelector(".panel").scrollTop = 0;
 }
-function welcomeGo(d){ const n = wPage+d; if(n>5){ closeWelcome(); return; } if(n<0) return; wPage = n; welcomePage(); }
+function welcomeGo(d){ const n = wPage+d; if(n>7){ closeWelcome(); return; } if(n<0) return; wPage = n; welcomePage(); }
 function openWelcome(){ wPage = 0; welcomePage(); $("wsheet").classList.add("open"); }
 function closeWelcome(){ $("wsheet").classList.remove("open"); try{ localStorage.setItem("tagresa-welcomed","1"); }catch(e){} }
 // ⓘ öppnar den längre informationstexten (iT1..iT16 rubriker, iB1..iB16 text, iB4b läggs till iB4; "- " = punkt, *x* = kursiv)
@@ -2173,7 +2173,7 @@ function openInfo(sec){
   const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   let html="";
   for(const i of [1,2,3,4,5,6,14,15,16,7,8,9,10,11,12,13]){
-    html+=`<h3 id="ih${i}">`+esc(t("iT"+i))+"</h3>"+({1:miniHTML("choices"),3:miniHTML("parts"),4:miniHTML("links"),14:miniHTML("irpass"),15:miniHTML("ferry")}[i]||"");
+    html+=`<h3 id="ih${i}">`+esc(t("iT"+i))+"</h3>"+({1:["search","choices","results"],3:["parts"],4:["links"],5:["prices"],14:["irpass"],15:["ferry"]}[i]||[]).map(miniHTML).join("");
     let list=false;
     for(const line of (t("iB"+i)+(i===4?"\n"+t("iB4b"):"")+(i===12?"\n"+t("iB12b"):"")+(i===8?"\n"+t("iB8b"):"")).split("\n")){
       const li=line.startsWith("- ");
