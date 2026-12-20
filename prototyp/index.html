@@ -1566,8 +1566,8 @@ async function portBus(a){
   if(out.innerHTML){ out.innerHTML=""; return; }
   const [port, dir] = a.dataset.pbus.split("|");
   const s = ST_BY_ID.get(PORT_ACCESS[port]), st = `${s.lat},${s.lon}`, pt = PORTS[port].join(",");
-  const q = new URLSearchParams({fromPlace: dir==="to"?st:pt, toPlace: dir==="to"?pt:st, time: state.date+"T03:00:00Z",
-    transitModes: PORT_MODES, numItineraries:"10", maxTravelTime:"300", maxPreTransitTime:"1200", maxPostTransitTime:"1200"});
+  const q = new URLSearchParams({fromPlace: dir==="to"?st:pt, toPlace: dir==="to"?pt:st, time: new Date(Date.parse(state.date+"T21:00:00Z")-86400000).toISOString(), searchWindow:"97200",   // hela dygnet i alla Europas tidszoner
+    transitModes: PORT_MODES, numItineraries:"10", maxTravelTime:"300", maxPreTransitTime:"1200", maxPostTransitTime:"1200", detailedLegs:"false"});
   out.textContent = "…";
   try{
     const get = q => tget("/api/v5/plan?"+q).catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>tget("/api/v5/plan?"+q)));   // ett nytt försök vid tillfälligt fel
@@ -1575,17 +1575,17 @@ async function portBus(a){
     const walkM = it => it.legs.filter(l=>l.mode==="WALK").reduce((a,l)=>a+l.duration,0);
     const walk = (j.direct||[]).find(d=>d.legs.every(l=>l.mode==="WALK") && d.duration<=1800);   // nära hamn: Transitous föreslår promenad
     if(walk && !(j.itineraries||[]).length){   // promenaden slog ut bussen: fråga igen utan promenad, men bara bussar som sparar gång
-      q.set("maxDirectTime","0"); q.set("searchWindow","43200"); j = await get(q);
+      q.set("maxDirectTime","0"); j = await get(q);
       j.itineraries = (j.itineraries||[]).filter(it=>walkM(it) <= walk.duration/2);
     }
     const icon = m => ({BUS:"🚌",COACH:"🚌",TRAM:"🚊",SUBWAY:"🚇"})[m] || "🚆";
     const seen = new Set();
     const rows = (j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK") && dayKey(it.startTime,it.legs[0].from.tz)===state.date)
-      .filter(it=>!seen.has(it.startTime) && seen.add(it.startTime)).slice(0,8)
+      .filter(it=>!seen.has(it.startTime) && seen.add(it.startTime))
       .map(it=>{ const L=it.legs.filter(l=>l.mode!=="WALK"), f=it.legs[0], e=it.legs[it.legs.length-1];
         return `${hm(it.startTime,f.from.tz)}–${hm(it.endTime,e.to.tz)} · ${L.map(l=>icon(l.mode)+" "+latinTxt(l.routeShortName||"").replace(/[<>&"]/g,"")).join(" + ")} · ${durTxt(Math.round(it.duration/60))}`; });
     const walkTxt = walk ? "🚶 "+t("portBusWalk",{min:Math.round(walk.duration/60)}) : "";
-    out.innerHTML = rows.length ? rows.join("<br>")+(walkTxt?"<br>"+walkTxt:"")+`<br><i>${t("portBusHint")}</i>` : walkTxt || t("portBusNone");
+    out.innerHTML = rows.length ? `<div style="max-height:220px;overflow-y:auto;border:1px solid var(--line,#ccc);border-radius:8px;padding:4px 8px;margin:4px 0">${rows.join("<br>")}</div>`+(walkTxt?walkTxt+"<br>":"")+`<i>${t("portBusHint")}</i>` : walkTxt || t("portBusNone");
   }catch(e){ out.textContent = t("failed"); }
 }
 document.addEventListener("click", e=>{ const a=e.target.closest("[data-pbus]"); if(a){ e.preventDefault(); portBus(a); } });
