@@ -1445,7 +1445,7 @@ const FERRY_OPS = {
   viking:   {name:"Viking Line", re:/Viking Line/i, url:()=>({sv:"https://www.vikingline.se/",fi:"https://www.vikingline.fi/",et:"https://www.vikingline.ee/"}[LANG]||"https://www.vikingline.com/")},
   eckero:   {name:"Eckerö Line", re:/Eckerö Line/i, url:()=>"https://www.eckeroline."+({fi:"fi",et:"ee"}[LANG]||"com")},
   finnlines:{name:"Finnlines", re:/Finnlines/i, url:()=>"https://www.finnlines.com/"+(["sv","de","fi"].includes(LANG)?LANG:"")},
-  wasa:     {name:"Wasaline", re:/Wasa ?line/i, url:()=>"https://www.wasaline.com/"+L_EN("fi","","en")},
+  wasa:     {name:"Wasaline", re:/Wasa ?line/i, url:()=>"https://www.wasaline.com/"+({sv:"",fi:"fi/"}[LANG] ?? "en/")},   // svenska utan prefix
   polferries:{name:"Polferries", re:/Polferries/i, url:()=>"https://www.polferries."+L_EN("pl","pl","com")},
   unity:    {name:"Unity Line", re:/Unity Line/i, url:()=>"https://www.unityline."+({pl:"pl",sv:"se"}[LANG]||"eu")},
   color:    {name:"Color Line", re:/Color Line/i, url:()=>"https://www.colorline."+({nb:"no",de:"de",sv:"se",da:"dk"}[LANG]||"com")},
@@ -1472,7 +1472,7 @@ const PORTS = {Trelleborg:[55.371,13.156], Rostock:[54.152,12.100], "Travemünde
   "Rønne":[55.098,14.693], "Malmö":[55.631,13.011], "Göteborg":[57.700,11.930], Kiel:[54.315,10.137], Frederikshavn:[57.440,10.546], Karlskrona:[56.110,15.660],
   Gdynia:[54.530,18.530], "Nynäshamn":[58.900,17.950], "Gdańsk":[54.390,18.670], Ventspils:[57.400,21.550], Karlshamn:[56.162,14.840], "Klaipėda":[55.700,21.130],
   "Kapellskär":[59.722,19.066], Paldiski:[59.350,24.050], Naantali:[60.470,22.020], Stockholm:[59.320,18.090], Helsinki:[60.160,24.960], Turku:[60.435,22.220],
-  Tallinn:[59.445,24.770], "Rīga":[56.970,24.100], "Umeå":[63.690,20.350], Vaasa:[63.080,21.570], Oslo:[59.900,10.740], "København":[55.700,12.600],
+  Tallinn:[59.445,24.770], "Rīga":[56.970,24.100], "Umeå (Holmsund)":[63.690,20.350], Vaasa:[63.080,21.570], Oslo:[59.900,10.740], "København":[55.700,12.600],
   Kristiansand:[58.140,8.000], Hirtshals:[57.590,9.960], Bergen:[60.390,5.320], Stavanger:[58.970,5.730], Langesund:[59.000,9.750], Sandefjord:[59.130,10.230],
   "Strömstad":[58.940,11.170], Gedser:[54.570,11.930], "Rødby":[54.655,11.352], Puttgarden:[54.501,11.226],
   Dover:[51.127,1.334], Calais:[50.970,1.870], Dunkerque:[51.020,2.200], Newhaven:[50.790,0.060], Dieppe:[49.930,1.080], Portsmouth:[50.810,-1.090],
@@ -1490,7 +1490,7 @@ const FERRIES = [
   ["Karlskrona","Gdynia",["stena"]], ["Nynäshamn","Gdańsk",["polferries"]], ["Nynäshamn","Ventspils",["stena"]], ["Karlshamn","Klaipėda",["dfds"]], ["Kiel","Klaipėda",["dfds"]],
   ["Kapellskär","Paldiski",["dfds"]], ["Kapellskär","Naantali",["finnlines"]], ["Stockholm","Helsinki",["viking","tallink"]], ["Stockholm","Turku",["viking","tallink"]],
   ["Stockholm","Tallinn",["tallink"]], ["Stockholm","Rīga",["tallink"]], ["Helsinki","Tallinn",["tallink","viking","eckero"]], ["Helsinki","Travemünde",["finnlines"]],
-  ["Umeå","Vaasa",["wasa"]], ["Oslo","Kiel",["color"]], ["Oslo","København",["dfds"]], ["Oslo","Frederikshavn",["stena"]], ["Kristiansand","Hirtshals",["color","fjord"]],
+  ["Umeå (Holmsund)","Vaasa",["wasa"]], ["Oslo","Kiel",["color"]], ["Oslo","København",["dfds"]], ["Oslo","Frederikshavn",["stena"]], ["Kristiansand","Hirtshals",["color","fjord"]],
   ["Bergen","Hirtshals",["fjord"]], ["Stavanger","Hirtshals",["fjord"]], ["Langesund","Hirtshals",["fjord"]], ["Sandefjord","Strömstad",["color","fjord"]],
   ["Rostock","Gedser",["scandlines"]], ["Puttgarden","Rødby",["scandlines"]],
   ["Dover","Calais",["po","dfds","irish"]], ["Dover","Dunkerque",["dfds"]], ["Newhaven","Dieppe",["dfds"]], ["Portsmouth","Caen",["brittany"]], ["Portsmouth","Saint-Malo",["brittany"]],
@@ -1543,7 +1543,15 @@ const PORT_ACCESS = {Gedser:18785, "Rødby":18785, "Malmö":17523, Puttgarden:71
   "Świnoujście":19091,   // PKP:s station ligger vid terminalen, men tågen från Tyskland (UBB) stannar i Centrum på andra sidan Świna; buss 4/5 via tunneln
   Dover:25156, Calais:148, Caen:1206, Hull:7794, Newcastle:8352, Amsterdam:5894, Belfast:8152, Cairnryan:7875, Cherbourg:83, Plymouth:8363};
 const PORT_MODES = "BUS,COACH,TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,RAIL";
+// Hamnar där bussen saknas i Transitous men rederiet har en egen sida om anslutningsbussen (kontrollerat 20 dec 2026):
+// Umeå (Holmsund): förbokad buss från Ålidhem och centrum, 15 min efter ankomst. Vasa: Wasabus linje 13 från Resecentrum, 1 h före avgång.
+const PORT_OP = {
+  "Umeå (Holmsund)": {op:"Wasaline", url:()=>({fi:"https://www.wasaline.com/fi/jatkoyhteysliikenne-uumajassa/", sv:"https://www.wasaline.com/anslutningstrafik-i-umea/"}[LANG]||"https://www.wasaline.com/en/transfer-traffic-in-umea/")},
+  Vaasa:  {op:"Wasaline", url:()=>({fi:"https://www.wasaline.com/fi/jatkoyhteysliikenne-vaasassa/", sv:"https://www.wasaline.com/anslutningstrafik-i-vasa/"}[LANG]||"https://www.wasaline.com/en/transfer-traffic-in-vasa/")},
+};
 function portBusLink(port, dir){
+  const o = PORT_OP[port];
+  if(o) return `<div style="margin-top:6px"><a href="${o.url()}" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px">🚌 ${t("portBusOp",{port, op:o.op})} ›</a></div>`;
   const s = ST_BY_ID.get(PORT_ACCESS[port]);
   if(!s) return "";
   const k = port+"|"+dir;
