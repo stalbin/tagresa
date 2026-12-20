@@ -2153,8 +2153,8 @@ let wPage = 0;
 function welcomePage(){
   const steps = [["search","wS1"],["choices","wS5"],["results","wS2"],["buy","wS3"],["prices","wS4"]], last = steps.length;
   const body = wPage===0
-    ? `<h2>${t("wTitle")}</h2><p>${t("w1")}</p><p>${t("w2")}</p><p>${t("w3")}</p><p class="hint">${t("w4")}</p>`
-    : `<h2>${wPage}. ${t(steps[wPage-1][1]+"t")}</h2><p>${t(steps[wPage-1][1])}</p>${miniHTML(steps[wPage-1][0])}`;
+    ? `<h2>${t("wTitle")}</h2><p>${t("w1")}</p><p>${t("w2")}</p><p>${t("w3")}</p><p>${t("w5")}</p><p class="hint">${t("w4")}</p>`
+    : `<h2>${wPage}. ${t(steps[wPage-1][1]+"t")}</h2><p>${t(steps[wPage-1][1])}</p>${miniHTML(steps[wPage-1][0])}${steps[wPage-1][1]==="wS3"?`<p>${t("wS3b")}</p>`:""}`;
   $("wbody").innerHTML = body + `<div class="wdots">${[0,...steps.keys()].map((_,i)=>`<i class="${i===wPage?'on':''}"></i>`).join("")}</div>`;
   $("wback").hidden = wPage===0; $("wback").textContent = t("back");
   $("wclose").textContent = t(wPage===last ? "wOk" : "next");
