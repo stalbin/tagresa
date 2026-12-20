@@ -1,4 +1,8 @@
-=== ar ===
+Nyheter i version 1.1 för App Store Connect. Rubrikerna är språknamnen som de står i språkmenyn uppe till höger på versionssidan.
+Klistra in texten under rubriken i rutan "What's New in This Version". Hoppa över språk som appen inte har.
+App Store saknar estniska, lettiska, litauiska, isländska, albanska, maltesiska, makedonska, bulgariska, serbiska, bosniska, georgiska och armeniska; där visas den engelska texten.
+
+=== Arabic ===
 الجديد في الإصدار 1.1:
 • مقدمة قصيرة بالصور. كل التعليمات تحت ⓘ.
 • عبّارات أكثر بكثير، منها في البحر المتوسط وبريطانيا وأيرلندا.
@@ -6,23 +10,7 @@
 • نصائح العبّارات عندما تمر الرحلة عبر نفق بحر المانش.
 • إمكانية تقديم إكرامية طوعية.
 
-=== bg ===
-Ново във версия 1.1:
-• Кратко въведение с картинки. Всички инструкции са под ⓘ.
-• Много повече фериботи, включително в Средиземно море, Великобритания и Ирландия.
-• Автобуси между гара и пристанище с всички курсове за деня.
-• Съвети за фериботи, когато пътуването минава през тунела под Ламанша.
-• Възможност за доброволен бакшиш.
-
-=== bs ===
-Novo u verziji 1.1:
-• Kratak uvod sa slikama. Sva uputstva su pod ⓘ.
-• Mnogo više trajekata, između ostalog na Mediteranu, u Britaniji i Irskoj.
-• Autobusi između stanice i luke sa svim polascima dana.
-• Savjeti o trajektima kad putovanje ide kroz tunel ispod La Manchea.
-• Mogućnost davanja dobrovoljnog bakšiša.
-
-=== ca ===
+=== Catalan ===
 Novetats de la versió 1.1:
 • Una breu introducció amb imatges. Totes les instruccions són a ⓘ.
 • Molts més ferris, entre d'altres a la Mediterrània, la Gran Bretanya i Irlanda.
@@ -30,79 +18,7 @@ Novetats de la versió 1.1:
 • Consells de ferri quan el viatge passa pel túnel del canal de la Mànega.
 • L'opció de deixar una propina voluntària.
 
-=== cs-CZ ===
-Novinky ve verzi 1.1:
-• Krátký úvod s obrázky. Všechny návody najdete pod ⓘ.
-• Mnohem více trajektů, mimo jiné ve Středomoří, Británii a Irsku.
-• Autobusy mezi nádražím a přístavem se všemi odjezdy dne.
-• Tipy na trajekty, když cesta vede tunelem pod Lamanšským průlivem.
-• Možnost dát dobrovolné spropitné.
-
-=== da-DK ===
-Nyt i version 1.1:
-• En kort introduktion med billeder. Al vejledning findes under ⓘ.
-• Mange flere færger, bl.a. i Middelhavet, Storbritannien og Irland.
-• Busser mellem station og havn med alle dagens afgange.
-• Færgetips, når rejsen går gennem tunnelen under Den Engelske Kanal.
-• Mulighed for at give frivillige drikkepenge.
-
-=== de-DE ===
-Neu in Version 1.1:
-• Eine kurze Einführung mit Bildern. Alle Anleitungen findest du unter ⓘ.
-• Viel mehr Fähren, unter anderem im Mittelmeer, in Großbritannien und Irland.
-• Busse zwischen Bahnhof und Hafen, mit allen Abfahrten des Tages.
-• Fährtipps, wenn die Reise durch den Ärmelkanaltunnel führt.
-• Die Möglichkeit, ein freiwilliges Trinkgeld zu geben.
-
-=== el-GR ===
-Νέα στην έκδοση 1.1:
-• Μια σύντομη εισαγωγή με εικόνες. Όλες οι οδηγίες είναι κάτω από το ⓘ.
-• Πολύ περισσότερα πλοία, μεταξύ άλλων στη Μεσόγειο, τη Βρετανία και την Ιρλανδία.
-• Λεωφορεία μεταξύ σταθμού και λιμανιού, με όλα τα δρομολόγια της ημέρας.
-• Συμβουλές για πλοία όταν το ταξίδι περνά από τη σήραγγα της Μάγχης.
-• Δυνατότητα για προαιρετικό φιλοδώρημα.
-
-=== en-US ===
-New in version 1.1:
-• A short introduction with pictures. All instructions are under ⓘ.
-• Many more ferries, including the Mediterranean, Britain and Ireland.
-• Buses between station and port, with all departures of the day.
-• Ferry tips when the journey uses the Channel Tunnel.
-• An option to leave a voluntary tip.
-
-=== es-ES ===
-Novedades de la versión 1.1:
-• Una breve introducción con imágenes. Todas las instrucciones están en ⓘ.
-• Muchos más ferris, entre otros en el Mediterráneo, Gran Bretaña e Irlanda.
-• Autobuses entre estación y puerto, con todas las salidas del día.
-• Consejos de ferri cuando el viaje pasa por el túnel del Canal de la Mancha.
-• La opción de dejar una propina voluntaria.
-
-=== et ===
-Uut versioonis 1.1:
-• Lühike piltidega tutvustus. Kõik juhised on ⓘ all.
-• Palju rohkem parvlaevu, muu hulgas Vahemerel, Suurbritannias ja Iirimaal.
-• Bussid jaama ja sadama vahel, päeva kõigi väljumistega.
-• Parvlaevanõuanded, kui reis läbib La Manche'i tunneli.
-• Võimalus jätta vabatahtlik jootraha.
-
-=== fi-FI ===
-Uutta versiossa 1.1:
-• Lyhyt esittely kuvineen. Kaikki ohjeet löytyvät kohdasta ⓘ.
-• Paljon lisää lauttoja, muun muassa Välimerellä, Britanniassa ja Irlannissa.
-• Bussit aseman ja sataman välillä, päivän kaikki lähdöt.
-• Lauttavinkkejä, kun matka kulkee Englannin kanaalin tunnelin kautta.
-• Mahdollisuus antaa vapaaehtoinen tippi.
-
-=== fr-FR ===
-Nouveautés de la version 1.1 :
-• Une courte introduction illustrée. Toutes les instructions sont sous ⓘ.
-• Beaucoup plus de ferries, notamment en Méditerranée, en Grande-Bretagne et en Irlande.
-• Bus entre gare et port, avec tous les départs de la journée.
-• Conseils ferry quand le trajet passe par le tunnel sous la Manche.
-• La possibilité de laisser un pourboire volontaire.
-
-=== hr ===
+=== Croatian ===
 Novo u verziji 1.1:
 • Kratak uvod sa slikama. Sve upute su pod ⓘ.
 • Mnogo više trajekata, među ostalim na Sredozemlju, u Britaniji i Irskoj.
@@ -110,79 +26,23 @@ Novo u verziji 1.1:
 • Savjeti o trajektima kad putovanje ide kroz tunel ispod La Manchea.
 • Mogućnost davanja dobrovoljne napojnice.
 
-=== hu-HU ===
-Újdonságok az 1.1-es verzióban:
-• Rövid, képes bemutató. Minden útmutató az ⓘ alatt található.
-• Sokkal több komp, többek között a Földközi-tengeren, Nagy-Britanniában és Írországban.
-• Buszok az állomás és a kikötő között, a nap összes indulásával.
-• Komptippek, ha az út a La Manche-csatorna alatti alagúton vezet át.
-• Önkéntes borravaló adásának lehetősége.
+=== Czech ===
+Novinky ve verzi 1.1:
+• Krátký úvod s obrázky. Všechny návody najdete pod ⓘ.
+• Mnohem více trajektů, mimo jiné ve Středomoří, Británii a Irsku.
+• Autobusy mezi nádražím a přístavem se všemi odjezdy dne.
+• Tipy na trajekty, když cesta vede tunelem pod Lamanšským průlivem.
+• Možnost dát dobrovolné spropitné.
 
-=== hy-AM ===
-Նորույթներ 1.1 տարբերակում՝
-• Կարճ ներածություն նկարներով։ Բոլոր հրահանգները ⓘ-ի տակ են։
-• Շատ ավելի շատ լաստանավեր, այդ թվում Միջերկրական ծովում, Բրիտանիայում և Իռլանդիայում։
-• Ավտոբուսներ կայարանի և նավահանգստի միջև՝ օրվա բոլոր մեկնումներով։
-• Լաստանավային խորհուրդներ, երբ ուղևորությունն անցնում է Լա Մանշի թունելով։
-• Կամավոր թեյավճար թողնելու հնարավորություն։
+=== Danish ===
+Nyt i version 1.1:
+• En kort introduktion med billeder. Al vejledning findes under ⓘ.
+• Mange flere færger, bl.a. i Middelhavet, Storbritannien og Irland.
+• Busser mellem station og havn med alle dagens afgange.
+• Færgetips, når rejsen går gennem tunnelen under Den Engelske Kanal.
+• Mulighed for at give frivillige drikkepenge.
 
-=== is-IS ===
-Nýtt í útgáfu 1.1:
-• Stutt kynning með myndum. Allar leiðbeiningar eru undir ⓘ.
-• Margar fleiri ferjur, meðal annars á Miðjarðarhafi, Bretlandi og Írlandi.
-• Strætó milli stöðvar og hafnar, með öllum ferðum dagsins.
-• Ferjuráð þegar ferðin fer um göngin undir Ermarsund.
-• Möguleiki á að gefa frjálst þjórfé.
-
-=== it-IT ===
-Novità della versione 1.1:
-• Una breve introduzione con immagini. Tutte le istruzioni sono sotto ⓘ.
-• Molti più traghetti, tra cui Mediterraneo, Gran Bretagna e Irlanda.
-• Autobus tra stazione e porto, con tutte le partenze del giorno.
-• Suggerimenti sui traghetti quando il viaggio passa per il tunnel della Manica.
-• La possibilità di lasciare una mancia volontaria.
-
-=== ka-GE ===
-ახალი 1.1 ვერსიაში:
-• მოკლე შესავალი სურათებით. ყველა ინსტრუქცია ⓘ-ის ქვეშაა.
-• ბევრად მეტი ბორანი, მათ შორის ხმელთაშუა ზღვაზე, ბრიტანეთსა და ირლანდიაში.
-• ავტობუსები სადგურსა და პორტს შორის, დღის ყველა რეისით.
-• რჩევები ბორნებზე, როცა მგზავრობა ლამანშის გვირაბით გადის.
-• ნებაყოფლობითი ჩაის დატოვების შესაძლებლობა.
-
-=== lt ===
-Naujienos 1.1 versijoje:
-• Trumpas įvadas su paveikslėliais. Visos instrukcijos yra po ⓘ.
-• Daug daugiau keltų, be kita ko, Viduržemio jūroje, Didžiojoje Britanijoje ir Airijoje.
-• Autobusai tarp stoties ir uosto su visais dienos reisais.
-• Keltų patarimai, kai kelionė eina tuneliu po Lamanšu.
-• Galimybė palikti savanoriškų arbatpinigių.
-
-=== lv ===
-Jaunumi versijā 1.1:
-• Īss ievads ar attēliem. Visas instrukcijas ir zem ⓘ.
-• Daudz vairāk prāmju, tostarp Vidusjūrā, Lielbritānijā un Īrijā.
-• Autobusi starp staciju un ostu ar visiem dienas reisiem.
-• Prāmju ieteikumi, ja brauciens ved caur tuneli zem Lamanša.
-• Iespēja dot brīvprātīgu dzeramnaudu.
-
-=== mk-MK ===
-Ново во верзијата 1.1:
-• Краток вовед со слики. Сите упатства се под ⓘ.
-• Многу повеќе траекти, меѓу другото на Медитеранот, во Британија и Ирска.
-• Автобуси меѓу станица и пристаниште, со сите поаѓања во денот.
-• Совети за траекти кога патувањето минува низ тунелот под Ла Манш.
-• Можност за доброволен бакшиш.
-
-=== mt ===
-Ġdid fil-verżjoni 1.1:
-• Introduzzjoni qasira bl-istampi. L-istruzzjonijiet kollha huma taħt ⓘ.
-• Ħafna aktar vapuri, fosthom fil-Mediterran, il-Gran Brittanja u l-Irlanda.
-• Karozzi tal-linja bejn l-istazzjon u l-port, bit-tluq kollu tal-jum.
-• Pariri dwar vapuri meta l-vjaġġ jgħaddi mill-mina tal-Kanal Ingliż.
-• Possibbiltà li tagħti tip volontarju.
-
-=== nl-NL ===
+=== Dutch ===
 Nieuw in versie 1.1:
 • Een korte introductie met afbeeldingen. Alle uitleg staat onder ⓘ.
 • Veel meer veerboten, onder meer in de Middellandse Zee, Groot-Brittannië en Ierland.
@@ -190,7 +50,71 @@ Nieuw in versie 1.1:
 • Veerboottips als de reis door de Kanaaltunnel gaat.
 • De mogelijkheid om een vrijwillige fooi te geven.
 
-=== no-NO ===
+=== English (U.K.) ===
+New in version 1.1:
+• A short introduction with pictures. All instructions are under ⓘ.
+• Many more ferries, including the Mediterranean, Britain and Ireland.
+• Buses between station and port, with all departures of the day.
+• Ferry tips when the journey uses the Channel Tunnel.
+• An option to leave a voluntary tip.
+
+=== English (U.S.) ===
+New in version 1.1:
+• A short introduction with pictures. All instructions are under ⓘ.
+• Many more ferries, including the Mediterranean, Britain and Ireland.
+• Buses between station and port, with all departures of the day.
+• Ferry tips when the journey uses the Channel Tunnel.
+• An option to leave a voluntary tip.
+
+=== Finnish ===
+Uutta versiossa 1.1:
+• Lyhyt esittely kuvineen. Kaikki ohjeet löytyvät kohdasta ⓘ.
+• Paljon lisää lauttoja, muun muassa Välimerellä, Britanniassa ja Irlannissa.
+• Bussit aseman ja sataman välillä, päivän kaikki lähdöt.
+• Lauttavinkkejä, kun matka kulkee Englannin kanaalin tunnelin kautta.
+• Mahdollisuus antaa vapaaehtoinen tippi.
+
+=== French ===
+Nouveautés de la version 1.1 :
+• Une courte introduction illustrée. Toutes les instructions sont sous ⓘ.
+• Beaucoup plus de ferries, notamment en Méditerranée, en Grande-Bretagne et en Irlande.
+• Bus entre gare et port, avec tous les départs de la journée.
+• Conseils ferry quand le trajet passe par le tunnel sous la Manche.
+• La possibilité de laisser un pourboire volontaire.
+
+=== German ===
+Neu in Version 1.1:
+• Eine kurze Einführung mit Bildern. Alle Anleitungen findest du unter ⓘ.
+• Viel mehr Fähren, unter anderem im Mittelmeer, in Großbritannien und Irland.
+• Busse zwischen Bahnhof und Hafen, mit allen Abfahrten des Tages.
+• Fährtipps, wenn die Reise durch den Ärmelkanaltunnel führt.
+• Die Möglichkeit, ein freiwilliges Trinkgeld zu geben.
+
+=== Greek ===
+Νέα στην έκδοση 1.1:
+• Μια σύντομη εισαγωγή με εικόνες. Όλες οι οδηγίες είναι κάτω από το ⓘ.
+• Πολύ περισσότερα πλοία, μεταξύ άλλων στη Μεσόγειο, τη Βρετανία και την Ιρλανδία.
+• Λεωφορεία μεταξύ σταθμού και λιμανιού, με όλα τα δρομολόγια της ημέρας.
+• Συμβουλές για πλοία όταν το ταξίδι περνά από τη σήραγγα της Μάγχης.
+• Δυνατότητα για προαιρετικό φιλοδώρημα.
+
+=== Hungarian ===
+Újdonságok az 1.1-es verzióban:
+• Rövid, képes bemutató. Minden útmutató az ⓘ alatt található.
+• Sokkal több komp, többek között a Földközi-tengeren, Nagy-Britanniában és Írországban.
+• Buszok az állomás és a kikötő között, a nap összes indulásával.
+• Komptippek, ha az út a La Manche-csatorna alatti alagúton vezet át.
+• Önkéntes borravaló adásának lehetősége.
+
+=== Italian ===
+Novità della versione 1.1:
+• Una breve introduzione con immagini. Tutte le istruzioni sono sotto ⓘ.
+• Molti più traghetti, tra cui Mediterraneo, Gran Bretagna e Irlanda.
+• Autobus tra stazione e porto, con tutte le partenze del giorno.
+• Suggerimenti sui traghetti quando il viaggio passa per il tunnel della Manica.
+• La possibilità di lasciare una mancia volontaria.
+
+=== Norwegian ===
 Nytt i versjon 1.1:
 • En kort introduksjon med bilder. All veiledning finnes under ⓘ.
 • Mange flere ferjer, blant annet i Middelhavet, Storbritannia og Irland.
@@ -198,7 +122,7 @@ Nytt i versjon 1.1:
 • Ferjetips når reisen går gjennom tunnelen under Den engelske kanal.
 • Mulighet til å gi frivillig tips.
 
-=== pl-PL ===
+=== Polish ===
 Nowości w wersji 1.1:
 • Krótkie wprowadzenie z obrazkami. Wszystkie instrukcje są pod ⓘ.
 • Znacznie więcej promów, m.in. na Morzu Śródziemnym, w Wielkiej Brytanii i Irlandii.
@@ -206,7 +130,7 @@ Nowości w wersji 1.1:
 • Wskazówki promowe, gdy podróż prowadzi tunelem pod kanałem La Manche.
 • Możliwość dania dobrowolnego napiwku.
 
-=== pt-PT ===
+=== Portuguese (Portugal) ===
 Novidades da versão 1.1:
 • Uma breve introdução com imagens. Todas as instruções estão em ⓘ.
 • Muitos mais ferries, incluindo o Mediterrâneo, a Grã-Bretanha e a Irlanda.
@@ -214,7 +138,7 @@ Novidades da versão 1.1:
 • Sugestões de ferry quando a viagem passa pelo túnel do Canal da Mancha.
 • A opção de deixar uma gorjeta voluntária.
 
-=== ro ===
+=== Romanian ===
 Noutăți în versiunea 1.1:
 • O scurtă introducere cu imagini. Toate instrucțiunile sunt sub ⓘ.
 • Mult mai multe feriboturi, printre altele în Mediterana, Marea Britanie și Irlanda.
@@ -222,7 +146,7 @@ Noutăți în versiunea 1.1:
 • Sfaturi despre feriboturi când călătoria trece prin tunelul de sub Canalul Mânecii.
 • Posibilitatea de a lăsa un bacșiș voluntar.
 
-=== sk ===
+=== Slovak ===
 Novinky vo verzii 1.1:
 • Krátky úvod s obrázkami. Všetky návody nájdete pod ⓘ.
 • Oveľa viac trajektov, okrem iného v Stredomorí, Británii a Írsku.
@@ -230,7 +154,7 @@ Novinky vo verzii 1.1:
 • Tipy na trajekty, keď cesta vedie tunelom pod Lamanšským prielivom.
 • Možnosť dať dobrovoľné prepitné.
 
-=== sl ===
+=== Slovenian ===
 Novosti v različici 1.1:
 • Kratek uvod s slikami. Vsa navodila so pod ⓘ.
 • Veliko več trajektov, med drugim v Sredozemlju, Britaniji in na Irskem.
@@ -238,23 +162,15 @@ Novosti v različici 1.1:
 • Nasveti za trajekte, ko pot vodi skozi predor pod Rokavskim prelivom.
 • Možnost prostovoljne napitnine.
 
-=== sq ===
-Të reja në versionin 1.1:
-• Një prezantim i shkurtër me figura. Të gjitha udhëzimet janë nën ⓘ.
-• Shumë më shumë tragete, ndër të tjera në Mesdhe, Britani dhe Irlandë.
-• Autobusë mes stacionit dhe portit, me të gjitha nisjet e ditës.
-• Këshilla për tragete kur udhëtimi kalon nëpër tunelin e La Manshit.
-• Mundësi për të dhënë bakshish vullnetar.
+=== Spanish (Spain) ===
+Novedades de la versión 1.1:
+• Una breve introducción con imágenes. Todas las instrucciones están en ⓘ.
+• Muchos más ferris, entre otros en el Mediterráneo, Gran Bretaña e Irlanda.
+• Autobuses entre estación y puerto, con todas las salidas del día.
+• Consejos de ferri cuando el viaje pasa por el túnel del Canal de la Mancha.
+• La opción de dejar una propina voluntaria.
 
-=== sr ===
-Novo u verziji 1.1:
-• Kratak uvod sa slikama. Sva uputstva su pod ⓘ.
-• Mnogo više trajekata, između ostalog na Mediteranu, u Britaniji i Irskoj.
-• Autobusi između stanice i luke sa svim polascima dana.
-• Saveti o trajektima kad putovanje ide kroz tunel ispod La Manša.
-• Mogućnost davanja dobrovoljnog bakšiša.
-
-=== sv-SE ===
+=== Swedish ===
 Nytt i version 1.1:
 • En kort introduktion med bilder. Alla instruktioner finns under ⓘ.
 • Många fler färjor, bland annat i Medelhavet, Storbritannien och Irland.
@@ -262,7 +178,7 @@ Nytt i version 1.1:
 • Tips om färjor när resan går genom tunneln under Engelska kanalen.
 • Möjlighet att ge en frivillig dricks.
 
-=== tr-TR ===
+=== Turkish ===
 Sürüm 1.1'deki yenilikler:
 • Resimli kısa bir tanıtım. Tüm talimatlar ⓘ altında.
 • Akdeniz, Britanya ve İrlanda dahil çok daha fazla feribot.
@@ -270,7 +186,7 @@ Sürüm 1.1'deki yenilikler:
 • Yolculuk Manş Tüneli'nden geçtiğinde feribot önerileri.
 • Gönüllü bahşiş verme seçeneği.
 
-=== uk ===
+=== Ukrainian ===
 Нове у версії 1.1:
 • Короткий вступ із малюнками. Усі інструкції під ⓘ.
 • Набагато більше поромів, зокрема в Середземномор'ї, Британії та Ірландії.
