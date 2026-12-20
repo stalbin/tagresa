@@ -1468,9 +1468,9 @@ const FERRY_OPS = {
   jadrolinija:{name:"Jadrolinija", re:/Jadrolinija/i, url:()=>"https://www.jadrolinija.hr/"+L_EN("hr","","en")},
 };
 // Hamnar [lat, lon] (ungefärliga lägen för terminalerna).
-const PORTS = {Trelleborg:[55.371,13.156], Rostock:[54.152,12.100], "Travemünde":[53.948,10.858], "Świnoujście":[53.905,14.262], Ystad:[55.426,13.826],
-  "Rønne":[55.098,14.693], "Malmö":[55.631,13.011], "Göteborg":[57.700,11.930], Kiel:[54.315,10.137], "Kiel (Ostuferhafen)":[54.333,10.179], Frederikshavn:[57.440,10.546], Karlskrona:[56.110,15.660],
-  Gdynia:[54.530,18.530], "Nynäshamn":[58.900,17.950], "Gdańsk":[54.390,18.670], Ventspils:[57.400,21.550], Karlshamn:[56.162,14.840], "Klaipėda":[55.684,21.144],
+const PORTS = {Trelleborg:[55.369,13.150], Rostock:[54.152,12.100], "Travemünde":[53.948,10.858], "Świnoujście":[53.905,14.262], Ystad:[55.426,13.826],
+  "Rønne":[55.098,14.693], "Malmö":[55.631,13.011], "Göteborg (Masthugget)":[57.701,11.945], "Göteborg (Majnabbe)":[57.695,11.914], Kiel:[54.315,10.137], "Kiel (Ostuferhafen)":[54.333,10.179], Frederikshavn:[57.440,10.545], Karlskrona:[56.110,15.660],
+  Gdynia:[54.533,18.546], "Nynäshamn":[58.905,17.956], "Gdańsk":[54.390,18.670], Ventspils:[57.400,21.550], Karlshamn:[56.162,14.840], "Klaipėda":[55.684,21.144],
   "Kapellskär":[59.722,19.066], Paldiski:[59.350,24.050], Naantali:[60.470,22.020], "Stockholm (Stadsgården)":[59.316,18.095], "Stockholm (Värtahamnen)":[59.350,18.108], "Stockholm (Frihamnen)":[59.343,18.119], Helsinki:[60.160,24.960], Turku:[60.435,22.220],
   Tallinn:[59.445,24.770], "Rīga":[56.970,24.100], "Umeå (Holmsund)":[63.690,20.350], Vaasa:[63.080,21.570], Oslo:[59.903,10.741], "Oslo (Hjortneskaia)":[59.907,10.709], "København":[55.698,12.595],
   Kristiansand:[58.140,8.000], Hirtshals:[57.590,9.960], Bergen:[60.390,5.320], Stavanger:[58.970,5.730], Langesund:[59.000,9.750], Sandefjord:[59.130,10.230],
@@ -1478,7 +1478,7 @@ const PORTS = {Trelleborg:[55.371,13.156], Rostock:[54.152,12.100], "Travemünde
   Dover:[51.127,1.334], Calais:[50.970,1.870], Dunkerque:[51.020,2.200], Newhaven:[50.790,0.060], Dieppe:[49.934,1.090], Portsmouth:[50.810,-1.090],
   Caen:[49.280,-0.250], "Saint-Malo":[48.640,-2.020], "Le Havre":[49.480,0.110], Plymouth:[50.360,-4.160], Roscoff:[48.720,-3.970], Santander:[43.460,-3.800],
   Bilbao:[43.330,-3.030], Harwich:[51.950,1.260], "Hoek van Holland":[51.980,4.130], Hull:[53.740,-0.280], Rotterdam:[51.950,4.150], Newcastle:[55.000,-1.450],
-  Amsterdam:[52.460,4.600], Holyhead:[53.310,-4.630], Dublin:[53.350,-6.200], Liverpool:[53.400,-3.010], Belfast:[54.620,-5.900], Cairnryan:[54.970,-5.020],
+  Amsterdam:[52.460,4.600], Holyhead:[53.310,-4.630], Dublin:[53.348,-6.199], Liverpool:[53.399,-3.012], Belfast:[54.620,-5.900], Cairnryan:[54.970,-5.020],
   Larne:[54.850,-5.800], Fishguard:[52.010,-4.980], Rosslare:[52.250,-6.340], Pembroke:[51.690,-4.950], Cherbourg:[49.650,-1.620],
   Barcelona:[41.370,2.180], Palma:[39.560,2.630], "València":[39.450,-0.320], Civitavecchia:[42.090,11.790], "Porto Torres":[40.840,8.400], Genova:[44.410,8.900],
   Livorno:[43.550,10.300], Bastia:[42.700,9.450], Nice:[43.700,7.290], Olbia:[40.920,9.520], Napoli:[40.840,14.260], Palermo:[38.130,13.370],
@@ -1486,7 +1486,8 @@ const PORTS = {Trelleborg:[55.371,13.156], Rostock:[54.152,12.100], "Travemünde
 // Viktiga färjelinjer i Europa [hamn, hamn, rederier] (rederiernas egna linjekartor, 2026).
 const FERRIES = [
   ["Trelleborg","Rostock",["stena","tt"]], ["Trelleborg","Travemünde",["tt"]], ["Trelleborg","Świnoujście",["tt","unity"]], ["Ystad","Świnoujście",["polferries","unity"]],
-  ["Ystad","Rønne",["bornholm"]], ["Malmö","Travemünde",["finnlines"]], ["Malmö","Świnoujście",["finnlines"]],   // finnlines.com/routes/swinoujscie-malmo (20 dec 2026) ["Göteborg","Kiel",["stena"]], ["Göteborg","Frederikshavn",["stena"]],
+  ["Ystad","Rønne",["bornholm"]], ["Malmö","Travemünde",["finnlines"]], ["Malmö","Świnoujście",["finnlines"]],   // Malmö–Świnoujście: finnlines.com/routes/swinoujscie-malmo (20 dec 2026)
+  ["Göteborg (Majnabbe)","Kiel",["stena"]], ["Göteborg (Masthugget)","Frederikshavn",["stena"]],
   ["Karlskrona","Gdynia",["stena"]], ["Nynäshamn","Gdańsk",["polferries"]], ["Nynäshamn","Ventspils",["stena"]], ["Karlshamn","Klaipėda",["dfds"]], ["Kiel (Ostuferhafen)","Klaipėda",["dfds"]],
   ["Kapellskär","Paldiski",["dfds"]], ["Kapellskär","Naantali",["finnlines"]], ["Stockholm (Stadsgården)","Helsinki",["viking"]], ["Stockholm (Värtahamnen)","Helsinki",["tallink"]],
   ["Stockholm (Stadsgården)","Turku",["viking"]], ["Stockholm (Värtahamnen)","Turku",["tallink"]],
@@ -1541,7 +1542,7 @@ const IR_DEALS_URL = "https://www.interrail.com/en/interrail-passes/deals";
 // Kontrollerat hos Transitous 20 dec 2026 (t.ex. buss 740 Nykøbing F–Gedser, X85 Oldenburg–Puttgarden, 631 till Kapellskär, buss 35 till Malmö Norra Hamnen Verkö vid Finnlines terminal).
 // Saknas i Transitous: Umeå och Vasa (rederiets sida i PORT_OP nedan) samt Paldiski, Gdańsk, Dunkerque och Rotterdam (Europoort).
 const PORT_ACCESS = {Gedser:18785, "Rødby":18785, "Malmö":17523, Puttgarden:7186, Rostock:7749, Karlskrona:19116, Karlshamn:19115, "Kapellskär":19102,
-  Naantali:28909, Langesund:39745, "Göteborg":17520, "Stockholm (Stadsgården)":19102, "Stockholm (Värtahamnen)":19102, "Stockholm (Frihamnen)":19102, Helsinki:28744, "Rīga":28296, Oslo:39500, "Oslo (Hjortneskaia)":39500, "Kiel (Ostuferhafen)":7663, "Klaipėda":35231, "København":17515, Dieppe:186,
+  Naantali:28909, Langesund:39745, "Göteborg (Masthugget)":17520, "Göteborg (Majnabbe)":17520, Trelleborg:38971, Gdynia:19069, Frederikshavn:18620, Dublin:26686, Liverpool:8264, "Nynäshamn":1015603706, "Stockholm (Stadsgården)":19102, "Stockholm (Värtahamnen)":19102, "Stockholm (Frihamnen)":19102, Helsinki:28744, "Rīga":28296, Oslo:39500, "Oslo (Hjortneskaia)":39500, "Kiel (Ostuferhafen)":7663, "Klaipėda":35231, "København":17515, Dieppe:186,
   "Świnoujście":19091,   // PKP:s station ligger vid terminalen, men tågen från Tyskland (UBB) stannar i Centrum på andra sidan Świna; buss 4/5 via tunneln
   Dover:25156, Calais:148, Caen:1206, Hull:7794, Newcastle:8352, Amsterdam:5894, Belfast:8152, Cairnryan:7875, Cherbourg:83, Plymouth:8363};
 const PORT_MODES = "BUS,COACH,TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,RAIL";

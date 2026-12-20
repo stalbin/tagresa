@@ -86,7 +86,7 @@ Startsidorna (ÖBB, Trenitalia, Italo, SNCB, ČD, DSB, CP, Elron m.fl.) går til
 En resa med färja visas bara om den är högst 25 % längre än den snabbaste resan.
 I praktiken ger det färjor främst i Norge (Hurtigruten, Bodø–Lofoten). Viking Line Stockholm–Åbo finns hos Transitous men väljs inte i vanliga sökningar mellan stationer, troligen för att terminalerna saknar gångväg till stationerna.
 
-**Tips om färjelinjer.** En lista med 71 linjer och 28 rederier (Finnlines Malmö–Świnoujście tillagd 20 dec) visas under resultaten när omvägen via hamnarna är högst 30 % längre än fågelvägen.
+**Tips om färjelinjer.** En lista med 73 linjer och 28 rederier (Finnlines Malmö–Świnoujście tillagd 20 dec; Göteborgs två Stena-linjer var av misstag bortkommenterade lokalt och är återställda) visas under resultaten när omvägen via hamnarna är högst 30 % längre än fågelvägen.
 Öhamnar (Rønne, Palma, Bastia, Olbia, Porto Torres) visas bara när resan börjar eller slutar nära ön.
 Rederiernas startsidor svarade vid kontrollen. TT-Line, Viking Line (utom .se) och Baleària stoppar automatiska besök, så där används bara startsidan.
 I pass-läget länkar rutan till Interrails förmåner (interrail.com/en/interrail-passes/deals).
@@ -104,5 +104,6 @@ I stället har färjerutan länkar som "Från Nykøbing Falster St. till hamnen 
 Hamnar med länk (26): Malmö (buss 35 till hållplatsen Norra Hamnen Verkö vid Finnlines terminal), Gedser, Rødby, Puttgarden, Rostock, Świnoujście (från Centrum, där tågen från Tyskland stannar), Karlskrona, Karlshamn, Kapellskär, Naantali, Langesund, Göteborg, Stockholm (Stadsgården för Viking Line, Värtahamnen för Tallink Silja, Frihamnen för Riga), Helsingfors, Riga, Oslo, Dover, Calais, Caen, Hull, Newcastle, Amsterdam (IJmuiden), Belfast, Cairnryan, Cherbourg och Plymouth.
 Umeå (Holmsund) och Vasa: bussen finns inte i Transitous, så länken går till Wasalines sidor om anslutningsbussen (förbokad buss från Ålidhem och centrum i Umeå; Wasabus linje 13 från Resecentrum i Vasa).
 DFDS (20 dec 2026): Kiel Ostuferhafen (buss 11/X60 från Kiel Hbf), Klaipėda (buss 1/3/9), Köpenhamn Dampfærgevej (S-tåg/metro), Oslo Vippetangen (buss 60 till hållplatsen Vippetangen vid terminalen, 11 min, eller promenad cirka 17 min; även för Stena), Dieppe (buss T/1). Color Line i Oslo går från Hjortneskaia (buss 31). Paldiski har ingen kollektivtrafik till hamnen i Transitous; Newhaven Harbour har eget tåg.
+Stena Line (20 dec 2026): Göteborg har två terminaler, Masthugget/Danmarksterminalen för Frederikshavn (spårvagn 1/11, cirka 18 min) och Majnabbe/Tysklandsterminalen för Kiel (spårvagn 3/9, cirka 25 min). Gdynia (buss från Gdynia Główna), Dublin Port (buss 53/853 från Connolly), Liverpool Twelve Quays i Birkenhead (Wirral-tåg från Lime Street plus promenad), Trelleborg, Frederikshavn och Nynäshamn (gångavstånd). Harwich, Hoek van Holland, Holyhead, Fishguard och Rosslare har tåg ända fram; Kiel Schwedenkai ligger vid Hbf. Ventspils saknar tågstation.
 Om Transitous bara föreslår promenad visar appen gångtiden.
 Utan länk, eftersom Transitous inte hittar någon kollektivtrafik till terminalen: Paldiski, Gdańsk, Dunkerque och Rotterdam (Europoort).
