@@ -1456,6 +1456,10 @@ const FERRY_OPS = {
   irish:    {name:"Irish Ferries", re:/Irish Ferries/i, url:()=>"https://www.irishferries.com/"},
   steampacket:{name:"Isle of Man Steam Packet", re:/Steam Packet/i, url:()=>"https://www.steam-packet.com/"},
   condor:   {name:"Condor Ferries", re:/Condor/i, url:()=>"https://www.condorferries.co.uk/"},
+  corsicalinea:{name:"Corsica Linea", re:/Corsica Linea/i, url:()=>"https://www.corsicalinea.com/"},
+  meridionale:{name:"La Méridionale", re:/M[ée]ridionale/i, url:()=>"https://www.lameridionale.fr/"+(LANG==="fr"?"":"en")},
+  snav:     {name:"SNAV", re:/\bSNAV\b/i, url:()=>"https://www.snav.it/"},
+  virtu:    {name:"Virtu Ferries", re:/Virtu/i, url:()=>"https://www.virtuferries.com/"},
   brittany: {name:"Brittany Ferries", re:/Brittany/i, url:()=>({fr:"https://www.brittany-ferries.fr/",en:"https://www.brittany-ferries.co.uk/"}[LANG]||"https://www.brittanyferries.com/")},
   grimaldi: {name:"Grimaldi Lines", re:/Grimaldi/i, url:()=>"https://www.grimaldi-lines.com/"+L_EN("it","it/","en/")},
   minoan:   {name:"Minoan Lines", re:/Minoan/i, url:()=>"https://www.minoan.gr/"},
@@ -1485,7 +1489,7 @@ const PORTS = {Trelleborg:[55.369,13.150], Rostock:[54.152,12.100], "Travemünde
   Amsterdam:[52.460,4.600], Holyhead:[53.310,-4.630], Dublin:[53.348,-6.199], Liverpool:[53.399,-3.012], "Liverpool (Pier Head)":[53.405,-2.997], Heysham:[54.033,-2.917], Douglas:[54.147,-4.475], "Cork (Ringaskiddy)":[51.829,-8.322], "St Peter Port":[49.456,-2.533], "St Helier":[49.180,-2.115], Belfast:[54.620,-5.900], Cairnryan:[54.970,-5.020],
   Larne:[54.850,-5.800], Fishguard:[52.010,-4.980], Rosslare:[52.250,-6.340], Pembroke:[51.690,-4.950], Cherbourg:[49.650,-1.620],
   Barcelona:[41.370,2.180], Palma:[39.560,2.630], "València":[39.450,-0.320], Civitavecchia:[42.090,11.790], "Porto Torres":[40.840,8.400], Genova:[44.410,8.900],
-  Livorno:[43.550,10.300], Bastia:[42.700,9.450], Nice:[43.700,7.290], Olbia:[40.920,9.520], Napoli:[40.840,14.260], Palermo:[38.130,13.370],
+  Livorno:[43.550,10.300], Bastia:[42.700,9.450], Nice:[43.696,7.285], Olbia:[40.920,9.520], Napoli:[40.840,14.260], Marseille:[43.312,5.363], Toulon:[43.120,5.935], Savona:[44.306,8.484], Piombino:[42.926,10.546], Ajaccio:[41.921,8.743], "Île-Rousse":[42.637,8.938], "Porto-Vecchio":[41.596,9.287], Propriano:[41.676,8.903], Bonifacio:[41.388,9.160], "Santa Teresa Gallura":[41.243,9.192], "Golfo Aranci":[40.996,9.620], Cagliari:[39.211,9.112], Salerno:[40.672,14.746], Pozzallo:[36.719,14.848], Valletta:[35.893,14.513], Tunis:[36.811,10.305], Alger:[36.776,3.065], "Tanger Med":[35.885,-5.500], "Tanger Ville":[35.789,-5.806], Algeciras:[36.130,-5.440], Tarifa:[36.008,-5.603], Ceuta:[35.892,-5.316], "Málaga":[36.713,-4.415], Melilla:[35.290,-2.930], "Almería":[36.835,-2.468], Nador:[35.274,-2.927], Ibiza:[38.911,1.444], "Mahón":[39.889,4.267], "Alcúdia":[39.836,3.137], "Dénia":[38.843,0.110], Zadar:[44.093,15.256], Palermo:[38.130,13.370],
   Ancona:[43.618,13.503], Bari:[41.135,16.862], Brindisi:[40.645,17.965], Igoumenitsa:[39.500,20.260], "Venezia (Fusina)":[45.419,12.257], "Durrës":[41.312,19.449], Patras:[38.240,21.720], Split:[43.500,16.440], Dubrovnik:[42.660,18.080]};
 // Viktiga färjelinjer i Europa [hamn, hamn, rederier] (rederiernas egna linjekartor, 2026).
 const FERRIES = [
@@ -1511,17 +1515,30 @@ const FERRIES = [
   // Storbritannien och Irland kontrollerat 20 dec 2026: bara linjer som tar fotgängare (DFDS och Irish Ferries tar inga på Dover–Calais/Dunkerque;
   // Portsmouth–Le Havre, Poole–Cherbourg och P&O Liverpool–Dublin är nedlagda; Stena har lämnat Rosslare–Cherbourg). P&O Dover–Calais: fotgängare bara dagtid.
   ["Dublin","Cherbourg",["irish"]],
-  ["Barcelona","Palma",["balearia","trasmed"]], ["València","Palma",["balearia","trasmed"]], ["Barcelona","Civitavecchia",["grimaldi"]], ["Barcelona","Porto Torres",["grimaldi"]],
-  ["Civitavecchia","Olbia",["tirrenia","moby","gnv"]], ["Livorno","Bastia",["corsica","moby"]], ["Livorno","Olbia",["moby"]], ["Nice","Bastia",["corsica"]],
-  ["Napoli","Palermo",["gnv","tirrenia"]], ["Genova","Palermo",["gnv"]],
+  ["Barcelona","Palma",["balearia","trasmed","gnv"]], ["València","Palma",["balearia","trasmed","gnv"]], ["Barcelona","Civitavecchia",["grimaldi"]], ["Barcelona","Porto Torres",["grimaldi"]],
+  ["Civitavecchia","Olbia",["tirrenia","moby","grimaldi"]], ["Livorno","Bastia",["corsica","moby"]], ["Livorno","Olbia",["moby","grimaldi"]], ["Nice","Bastia",["corsica"]],
+  ["Napoli","Palermo",["gnv","grimaldi"]], ["Genova","Palermo",["gnv"]],
+  // Västra Medelhavet kontrollerat 20 dec 2026 (rederierna, visit-corsica.com, Ferryhopper); Tirrenia slutade Napoli–Palermo 25 nov 2025
+  ["Marseille","Ajaccio",["corsicalinea","meridionale"]], ["Marseille","Bastia",["corsicalinea"]], ["Marseille","Île-Rousse",["corsicalinea"]], ["Marseille","Propriano",["corsicalinea"]],
+  ["Marseille","Porto-Vecchio",["meridionale"]], ["Toulon","Ajaccio",["corsica"]], ["Toulon","Bastia",["corsica"]], ["Toulon","Porto-Vecchio",["corsica"]], ["Toulon","Île-Rousse",["corsica"]],
+  ["Nice","Île-Rousse",["corsica"]], ["Savona","Bastia",["corsica"]], ["Genova","Bastia",["moby"]], ["Piombino","Bastia",["corsica"]],
+  ["Santa Teresa Gallura","Bonifacio",["moby"]], ["Porto Torres","Ajaccio",["corsica","moby"]], ["Toulon","Porto Torres",["corsica"]], ["Livorno","Golfo Aranci",["corsica"]],
+  ["Genova","Olbia",["moby","gnv"]], ["Genova","Porto Torres",["tirrenia","gnv"]], ["Civitavecchia","Porto Torres",["grimaldi"]], ["Civitavecchia","Cagliari",["grimaldi"]],
+  ["Napoli","Cagliari",["grimaldi"]], ["Palermo","Cagliari",["grimaldi"]], ["Civitavecchia","Palermo",["gnv"]], ["Salerno","Palermo",["grimaldi"]], ["Livorno","Palermo",["grimaldi"]],
+  ["Pozzallo","Valletta",["virtu"]],
+  ["Civitavecchia","Tunis",["gnv","grimaldi"]], ["Palermo","Tunis",["gnv","grimaldi"]], ["Genova","Tunis",["gnv"]], ["Salerno","Tunis",["grimaldi"]], ["Marseille","Tunis",["corsicalinea"]],
+  ["Marseille","Alger",["corsicalinea"]], ["Genova","Tanger Med",["gnv"]], ["Barcelona","Tanger Med",["gnv"]], ["Algeciras","Tanger Med",["balearia"]], ["Tarifa","Tanger Ville",["balearia"]],
+  ["Algeciras","Ceuta",["balearia"]], ["Málaga","Melilla",["balearia"]], ["Almería","Nador",["balearia","gnv"]],
+  ["Barcelona","Ibiza",["balearia","trasmed","gnv"]], ["Barcelona","Mahón",["balearia","trasmed","gnv"]], ["Barcelona","Alcúdia",["balearia"]], ["València","Ibiza",["balearia","trasmed","gnv"]],
+  ["Dénia","Ibiza",["balearia"]], ["Dénia","Palma",["balearia"]], ["Ancona","Zadar",["jadrolinija"]],
   // Grekland och Albanien kontrollerat 20 dec 2026 (Ferryhopper, GTP, rederierna); Minoan kör inte Ancona–Patras
   ["Ancona","Patras",["superfast","anek"]], ["Venezia (Fusina)","Igoumenitsa",["superfast","anek"]], ["Venezia (Fusina)","Patras",["superfast","anek"]],
   ["Bari","Durrës",["adria","gnv","ventouris"]], ["Ancona","Durrës",["adria"]],
   ["Ancona","Igoumenitsa",["minoan","superfast","anek"]], ["Bari","Patras",["superfast"]], ["Bari","Igoumenitsa",["superfast","ventouris"]],
-  ["Brindisi","Igoumenitsa",["grimaldi"]], ["Ancona","Split",["jadrolinija"]], ["Bari","Dubrovnik",["jadrolinija"]],
+  ["Brindisi","Igoumenitsa",["grimaldi"]], ["Ancona","Split",["jadrolinija","snav"]], ["Bari","Dubrovnik",["jadrolinija"]],
 ];
 // Öar utan tåg vidare (Bornholm, Mallorca, Korsika, Sardinien): linjen visas bara om resan börjar eller slutar nära ön.
-const ISLAND_PORTS = ["Rønne","Palma","Bastia","Olbia","Porto Torres","Douglas","St Peter Port","St Helier"];
+const ISLAND_PORTS = ["Rønne","Palma","Bastia","Olbia","Porto Torres","Ajaccio","Île-Rousse","Porto-Vecchio","Propriano","Bonifacio","Santa Teresa Gallura","Golfo Aranci","Cagliari","Valletta","Ibiza","Mahón","Alcúdia","Douglas","St Peter Port","St Helier"];
 // Färjelinjer som passar resan: omvägen via hamnarna är högst 30 % längre än fågelvägen mellan start och mål.
 function ferryTips(a, b){
   if(!a || !b || a.lat==null || b.lat==null) return [];
@@ -1535,7 +1552,8 @@ function ferryTips(a, b){
       const P=PORTS[p], Q=PORTS[q], sea=km(P[0],P[1],Q[0],Q[1]);
       const via = km(a.lat,a.lon,P[0],P[1]) + sea + km(Q[0],Q[1],b.lat,b.lon);
       const islandOk = (!ISLAND_PORTS.includes(p) || km(a.lat,a.lon,P[0],P[1])<80) && (!ISLAND_PORTS.includes(q) || km(Q[0],Q[1],b.lat,b.lon)<80);
-      if(sea>=10 && islandOk && via <= direct*1.3 && (!best || via/direct < best.r)) best = {from:p, to:q, ops, r:via/direct};
+      const sides = km(a.lat,a.lon,P[0],P[1]) < km(a.lat,a.lon,Q[0],Q[1]) && km(b.lat,b.lon,Q[0],Q[1]) < km(b.lat,b.lon,P[0],P[1]);   // färjan ska föra resan framåt (inte t.ex. Ceuta–Algeciras på väg till Algeciras)
+      if(sea>=10 && islandOk && sides && via <= direct*1.3 && (!best || via/direct < best.r)) best = {from:p, to:q, ops, r:via/direct};
     }
     if(best) out.push(best);
   });
@@ -1555,7 +1573,7 @@ const IR_DEALS_URL = "https://www.interrail.com/en/interrail-passes/deals";
 // Kontrollerat hos Transitous 20 dec 2026 (t.ex. buss 740 Nykøbing F–Gedser, X85 Oldenburg–Puttgarden, 631 till Kapellskär, buss 35 till Malmö Norra Hamnen Verkö vid Finnlines terminal).
 // Saknas i Transitous: Umeå och Vasa (rederiets sida i PORT_OP nedan) samt Paldiski, Gdańsk, Dunkerque och Rotterdam (Europoort).
 const PORT_ACCESS = {Gedser:18785, "Rødby":18785, "Malmö":17523, Puttgarden:7186, Rostock:7749, Karlskrona:19116, Karlshamn:19115, "Kapellskär":19102,
-  Naantali:28909, Langesund:39745, "Göteborg (Masthugget)":17520, "Göteborg (Majnabbe)":17520, Trelleborg:38971, Gdynia:19069, Frederikshavn:18620, Dublin:26686, "Cork (Ringaskiddy)":26688, "Liverpool (Pier Head)":8264, Portsmouth:7978, Roscoff:4822, Liverpool:8264, "Nynäshamn":1015603706, "Stockholm (Stadsgården)":19102, "Stockholm (Värtahamnen)":19102, "Stockholm (Frihamnen)":19102, Helsinki:28744, "Rīga":28296, Oslo:39500, "Oslo (Hjortneskaia)":39500, "Kiel (Ostuferhafen)":7663, "Klaipėda":35231, "København":17515, Dieppe:186,
+  Naantali:28909, Langesund:39745, "Göteborg (Masthugget)":17520, "Göteborg (Majnabbe)":17520, Trelleborg:38971, Gdynia:19069, Frederikshavn:18620, Dublin:26686, Marseille:4791, Toulon:5304, Nice:4839, Algeciras:6548, "Cork (Ringaskiddy)":26688, "Liverpool (Pier Head)":8264, Portsmouth:7978, Roscoff:4822, Liverpool:8264, "Nynäshamn":1015603706, "Stockholm (Stadsgården)":19102, "Stockholm (Värtahamnen)":19102, "Stockholm (Frihamnen)":19102, Helsinki:28744, "Rīga":28296, Oslo:39500, "Oslo (Hjortneskaia)":39500, "Kiel (Ostuferhafen)":7663, "Klaipėda":35231, "København":17515, Dieppe:186,
   "Świnoujście":19091,   // PKP:s station ligger vid terminalen, men tågen från Tyskland (UBB) stannar i Centrum på andra sidan Świna; buss 4/5 via tunneln
   Dover:25156, Calais:148, Caen:1206, Hull:7794, Newcastle:8352, Amsterdam:5894, Belfast:8152, Cairnryan:7875, Cherbourg:83, Plymouth:8363};
 const PORT_MODES = "BUS,COACH,TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,RAIL";
