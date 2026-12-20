@@ -1470,12 +1470,12 @@ const FERRY_OPS = {
 // Hamnar [lat, lon] (ungefärliga lägen för terminalerna).
 const PORTS = {Trelleborg:[55.371,13.156], Rostock:[54.152,12.100], "Travemünde":[53.948,10.858], "Świnoujście":[53.905,14.262], Ystad:[55.426,13.826],
   "Rønne":[55.098,14.693], "Malmö":[55.630,12.990], "Göteborg":[57.700,11.930], Kiel:[54.315,10.137], Frederikshavn:[57.440,10.546], Karlskrona:[56.110,15.660],
-  Gdynia:[54.530,18.530], "Nynäshamn":[58.900,17.950], "Gdańsk":[54.390,18.670], Ventspils:[57.400,21.550], Karlshamn:[56.160,14.850], "Klaipėda":[55.700,21.130],
-  "Kapellskär":[59.720,19.070], Paldiski:[59.350,24.050], Naantali:[60.470,22.020], Stockholm:[59.320,18.090], Helsinki:[60.160,24.960], Turku:[60.435,22.220],
+  Gdynia:[54.530,18.530], "Nynäshamn":[58.900,17.950], "Gdańsk":[54.390,18.670], Ventspils:[57.400,21.550], Karlshamn:[56.162,14.840], "Klaipėda":[55.700,21.130],
+  "Kapellskär":[59.722,19.066], Paldiski:[59.350,24.050], Naantali:[60.470,22.020], Stockholm:[59.320,18.090], Helsinki:[60.160,24.960], Turku:[60.435,22.220],
   Tallinn:[59.445,24.770], "Rīga":[56.970,24.100], "Umeå":[63.690,20.350], Vaasa:[63.080,21.570], Oslo:[59.900,10.740], "København":[55.700,12.600],
   Kristiansand:[58.140,8.000], Hirtshals:[57.590,9.960], Bergen:[60.390,5.320], Stavanger:[58.970,5.730], Langesund:[59.000,9.750], Sandefjord:[59.130,10.230],
-  "Strömstad":[58.940,11.170], Gedser:[54.570,11.930], "Rødby":[54.650,11.350], Puttgarden:[54.500,11.230],
-  Dover:[51.120,1.330], Calais:[50.970,1.870], Dunkerque:[51.020,2.200], Newhaven:[50.790,0.060], Dieppe:[49.930,1.080], Portsmouth:[50.810,-1.090],
+  "Strömstad":[58.940,11.170], Gedser:[54.570,11.930], "Rødby":[54.655,11.352], Puttgarden:[54.501,11.226],
+  Dover:[51.127,1.334], Calais:[50.970,1.870], Dunkerque:[51.020,2.200], Newhaven:[50.790,0.060], Dieppe:[49.930,1.080], Portsmouth:[50.810,-1.090],
   Caen:[49.280,-0.250], "Saint-Malo":[48.640,-2.020], "Le Havre":[49.480,0.110], Plymouth:[50.360,-4.160], Roscoff:[48.720,-3.970], Santander:[43.460,-3.800],
   Bilbao:[43.330,-3.030], Harwich:[51.950,1.260], "Hoek van Holland":[51.980,4.130], Hull:[53.740,-0.280], Rotterdam:[51.950,4.150], Newcastle:[55.000,-1.450],
   Amsterdam:[52.460,4.600], Holyhead:[53.310,-4.630], Dublin:[53.350,-6.200], Liverpool:[53.400,-3.010], Belfast:[54.620,-5.900], Cairnryan:[54.970,-5.020],
@@ -1530,10 +1530,45 @@ function ferryTipsHTML(a, b){
   if(!tips.length) return "";
   return `<div class="card" id="ferries" style="cursor:default"><h3>⛴️ ${t("ferryTitle")}</h3><p class="hint" style="margin-top:4px">${t("ferryNote")}</p>
     ${tips.map(f=>`<div style="margin:10px 0"><div style="font-size:14px"><strong>${f.from} → ${f.to}</strong></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${f.ops.map(k=>`<a class="btn secondary" style="flex:1;min-width:120px;text-align:center;text-decoration:none" href="${FERRY_OPS[k].url()}" target="_blank" rel="noopener">${FERRY_OPS[k].name} ›</a>`).join("")}</div></div>`).join("")}
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${f.ops.map(k=>`<a class="btn secondary" style="flex:1;min-width:120px;text-align:center;text-decoration:none" href="${FERRY_OPS[k].url()}" target="_blank" rel="noopener">${FERRY_OPS[k].name} ›</a>`).join("")}</div>
+      ${portBusLink(f.from,"to")}${portBusLink(f.to,"from")}</div>`).join("")}
     ${state.irPass?`<p class="hint">${t("ferryIr")} <a href="${IR_DEALS_URL}" target="_blank" rel="noopener" style="color:var(--accent)">${t("ferryIrLink")} ›</a></p>`:""}</div>`;
 }
 const IR_DEALS_URL = "https://www.interrail.com/en/interrail-passes/deals";
+// Hamnar utan tåg ända fram: station (id i Trainlines data) varifrån buss eller spårvagn går till terminalen.
+// Kontrollerat hos Transitous 20 dec 2026 (t.ex. buss 740 Nykøbing F–Gedser, X85 Oldenburg–Puttgarden, 631 till Kapellskär).
+// Saknas i Transitous och därför utan länk: Malmö (Finnlines), Umeå, Vaasa, Gdańsk, Dunkerque och Rotterdam (Europoort).
+const PORT_ACCESS = {Gedser:18785, "Rødby":18785, Puttgarden:7186, Rostock:7749, Karlskrona:19116, Karlshamn:19115, "Kapellskär":19102,
+  Naantali:28909, Langesund:39745, "Göteborg":17520, Stockholm:19102, Helsinki:28744, "Rīga":28296, Oslo:39500,
+  Dover:25156, Calais:148, Caen:1206, Hull:7794, Newcastle:8352, Amsterdam:5894, Belfast:8152, Cairnryan:7875, Cherbourg:83, Plymouth:8363};
+const PORT_MODES = "BUS,COACH,TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,RAIL";
+function portBusLink(port, dir){
+  const s = ST_BY_ID.get(PORT_ACCESS[port]);
+  if(!s) return "";
+  const k = port+"|"+dir;
+  return `<div style="margin-top:6px"><a href="#" data-pbus="${k}" style="color:var(--accent);font-size:14px">🚌 ${t(dir==="to"?"portBusTo":"portBusFrom",{st:disp(s), port})}</a><div class="hint" data-pbusout="${k}"></div></div>`;
+}
+// Bussar mellan station och hamn samma dag, hämtas först när man klickar (sparar anrop till Transitous).
+async function portBus(a){
+  const out = a.nextElementSibling;
+  if(out.innerHTML){ out.innerHTML=""; return; }
+  const [port, dir] = a.dataset.pbus.split("|");
+  const s = ST_BY_ID.get(PORT_ACCESS[port]), st = `${s.lat},${s.lon}`, pt = PORTS[port].join(",");
+  const q = new URLSearchParams({fromPlace: dir==="to"?st:pt, toPlace: dir==="to"?pt:st, time: state.date+"T03:00:00Z",
+    transitModes: PORT_MODES, numItineraries:"10", maxTravelTime:"300", maxPreTransitTime:"1200", maxPostTransitTime:"1200"});
+  out.textContent = "…";
+  try{
+    const j = await tget("/api/v5/plan?"+q).catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>tget("/api/v5/plan?"+q)));   // ett nytt försök vid tillfälligt fel
+    const icon = m => ({BUS:"🚌",COACH:"🚌",TRAM:"🚊",SUBWAY:"🚇"})[m] || "🚆";
+    const seen = new Set();
+    const rows = (j.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=="WALK") && dayKey(it.startTime,it.legs[0].from.tz)===state.date)
+      .filter(it=>!seen.has(it.startTime) && seen.add(it.startTime)).slice(0,8)
+      .map(it=>{ const L=it.legs.filter(l=>l.mode!=="WALK"), f=it.legs[0], e=it.legs[it.legs.length-1];
+        return `${hm(it.startTime,f.from.tz)}–${hm(it.endTime,e.to.tz)} · ${L.map(l=>icon(l.mode)+" "+latinTxt(l.routeShortName||"").replace(/[<>&"]/g,"")).join(" + ")} · ${durTxt(Math.round(it.duration/60))}`; });
+    out.innerHTML = rows.length ? rows.join("<br>")+`<br><i>${t("portBusHint")}</i>` : t("portBusNone");
+  }catch(e){ out.textContent = t("failed"); }
+}
+document.addEventListener("click", e=>{ const a=e.target.closest("[data-pbus]"); if(a){ e.preventDefault(); portBus(a); } });
 // Färja i en riktig resa (Transitous): rederiets sajt om vi känner igen det, annars adressen i tidtabellsdata.
 function ferrySeller(p){
   const o = Object.values(FERRY_OPS).find(o=>o.re.test(p.op));

@@ -98,3 +98,8 @@ I pass-läget länkar rutan till Interrails förmåner (interrail.com/en/interra
 | Paris–London | Dieppe–Newhaven, Calais–Dover, Dunkerque–Dover |
 | Oslo–Kiel | Oslo–Frederikshavn, Oslo–Kiel, Langesund–Hirtshals, Göteborg–Kiel |
 | München–Wien | inga |
+
+**Buss till hamnen (20 december 2026).** Transitous saknar de stora internationella färjorna (bl.a. Scandlines Gedser–Rostock och Rødby–Puttgarden, Finnlines Malmö–Travemünde och TT-Lines linjer från Trelleborg), så bussar ger inga färjeresor i sökningen.
+I stället har färjerutan länkar som "Från Nykøbing Falster St. till hamnen i Gedser". De hämtar samma dags bussar, spårvagnar och lokaltåg mellan stationen och terminalen när man klickar.
+Hamnar med länk (24): Gedser, Rødby, Puttgarden, Rostock, Karlskrona, Karlshamn, Kapellskär, Naantali, Langesund, Göteborg, Stockholm, Helsingfors, Riga, Oslo, Dover, Calais, Caen, Hull, Newcastle, Amsterdam (IJmuiden), Belfast, Cairnryan, Cherbourg och Plymouth.
+Utan länk, eftersom Transitous inte hittar någon kollektivtrafik till terminalen: Malmö (Finnlines), Umeå, Vaasa, Gdańsk, Dunkerque och Rotterdam (Europoort).
