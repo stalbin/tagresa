@@ -18,5 +18,7 @@ jobs:
           node-version: "22"
       - name: Språkfilerna
         run: node tools/kolla_sprak.js prototyp/lang
+      - name: Färjelistan
+        run: node tools/kolla_farjor.js prototyp/index.html
       - name: Python-verktygen
         run: python3 -m py_compile tools/*.py

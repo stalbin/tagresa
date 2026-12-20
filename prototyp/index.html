@@ -1457,6 +1457,8 @@ const FERRY_OPS = {
   brittany: {name:"Brittany Ferries", re:/Brittany/i, url:()=>({fr:"https://www.brittany-ferries.fr/",en:"https://www.brittany-ferries.co.uk/"}[LANG]||"https://www.brittanyferries.com/")},
   grimaldi: {name:"Grimaldi Lines", re:/Grimaldi/i, url:()=>"https://www.grimaldi-lines.com/"+L_EN("it","it/","en/")},
   minoan:   {name:"Minoan Lines", re:/Minoan/i, url:()=>"https://www.minoan.gr/"},
+  adria:    {name:"Adria Ferries", re:/Adria Ferries/i, url:()=>"https://www.adriaferries.com/"+L_EN("it","it/","en/")},
+  ventouris:{name:"Ventouris Ferries", re:/Ventouris/i, url:()=>"https://ventourisferries.com/"+L_EN("el","el/","en/")},
   superfast:{name:"Superfast Ferries", re:/Superfast/i, url:()=>"https://www.superfast.com/"},
   anek:     {name:"ANEK Lines", re:/ANEK/i, url:()=>"https://www.anek.gr/"},
   corsica:  {name:"Corsica Ferries", re:/Corsica Ferries/i, url:()=>"https://www.corsica-ferries."+({fr:"fr",it:"it",de:"de"}[LANG]||"co.uk")},
@@ -1482,7 +1484,7 @@ const PORTS = {Trelleborg:[55.369,13.150], Rostock:[54.152,12.100], "Travemünde
   Larne:[54.850,-5.800], Fishguard:[52.010,-4.980], Rosslare:[52.250,-6.340], Pembroke:[51.690,-4.950], Cherbourg:[49.650,-1.620],
   Barcelona:[41.370,2.180], Palma:[39.560,2.630], "València":[39.450,-0.320], Civitavecchia:[42.090,11.790], "Porto Torres":[40.840,8.400], Genova:[44.410,8.900],
   Livorno:[43.550,10.300], Bastia:[42.700,9.450], Nice:[43.700,7.290], Olbia:[40.920,9.520], Napoli:[40.840,14.260], Palermo:[38.130,13.370],
-  Ancona:[43.620,13.500], Bari:[41.130,16.860], Brindisi:[40.640,17.940], Igoumenitsa:[39.500,20.260], Patras:[38.240,21.720], Split:[43.500,16.440], Dubrovnik:[42.660,18.080]};
+  Ancona:[43.618,13.503], Bari:[41.135,16.862], Brindisi:[40.645,17.965], Igoumenitsa:[39.500,20.260], "Venezia (Fusina)":[45.419,12.257], "Durrës":[41.312,19.449], Patras:[38.240,21.720], Split:[43.500,16.440], Dubrovnik:[42.660,18.080]};
 // Viktiga färjelinjer i Europa [hamn, hamn, rederier] (rederiernas egna linjekartor, 2026).
 const FERRIES = [
   ["Trelleborg","Rostock",["stena","tt"]], ["Trelleborg","Travemünde",["tt"]], ["Trelleborg","Świnoujście",["tt","unity"]], ["Ystad","Świnoujście",["polferries","unity"]],
@@ -1504,7 +1506,10 @@ const FERRIES = [
   ["Barcelona","Palma",["balearia","trasmed"]], ["València","Palma",["balearia","trasmed"]], ["Barcelona","Civitavecchia",["grimaldi"]], ["Barcelona","Porto Torres",["grimaldi"]],
   ["Civitavecchia","Olbia",["tirrenia","moby","gnv"]], ["Livorno","Bastia",["corsica","moby"]], ["Livorno","Olbia",["moby"]], ["Nice","Bastia",["corsica"]],
   ["Napoli","Palermo",["gnv","tirrenia"]], ["Genova","Palermo",["gnv"]],
-  ["Ancona","Patras",["minoan","superfast","anek"]], ["Ancona","Igoumenitsa",["minoan","superfast","anek"]], ["Bari","Patras",["superfast"]], ["Bari","Igoumenitsa",["superfast"]],
+  // Grekland och Albanien kontrollerat 20 dec 2026 (Ferryhopper, GTP, rederierna); Minoan kör inte Ancona–Patras
+  ["Ancona","Patras",["superfast","anek"]], ["Venezia (Fusina)","Igoumenitsa",["superfast","anek"]], ["Venezia (Fusina)","Patras",["superfast","anek"]],
+  ["Bari","Durrës",["adria","gnv","ventouris"]], ["Ancona","Durrës",["adria"]],
+  ["Ancona","Igoumenitsa",["minoan","superfast","anek"]], ["Bari","Patras",["superfast"]], ["Bari","Igoumenitsa",["superfast","ventouris"]],
   ["Brindisi","Igoumenitsa",["grimaldi"]], ["Ancona","Split",["jadrolinija"]], ["Bari","Dubrovnik",["jadrolinija"]],
 ];
 // Öar utan tåg vidare (Bornholm, Mallorca, Korsika, Sardinien): linjen visas bara om resan börjar eller slutar nära ön.
