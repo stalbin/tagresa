@@ -2137,7 +2137,12 @@ function miniHTML(kind){
     case "prices": return `<div class="mini"><div class="card"><h4 style="margin:0 0 4px">🧾 ${t("plTitle")}</h4><ul class="irlist">
       <li><span>Stockholm C → København H<br><span class="orig">SJ</span></span><span>${money(89)}</span></li>
       <li><span>København H → Berlin Hbf<br><span class="orig">DB</span></span><span>${money(54.9)}</span></li></ul>
-      <div class="cmp ring" style="grid-template-columns:1fr;margin-top:8px"><div class="win"><small>${t("total")}, ${t("xOfYBuys",{a:2,b:2})}</small><div class="price">≈ ${money(143.9)}</div></div></div></div></div>`;
+      <div class="cmp ring" style="grid-template-columns:1fr;margin-top:8px"><div class="win"><small>${t("total")}, ${t("xOfYBuys",{a:2,b:2})}</small><div class="price">≈ ${money(143.9)}</div></div></div></div>
+      ${(()=>{ const ps=PASSES.find(p=>p.days>=1), pass=ps.price[2].adult, tixWin = 143.9 <= pass;
+        return `<div class="card ring" style="margin-top:8px"><h4 style="margin:0 0 6px">🎫 ${t("cmpTitle")}</h4><div class="cmp" style="margin-bottom:6px">
+        <div class="${tixWin?'win':''}"><small>${t("regTix")}</small><div class="price">≈ ${money(143.9)}</div><small>${t("yourPrices",{n:2})}</small></div>
+        <div class="${tixWin?'':'win'}"><small>${t("irCls",{cls:t("cls2")})}</small><div class="price">≈ ${money(pass)}</div><small>${t("passFor",{p:ps.days,n:1})}</small></div></div>
+        <div class="verdict" style="font-size:13px;margin:0">${tixWin?t("vTix"):t("vIrRes",{diff:money(143.9-pass),res:""}).trim()}</div></div>`; })()}</div>`;
     case "irpass": return `<div class="mini"><div class="card ring"><h4 style="margin:0 0 4px">🎟️ ${t("rwTitle")}</h4>
       <div style="font-size:12px"><strong>06:21 Stockholm C → København H</strong></div><div class="btn secondary" style="text-align:center;margin-top:4px">${t("rwBookAt",{seller:"SJ"})} ›</div></div></div>`;
     case "choices": { const f=(lab,opts,on,why)=>`<div class="field" style="margin-bottom:8px"><small>${t(lab)}</small><div class="chips" style="margin-top:4px">${opts.map((o,i)=>`<span class="chip ${i===on?'good':''}">${o}</span>`).join("")}</div><p class="why" style="margin:6px 0 0">${t(why)}</p></div>`;
