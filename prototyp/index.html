@@ -1469,7 +1469,7 @@ const FERRY_OPS = {
 };
 // Hamnar [lat, lon] (ungefärliga lägen för terminalerna).
 const PORTS = {Trelleborg:[55.371,13.156], Rostock:[54.152,12.100], "Travemünde":[53.948,10.858], "Świnoujście":[53.905,14.262], Ystad:[55.426,13.826],
-  "Rønne":[55.098,14.693], "Malmö":[55.630,12.990], "Göteborg":[57.700,11.930], Kiel:[54.315,10.137], Frederikshavn:[57.440,10.546], Karlskrona:[56.110,15.660],
+  "Rønne":[55.098,14.693], "Malmö":[55.631,13.011], "Göteborg":[57.700,11.930], Kiel:[54.315,10.137], Frederikshavn:[57.440,10.546], Karlskrona:[56.110,15.660],
   Gdynia:[54.530,18.530], "Nynäshamn":[58.900,17.950], "Gdańsk":[54.390,18.670], Ventspils:[57.400,21.550], Karlshamn:[56.162,14.840], "Klaipėda":[55.700,21.130],
   "Kapellskär":[59.722,19.066], Paldiski:[59.350,24.050], Naantali:[60.470,22.020], Stockholm:[59.320,18.090], Helsinki:[60.160,24.960], Turku:[60.435,22.220],
   Tallinn:[59.445,24.770], "Rīga":[56.970,24.100], "Umeå":[63.690,20.350], Vaasa:[63.080,21.570], Oslo:[59.900,10.740], "København":[55.700,12.600],
@@ -1536,9 +1536,9 @@ function ferryTipsHTML(a, b){
 }
 const IR_DEALS_URL = "https://www.interrail.com/en/interrail-passes/deals";
 // Hamnar utan tåg ända fram: station (id i Trainlines data) varifrån buss eller spårvagn går till terminalen.
-// Kontrollerat hos Transitous 20 dec 2026 (t.ex. buss 740 Nykøbing F–Gedser, X85 Oldenburg–Puttgarden, 631 till Kapellskär).
-// Saknas i Transitous och därför utan länk: Malmö (Finnlines), Umeå, Vaasa, Gdańsk, Dunkerque och Rotterdam (Europoort).
-const PORT_ACCESS = {Gedser:18785, "Rødby":18785, Puttgarden:7186, Rostock:7749, Karlskrona:19116, Karlshamn:19115, "Kapellskär":19102,
+// Kontrollerat hos Transitous 20 dec 2026 (t.ex. buss 740 Nykøbing F–Gedser, X85 Oldenburg–Puttgarden, 631 till Kapellskär, buss 35 till Malmö Norra Hamnen Verkö vid Finnlines terminal).
+// Saknas i Transitous och därför utan länk: Umeå, Vaasa, Gdańsk, Dunkerque och Rotterdam (Europoort).
+const PORT_ACCESS = {Gedser:18785, "Rødby":18785, "Malmö":17523, Puttgarden:7186, Rostock:7749, Karlskrona:19116, Karlshamn:19115, "Kapellskär":19102,
   Naantali:28909, Langesund:39745, "Göteborg":17520, Stockholm:19102, Helsinki:28744, "Rīga":28296, Oslo:39500,
   "Świnoujście":19091,   // PKP:s station ligger vid terminalen, men tågen från Tyskland (UBB) stannar i Centrum på andra sidan Świna; buss 4/5 via tunneln
   Dover:25156, Calais:148, Caen:1206, Hull:7794, Newcastle:8352, Amsterdam:5894, Belfast:8152, Cairnryan:7875, Cherbourg:83, Plymouth:8363};
