@@ -15,7 +15,7 @@ Innan dess syns ingenting, så appen fungerar som förut.
 |---|---|---|
 | `com.claraverba.tagresa.tip.small`  | Liten dricks  | 0,99 € |
 | `com.claraverba.tagresa.tip.medium` | Mellan dricks | 1,99 € |
-| `com.claraverba.tagresa.tip.large`  | Stor dricks   | 4,99 € |
+| `com.claraverba.tagresa.tip.big`  | Stor dricks   | 4,99 € |
 
 För varje köp:
 - **Price Schedule**: välj **Finland (EUR)** som bas (base storefront). Finns exakt 1,00 € som nivå går det också bra för den lilla. Apple räknar automatiskt om till varje lands valuta och prisnivå (euro, złoty, pund osv.), och appen visar priset så som App Store visar det i användarens land.

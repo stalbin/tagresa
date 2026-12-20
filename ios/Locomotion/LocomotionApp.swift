@@ -52,7 +52,7 @@ struct WebView: UIViewRepresentable {
 
         // Dricks: tre förbrukningsbara köp som skapas i App Store Connect (namn och pris hämtas därifrån).
         // Dricksen låser inte upp något i appen.
-        static let tipIDs = ["com.claraverba.tagresa.tip.small", "com.claraverba.tagresa.tip.medium", "com.claraverba.tagresa.tip.large"]
+        static let tipIDs = ["com.claraverba.tagresa.tip.small", "com.claraverba.tagresa.tip.medium", "com.claraverba.tagresa.tip.big"]
         private var products: [Product] = []
         private var updates: Task<Void, Never>?
 
