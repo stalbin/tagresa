@@ -13,12 +13,12 @@ Innan dess syns ingenting, så appen fungerar som förut.
 
 | Product ID (måste vara exakt så här) | Reference Name | Förslag på pris |
 |---|---|---|
-| `com.claraverba.tagresa.tip.small`  | Liten dricks  | ca 10 kr |
-| `com.claraverba.tagresa.tip.medium` | Mellan dricks | ca 30 kr |
-| `com.claraverba.tagresa.tip.large`  | Stor dricks   | ca 100 kr |
+| `com.claraverba.tagresa.tip.small`  | Liten dricks  | 10 kr |
+| `com.claraverba.tagresa.tip.medium` | Mellan dricks | 25 kr |
+| `com.claraverba.tagresa.tip.large`  | Stor dricks   | 50 kr |
 
 För varje köp:
-- **Price Schedule**: välj pris. Apple räknar om till andra länders valutor.
+- **Price Schedule**: välj Sverige (SEK) som baspris. Apple räknar automatiskt om till varje lands valuta och prisnivå (euro, złoty, pund osv.), och appen visar priset så som App Store visar det i användarens land.
 - **App Store Localization**: Display Name (visas på knappen), till exempel "Liten dricks", och en kort beskrivning, till exempel "En frivillig dricks som stöder utvecklingen. Låser inte upp något i appen." Lägg gärna till engelska också.
 - **Review Information**: en skärmbild av dricksrutan och en anteckning, till exempel "Optional tip. Unlocks nothing; the app is fully free."
 
