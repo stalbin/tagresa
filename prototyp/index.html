@@ -1074,7 +1074,10 @@ async function renderLiveResults(demo){
     const shownSc = new Set(list.flatMap(a=>scenicOf(a).map(s=>s.n)));
     const tops = [ferryTips(state.from, state.to).length ? `<a href="#ferries" data-jump="ferries" style="color:var(--accent)">⛴️ ${t("ferryTitle")} ↓</a>` : "",
       !state.via && scenicDetours(state.from, state.to, shownSc).length ? `<a href="#scenicdet" data-jump="scenicdet" style="color:var(--accent)">🏞️ ${t("scDetTitle")} ↓</a>` : ""].filter(Boolean);
-    const ferryTop = tops.length ? `<p class="hint" style="margin-top:0">${tops.join(" · ")}</p>` : "";
+    // Resor genom tunneln under Engelska kanalen: tips om att färjorna finns i rutan längre ner
+    const tunnel = ferryTips(state.from, state.to).length && list.some(a=>a.legs.some(l=>/Eurostar/i.test((l.agencyName||"")+" "+(l.displayName||"")+" "+(l.routeShortName||""))));
+    const ferryTop = (tunnel ? `<p class="hint" style="margin-top:0">🚄 ${t("tunnelTip")} <a href="#ferries" data-jump="ferries" style="color:var(--accent)">${t("ferryTitle")} ↓</a></p>` : "")
+      + ((t2=>t2.length ? `<p class="hint" style="margin-top:0">${t2.join(" · ")}</p>` : "")(tunnel ? tops.slice(1) : tops));   // färjelänken finns redan i tunneltipset
     $("main").innerHTML = head + ferryTop + list.map((a,i)=>{
       const extra = Math.round((new Date(dayKey(a.last.endTime,a.last.to.tz))-new Date(dayKey(a.first.startTime,a.first.from.tz)))/864e5);
       return `<div class="card" data-i="${i}">
