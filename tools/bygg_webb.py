@@ -136,7 +136,7 @@ MALL = r"""<!DOCTYPE html>
 <link rel="icon" href="bilder/ikon-32.png">
 <link rel="apple-touch-icon" href="bilder/ikon-192.png">
 <meta property="og:title" content="Locomotion – European trains">
-<meta property="og:description" content="Find trains across Europe and the right tickets. Compare with Interrail.">
+<meta property="og:description" content="Find trains across Europe and the right tickets. Compare with Interrail. Free, non-commercial, in 35 languages.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.claraverba.com/tagresa/">
 <meta property="og:image" content="https://www.claraverba.com/tagresa/bilder/dela-1200x630.png">
