@@ -1,0 +1,431 @@
+Facebook-inlägg om Locomotion – ett per språk. Hemsidan visas på besökarens eget språk.
+Hemsida: https://www.claraverba.com/tagresa/
+
+==================== Svenska (sv) ====================
+
+🚆 Locomotion – hitta tågen genom Europa och rätt biljetter
+
+Jag har gjort en gratis app för långa tågresor i Europa. Sök mellan två stationer, se tågen och bytena och få länkar till varje tågbolags egen biljettsida. Appen räknar ihop priset och jämför med Interrail. Den visar också färjor och vackra sträckor.
+
+Gratis, utan reklam, utan konto och med öppen källkod. Tidtabellerna kommer från det ideella projektet Transitous.
+
+Prova i webbläsaren eller hämta appen till iPhone:
+https://www.claraverba.com/tagresa/
+
+Android-appen kommer snart. Synpunkter och rättelser tas gärna emot!
+
+==================== Engelska (en) ====================
+
+🚆 Locomotion – find trains across Europe and the right tickets
+
+I've made a free app for long train journeys in Europe. Search between two stations, see the trains and changes, and get links to each rail company's own ticket page. The app adds up the price and compares it with Interrail. It also shows ferries and scenic routes.
+
+Free, no ads, no account and open source. The timetables come from the volunteer-run Transitous project.
+
+Try it in your browser or get the iPhone app:
+https://www.claraverba.com/tagresa/
+
+The Android app is coming soon. Feedback and corrections are very welcome!
+
+==================== Tyska (de) ====================
+
+🚆 Locomotion – Züge durch Europa und die richtigen Fahrkarten finden
+
+Ich habe eine kostenlose App für lange Bahnreisen in Europa gemacht. Suche zwischen zwei Bahnhöfen, sieh dir Züge und Umstiege an und erhalte Links zur Fahrkartenseite jeder Bahngesellschaft. Die App rechnet den Preis zusammen und vergleicht ihn mit Interrail. Sie zeigt auch Fähren und schöne Strecken.
+
+Kostenlos, ohne Werbung, ohne Konto und Open Source. Die Fahrpläne kommen vom ehrenamtlichen Projekt Transitous.
+
+Im Browser ausprobieren oder die iPhone-App laden:
+https://www.claraverba.com/tagresa/
+
+Die Android-App kommt bald. Rückmeldungen und Korrekturen sind sehr willkommen!
+
+==================== Franska (fr) ====================
+
+🚆 Locomotion – trouver les trains à travers l'Europe et les bons billets
+
+J'ai créé une application gratuite pour les longs voyages en train en Europe. Cherchez entre deux gares, voyez les trains et les correspondances, et obtenez des liens vers la page de billets de chaque compagnie. L'application additionne le prix et le compare avec Interrail. Elle montre aussi les ferries et les trajets panoramiques.
+
+Gratuite, sans publicité, sans compte et open source. Les horaires viennent du projet bénévole Transitous.
+
+Essayez-la dans le navigateur ou téléchargez l'app iPhone :
+https://www.claraverba.com/tagresa/
+
+L'application Android arrive bientôt. Vos remarques et corrections sont les bienvenues !
+
+==================== Spanska (es) ====================
+
+🚆 Locomotion – encuentra trenes por Europa y los billetes adecuados
+
+He creado una app gratuita para viajes largos en tren por Europa. Busca entre dos estaciones, mira los trenes y transbordos y obtén enlaces a la página de billetes de cada compañía. La app suma el precio y lo compara con Interrail. También muestra ferris y rutas panorámicas.
+
+Gratis, sin anuncios, sin cuenta y de código abierto. Los horarios vienen del proyecto voluntario Transitous.
+
+Pruébala en el navegador o descarga la app para iPhone:
+https://www.claraverba.com/tagresa/
+
+La app para Android llegará pronto. ¡Se agradecen comentarios y correcciones!
+
+==================== Italienska (it) ====================
+
+🚆 Locomotion – trova i treni in Europa e i biglietti giusti
+
+Ho creato un'app gratuita per i lunghi viaggi in treno in Europa. Cerca tra due stazioni, guarda treni e cambi e ottieni i link alla pagina biglietti di ogni compagnia. L'app somma il prezzo e lo confronta con Interrail. Mostra anche traghetti e tratte panoramiche.
+
+Gratuita, senza pubblicità, senza account e open source. Gli orari provengono dal progetto volontario Transitous.
+
+Provala nel browser o scarica l'app per iPhone:
+https://www.claraverba.com/tagresa/
+
+L'app per Android arriverà presto. Commenti e correzioni sono benvenuti!
+
+==================== Portugisiska (pt) ====================
+
+🚆 Locomotion – encontre comboios pela Europa e os bilhetes certos
+
+Criei uma app gratuita para longas viagens de comboio na Europa. Pesquise entre duas estações, veja os comboios e as ligações e obtenha links para a página de bilhetes de cada empresa. A app soma o preço e compara-o com o Interrail. Mostra também ferries e percursos panorâmicos.
+
+Gratuita, sem anúncios, sem conta e de código aberto. Os horários vêm do projeto voluntário Transitous.
+
+Experimente no navegador ou descarregue a app para iPhone:
+https://www.claraverba.com/tagresa/
+
+A app para Android chega em breve. Comentários e correções são muito bem-vindos!
+
+==================== Nederländska (nl) ====================
+
+🚆 Locomotion – vind treinen door Europa en de juiste kaartjes
+
+Ik heb een gratis app gemaakt voor lange treinreizen in Europa. Zoek tussen twee stations, bekijk de treinen en overstappen en krijg links naar de kaartjespagina van elke vervoerder. De app telt de prijs op en vergelijkt die met Interrail. Ook veerboten en mooie trajecten komen aan bod.
+
+Gratis, zonder reclame, zonder account en open source. De dienstregelingen komen van het vrijwilligersproject Transitous.
+
+Probeer het in je browser of download de iPhone-app:
+https://www.claraverba.com/tagresa/
+
+De Android-app komt binnenkort. Reacties en correcties zijn van harte welkom!
+
+==================== Danska (da) ====================
+
+🚆 Locomotion – find togene gennem Europa og de rigtige billetter
+
+Jeg har lavet en gratis app til lange togrejser i Europa. Søg mellem to stationer, se togene og skiftene, og få links til hvert togselskabs egen billetside. Appen lægger prisen sammen og sammenligner med Interrail. Den viser også færger og smukke strækninger.
+
+Gratis, uden reklamer, uden konto og med åben kildekode. Køreplanerne kommer fra det frivillige projekt Transitous.
+
+Prøv i browseren eller hent appen til iPhone:
+https://www.claraverba.com/tagresa/
+
+Android-appen kommer snart. Kommentarer og rettelser er meget velkomne!
+
+==================== Norska (no) ====================
+
+🚆 Locomotion – finn togene gjennom Europa og riktige billetter
+
+Jeg har laget en gratis app for lange togreiser i Europa. Søk mellom to stasjoner, se togene og byttene, og få lenker til hvert togselskaps egen billettside. Appen regner sammen prisen og sammenligner med Interrail. Den viser også ferjer og vakre strekninger.
+
+Gratis, uten reklame, uten konto og med åpen kildekode. Rutetabellene kommer fra det frivillige prosjektet Transitous.
+
+Prøv i nettleseren eller last ned appen til iPhone:
+https://www.claraverba.com/tagresa/
+
+Android-appen kommer snart. Tilbakemeldinger og rettelser tas gjerne imot!
+
+==================== Finska (fi) ====================
+
+🚆 Locomotion – löydä junat halki Euroopan ja oikeat liput
+
+Tein ilmaisen sovelluksen pitkille junamatkoille Euroopassa. Hae kahden aseman väliltä, katso junat ja vaihdot ja saat linkit kunkin rautatieyhtiön omalle lippusivulle. Sovellus laskee hinnat yhteen ja vertaa niitä Interrailiin. Se näyttää myös lautat ja maisemareitit.
+
+Ilmainen, ei mainoksia, ei tiliä ja avointa lähdekoodia. Aikataulut tulevat vapaaehtoisvoimin toimivasta Transitous-projektista.
+
+Kokeile selaimessa tai lataa iPhone-sovellus:
+https://www.claraverba.com/tagresa/
+
+Android-sovellus tulee pian. Palaute ja korjaukset ovat tervetulleita!
+
+==================== Isländska (is) ====================
+
+🚆 Locomotion – finndu lestir um Evrópu og réttu miðana
+
+Ég hef búið til ókeypis app fyrir langar lestarferðir í Evrópu. Leitaðu milli tveggja stöðva, sjáðu lestirnar og skiptin og fáðu tengla á miðasíðu hvers lestarfélags. Appið leggur saman verðið og ber það saman við Interrail. Það sýnir líka ferjur og fallegar leiðir.
+
+Ókeypis, án auglýsinga, án aðgangs og með opinn frumkóða. Tímatöflurnar koma frá sjálfboðaverkefninu Transitous.
+
+Prófaðu í vafranum eða sæktu appið fyrir iPhone:
+https://www.claraverba.com/tagresa/
+
+Android-appið kemur bráðum. Ábendingar og leiðréttingar eru vel þegnar!
+
+==================== Estniska (et) ====================
+
+🚆 Locomotion – leia rongid läbi Euroopa ja õiged piletid
+
+Tegin tasuta rakenduse pikkadeks rongireisideks Euroopas. Otsi kahe jaama vahel, vaata ronge ja ümberistumisi ning saa lingid iga raudteefirma piletilehele. Rakendus liidab hinnad kokku ja võrdleb neid Interrailiga. See näitab ka parvlaevu ja kauneid lõike.
+
+Tasuta, reklaamideta, kontota ja avatud lähtekoodiga. Sõiduplaanid tulevad vabatahtlike projektist Transitous.
+
+Proovi brauseris või laadi alla iPhone'i rakendus:
+https://www.claraverba.com/tagresa/
+
+Androidi rakendus tuleb peagi. Tagasiside ja parandused on väga oodatud!
+
+==================== Lettiska (lv) ====================
+
+🚆 Locomotion – atrodiet vilcienus cauri Eiropai un pareizās biļetes
+
+Esmu izveidojis bezmaksas lietotni garām vilcienu ceļojumiem Eiropā. Meklējiet starp divām stacijām, skatiet vilcienus un pārsēšanās un saņemiet saites uz katra dzelzceļa uzņēmuma biļešu lapu. Lietotne saskaita cenu un salīdzina to ar Interrail. Tā rāda arī prāmjus un skaistus maršrutus.
+
+Bez maksas, bez reklāmām, bez konta un ar atvērtu pirmkodu. Kustības saraksti nāk no brīvprātīgo projekta Transitous.
+
+Izmēģiniet pārlūkā vai lejupielādējiet iPhone lietotni:
+https://www.claraverba.com/tagresa/
+
+Android lietotne drīzumā. Atsauksmes un labojumi ir ļoti gaidīti!
+
+==================== Litauiska (lt) ====================
+
+🚆 Locomotion – raskite traukinius per Europą ir tinkamus bilietus
+
+Sukūriau nemokamą programėlę ilgoms kelionėms traukiniu po Europą. Ieškokite tarp dviejų stočių, matykite traukinius ir persėdimus ir gaukite nuorodas į kiekvienos geležinkelio bendrovės bilietų puslapį. Programėlė sudeda kainas ir palygina jas su Interrail. Ji taip pat rodo keltus ir vaizdingus maršrutus.
+
+Nemokama, be reklamų, be paskyros ir atvirojo kodo. Tvarkaraščiai gaunami iš savanorių projekto Transitous.
+
+Išbandykite naršyklėje arba atsisiųskite iPhone programėlę:
+https://www.claraverba.com/tagresa/
+
+Android programėlė pasirodys netrukus. Atsiliepimai ir pataisymai labai laukiami!
+
+==================== Polska (pl) ====================
+
+🚆 Locomotion – znajdź pociągi przez Europę i właściwe bilety
+
+Stworzyłem darmową aplikację do długich podróży pociągiem po Europie. Szukaj między dwiema stacjami, zobacz pociągi i przesiadki oraz otrzymaj linki do strony biletowej każdego przewoźnika. Aplikacja sumuje cenę i porównuje ją z Interrailem. Pokazuje też promy i malownicze trasy.
+
+Za darmo, bez reklam, bez konta i z otwartym kodem. Rozkłady pochodzą z wolontariackiego projektu Transitous.
+
+Wypróbuj w przeglądarce lub pobierz aplikację na iPhone'a:
+https://www.claraverba.com/tagresa/
+
+Aplikacja na Androida pojawi się wkrótce. Uwagi i poprawki są mile widziane!
+
+==================== Tjeckiska (cs) ====================
+
+🚆 Locomotion – najděte vlaky napříč Evropou a správné jízdenky
+
+Vytvořil jsem bezplatnou aplikaci pro dlouhé cesty vlakem po Evropě. Hledejte mezi dvěma stanicemi, prohlédněte si vlaky a přestupy a získejte odkazy na stránku jízdenek každého dopravce. Aplikace sečte cenu a porovná ji s Interrailem. Ukazuje také trajekty a malebné tratě.
+
+Zdarma, bez reklam, bez účtu a s otevřeným kódem. Jízdní řády pocházejí z dobrovolnického projektu Transitous.
+
+Vyzkoušejte v prohlížeči nebo si stáhněte aplikaci pro iPhone:
+https://www.claraverba.com/tagresa/
+
+Aplikace pro Android brzy přijde. Připomínky a opravy jsou vítány!
+
+==================== Slovakiska (sk) ====================
+
+🚆 Locomotion – nájdite vlaky naprieč Európou a správne lístky
+
+Vytvoril som bezplatnú aplikáciu na dlhé cesty vlakom po Európe. Hľadajte medzi dvoma stanicami, pozrite si vlaky a prestupy a získajte odkazy na stránku lístkov každého dopravcu. Aplikácia sčíta cenu a porovná ju s Interrailom. Ukazuje aj trajekty a malebné trate.
+
+Zadarmo, bez reklám, bez účtu a s otvoreným kódom. Cestovné poriadky pochádzajú z dobrovoľníckeho projektu Transitous.
+
+Vyskúšajte v prehliadači alebo si stiahnite aplikáciu pre iPhone:
+https://www.claraverba.com/tagresa/
+
+Aplikácia pre Android čoskoro príde. Pripomienky a opravy sú vítané!
+
+==================== Ungerska (hu) ====================
+
+🚆 Locomotion – találd meg a vonatokat Európán át és a megfelelő jegyeket
+
+Készítettem egy ingyenes alkalmazást hosszú európai vonatutakhoz. Keress két állomás között, nézd meg a vonatokat és az átszállásokat, és kapj linkeket az egyes vasúttársaságok jegyoldalára. Az alkalmazás összeadja az árat, és összeveti az Interraillel. Kompokat és festői útvonalakat is mutat.
+
+Ingyenes, reklámmentes, fiók nélküli és nyílt forráskódú. A menetrendek az önkéntes Transitous projektből származnak.
+
+Próbáld ki a böngészőben, vagy töltsd le az iPhone-alkalmazást:
+https://www.claraverba.com/tagresa/
+
+Az Android-alkalmazás hamarosan érkezik. Visszajelzéseket és javításokat szívesen fogadok!
+
+==================== Rumänska (ro) ====================
+
+🚆 Locomotion – găsește trenurile prin Europa și biletele potrivite
+
+Am creat o aplicație gratuită pentru călătorii lungi cu trenul în Europa. Caută între două gări, vezi trenurile și schimbările și primește linkuri către pagina de bilete a fiecărei companii. Aplicația adună prețul și îl compară cu Interrail. Arată și feriboturi și rute pitorești.
+
+Gratuită, fără reclame, fără cont și open source. Mersul trenurilor vine de la proiectul voluntar Transitous.
+
+Încearc-o în browser sau descarcă aplicația pentru iPhone:
+https://www.claraverba.com/tagresa/
+
+Aplicația pentru Android vine în curând. Părerile și corecturile sunt binevenite!
+
+==================== Bulgariska (bg) ====================
+
+🚆 Locomotion – намерете влаковете през Европа и правилните билети
+
+Направих безплатно приложение за дълги пътувания с влак в Европа. Търсете между две гари, вижте влаковете и прекачванията и получете връзки към страницата за билети на всяка железопътна компания. Приложението събира цената и я сравнява с Interrail. Показва и фериботи и живописни маршрути.
+
+Безплатно, без реклами, без профил и с отворен код. Разписанията идват от доброволческия проект Transitous.
+
+Опитайте в браузъра или изтеглете приложението за iPhone:
+https://www.claraverba.com/tagresa/
+
+Приложението за Android идва скоро. Отзиви и корекции са добре дошли!
+
+==================== Grekiska (el) ====================
+
+🚆 Locomotion – βρείτε τρένα σε όλη την Ευρώπη και τα σωστά εισιτήρια
+
+Έφτιαξα μια δωρεάν εφαρμογή για μεγάλα ταξίδια με τρένο στην Ευρώπη. Αναζητήστε ανάμεσα σε δύο σταθμούς, δείτε τρένα και μετεπιβιβάσεις και πάρτε συνδέσμους προς τη σελίδα εισιτηρίων κάθε εταιρείας. Η εφαρμογή αθροίζει την τιμή και τη συγκρίνει με το Interrail. Δείχνει επίσης πλοία και γραφικές διαδρομές.
+
+Δωρεάν, χωρίς διαφημίσεις, χωρίς λογαριασμό και ανοιχτού κώδικα. Τα δρομολόγια προέρχονται από το εθελοντικό έργο Transitous.
+
+Δοκιμάστε την στο πρόγραμμα περιήγησης ή κατεβάστε την εφαρμογή για iPhone:
+https://www.claraverba.com/tagresa/
+
+Η εφαρμογή για Android έρχεται σύντομα. Σχόλια και διορθώσεις είναι ευπρόσδεκτα!
+
+==================== Kroatiska (hr) ====================
+
+🚆 Locomotion – pronađite vlakove kroz Europu i prave karte
+
+Napravio sam besplatnu aplikaciju za duga putovanja vlakom po Europi. Tražite između dviju stanica, pogledajte vlakove i presjedanja te dobijte poveznice na stranicu s kartama svakog prijevoznika. Aplikacija zbraja cijenu i uspoređuje je s Interrailom. Prikazuje i trajekte i slikovite pruge.
+
+Besplatno, bez reklama, bez računa i otvorenog koda. Vozni redovi dolaze iz volonterskog projekta Transitous.
+
+Isprobajte u pregledniku ili preuzmite aplikaciju za iPhone:
+https://www.claraverba.com/tagresa/
+
+Aplikacija za Android stiže uskoro. Komentari i ispravci su dobrodošli!
+
+==================== Slovenska (sl) ====================
+
+🚆 Locomotion – poiščite vlake po Evropi in prave vozovnice
+
+Naredil sem brezplačno aplikacijo za dolga potovanja z vlakom po Evropi. Iščite med dvema postajama, poglejte vlake in prestope ter dobite povezave na stran z vozovnicami vsakega prevoznika. Aplikacija sešteje ceno in jo primerja z Interrailom. Prikaže tudi trajekte in slikovite proge.
+
+Brezplačno, brez oglasov, brez računa in odprtokodno. Vozni redi prihajajo iz prostovoljnega projekta Transitous.
+
+Preizkusite v brskalniku ali prenesite aplikacijo za iPhone:
+https://www.claraverba.com/tagresa/
+
+Aplikacija za Android prihaja kmalu. Pripombe in popravki so dobrodošli!
+
+==================== Serbiska (sr) ====================
+
+🚆 Locomotion – пронађите возове кроз Европу и праве карте
+
+Направио сам бесплатну апликацију за дуга путовања возом по Европи. Претражујте између две станице, погледајте возове и преседања и добијте линкове ка страници за карте сваког превозника. Апликација сабира цену и пореди је са Interrail-ом. Приказује и трајекте и сликовите пруге.
+
+Бесплатно, без реклама, без налога и отвореног кода. Редови вожње долазе из волонтерског пројекта Transitous.
+
+Испробајте у прегледачу или преузмите апликацију за iPhone:
+https://www.claraverba.com/tagresa/
+
+Апликација за Android стиже ускоро. Коментари и исправке су добродошли!
+
+==================== Makedonska (mk) ====================
+
+🚆 Locomotion – најдете возови низ Европа и вистинските билети
+
+Направив бесплатна апликација за долги патувања со воз низ Европа. Пребарувајте меѓу две станици, видете ги возовите и преседнувањата и добијте врски до страницата за билети на секоја железничка компанија. Апликацијата ја собира цената и ја споредува со Interrail. Прикажува и фериботи и живописни правци.
+
+Бесплатно, без реклами, без профил и со отворен код. Возните редови доаѓаат од волонтерскиот проект Transitous.
+
+Пробајте во прелистувачот или преземете ја апликацијата за iPhone:
+https://www.claraverba.com/tagresa/
+
+Апликацијата за Android доаѓа наскоро. Коментари и поправки се добредојдени!
+
+==================== Albanska (sq) ====================
+
+🚆 Locomotion – gjeni trenat nëpër Evropë dhe biletat e duhura
+
+Kam krijuar një aplikacion falas për udhëtime të gjata me tren në Evropë. Kërkoni mes dy stacioneve, shihni trenat dhe ndërrimet dhe merrni lidhje te faqja e biletave e çdo kompanie hekurudhore. Aplikacioni mbledh çmimin dhe e krahason me Interrail. Tregon gjithashtu tragete dhe rrugë piktoreske.
+
+Falas, pa reklama, pa llogari dhe me kod të hapur. Oraret vijnë nga projekti vullnetar Transitous.
+
+Provojeni në shfletues ose shkarkoni aplikacionin për iPhone:
+https://www.claraverba.com/tagresa/
+
+Aplikacioni për Android vjen së shpejti. Komentet dhe korrigjimet janë të mirëpritura!
+
+==================== Turkiska (tr) ====================
+
+🚆 Locomotion – Avrupa'da trenleri ve doğru biletleri bulun
+
+Avrupa'daki uzun tren yolculukları için ücretsiz bir uygulama yaptım. İki istasyon arasında arama yapın, trenleri ve aktarmaları görün ve her demiryolu şirketinin kendi bilet sayfasına bağlantılar alın. Uygulama fiyatı toplar ve Interrail ile karşılaştırır. Feribotları ve manzaralı hatları da gösterir.
+
+Ücretsiz, reklamsız, hesapsız ve açık kaynak. Tarifeler gönüllü Transitous projesinden gelir.
+
+Tarayıcıda deneyin veya iPhone uygulamasını indirin:
+https://www.claraverba.com/tagresa/
+
+Android uygulaması yakında geliyor. Görüş ve düzeltmeler memnuniyetle karşılanır!
+
+==================== Ukrainska (uk) ====================
+
+🚆 Locomotion – знайдіть потяги Європою та потрібні квитки
+
+Я створив безкоштовний застосунок для довгих подорожей потягом Європою. Шукайте між двома станціями, дивіться потяги й пересадки та отримуйте посилання на сторінку квитків кожної залізничної компанії. Застосунок підсумовує ціну й порівнює її з Interrail. Він також показує пороми та мальовничі маршрути.
+
+Безкоштовно, без реклами, без облікового запису та з відкритим кодом. Розклади надходять від волонтерського проєкту Transitous.
+
+Спробуйте в браузері або завантажте застосунок для iPhone:
+https://www.claraverba.com/tagresa/
+
+Застосунок для Android з'явиться незабаром. Відгуки та виправлення дуже вітаються!
+
+==================== Georgiska (ka) ====================
+
+🚆 Locomotion – იპოვეთ მატარებლები ევროპაში და სწორი ბილეთები
+
+შევქმენი უფასო აპი ევროპაში გრძელი მატარებლით მოგზაურობისთვის. მოძებნეთ ორ სადგურს შორის, ნახეთ მატარებლები და გადაჯდომები და მიიღეთ ბმულები თითოეული რკინიგზის კომპანიის ბილეთების გვერდზე. აპი აჯამებს ფასს და ადარებს Interrail-ს. ის ასევე აჩვენებს ბორნებს და ლამაზ მარშრუტებს.
+
+უფასო, რეკლამის გარეშე, ანგარიშის გარეშე და ღია კოდით. განრიგები მოდის მოხალისეთა პროექტიდან Transitous.
+
+სცადეთ ბრაუზერში ან ჩამოტვირთეთ აპი iPhone-ისთვის:
+https://www.claraverba.com/tagresa/
+
+Android-ის აპი მალე გამოვა. შენიშვნები და შესწორებები სასურველია!
+
+==================== Armeniska (hy) ====================
+
+🚆 Locomotion – գտեք գնացքներ Եվրոպայով և ճիշտ տոմսեր
+
+Ես ստեղծել եմ անվճար հավելված Եվրոպայում երկար գնացքային ճանապարհորդությունների համար։ Որոնեք երկու կայարանների միջև, տեսեք գնացքներն ու փոխնստումները և ստացեք հղումներ յուրաքանչյուր երկաթուղային ընկերության տոմսերի էջին։ Հավելվածը գումարում է գինը և համեմատում Interrail-ի հետ։ Այն ցույց է տալիս նաև լաստանավեր և գեղատեսիլ երթուղիներ։
+
+Անվճար, առանց գովազդի, առանց հաշվի և բաց կոդով։ Չվացուցակները գալիս են կամավորական Transitous նախագծից։
+
+Փորձեք բրաուզերում կամ ներբեռնեք iPhone-ի հավելվածը՝
+https://www.claraverba.com/tagresa/
+
+Android-ի հավելվածը շուտով կլինի։ Կարծիքներն ու ուղղումները ողջունելի են։
+
+==================== Katalanska (ca) ====================
+
+🚆 Locomotion – troba trens per Europa i els bitllets adequats
+
+He creat una app gratuïta per a viatges llargs en tren per Europa. Cerca entre dues estacions, mira els trens i els transbordaments i obtén enllaços a la pàgina de bitllets de cada companyia. L'app suma el preu i el compara amb Interrail. També mostra ferris i rutes panoràmiques.
+
+Gratuïta, sense publicitat, sense compte i de codi obert. Els horaris provenen del projecte voluntari Transitous.
+
+Prova-la al navegador o descarrega l'app per a iPhone:
+https://www.claraverba.com/tagresa/
+
+L'app per a Android arribarà aviat. Els comentaris i les correccions són benvinguts!
+
+==================== Arabiska (ar) ====================
+
+🚆 Locomotion – اعثر على القطارات عبر أوروبا والتذاكر المناسبة
+
+صنعت تطبيقًا مجانيًا للرحلات الطويلة بالقطار في أوروبا. ابحث بين محطتين، وشاهد القطارات والتبديلات، واحصل على روابط لصفحة التذاكر الخاصة بكل شركة سكك حديدية. يجمع التطبيق السعر ويقارنه مع Interrail. ويعرض أيضًا العبّارات والطرق ذات المناظر الجميلة.
+
+مجاني، بلا إعلانات، بلا حساب ومفتوح المصدر. تأتي الجداول الزمنية من مشروع Transitous التطوعي.
+
+جرّبه في المتصفح أو حمّل التطبيق للآيفون:
+https://www.claraverba.com/tagresa/
+
+تطبيق أندرويد قادم قريبًا. نرحب بالملاحظات والتصحيحات!
