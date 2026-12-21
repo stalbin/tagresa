@@ -61,6 +61,7 @@ SPRAK = {
 
 SKANNA = {"sv": "Skanna med mobilen så öppnas App Store eller Google Play", "en": "Scan with your phone to open the App Store or Google Play", "de": "Mit dem Handy scannen, um den App Store oder Google Play zu öffnen", "fr": "Scannez avec votre téléphone pour ouvrir l'App Store ou Google Play", "es": "Escanea con el móvil para abrir App Store o Google Play", "it": "Scansiona con il telefono per aprire l'App Store o Google Play", "pt": "Leia com o telemóvel para abrir a App Store ou o Google Play", "nl": "Scan met je telefoon om de App Store of Google Play te openen", "da": "Scan med mobilen for at åbne App Store eller Google Play", "no": "Skann med mobilen for å åpne App Store eller Google Play", "fi": "Skannaa puhelimella, niin App Store tai Google Play avautuu", "is": "Skannaðu með símanum til að opna App Store eða Google Play", "et": "Skanni telefoniga, et avada App Store või Google Play", "lv": "Noskenējiet ar tālruni, lai atvērtu App Store vai Google Play", "lt": "Nuskenuokite telefonu, kad atsidarytų App Store arba Google Play", "pl": "Zeskanuj telefonem, aby otworzyć App Store lub Google Play", "cs": "Naskenujte telefonem a otevře se App Store nebo Google Play", "sk": "Naskenujte telefónom a otvorí sa App Store alebo Google Play", "hu": "Szkenneld be a telefonoddal, és megnyílik az App Store vagy a Google Play", "ro": "Scanează cu telefonul pentru a deschide App Store sau Google Play", "bg": "Сканирайте с телефона, за да отворите App Store или Google Play", "el": "Σαρώστε με το κινητό για να ανοίξει το App Store ή το Google Play", "hr": "Skenirajte mobitelom i otvorit će se App Store ili Google Play", "sl": "Skenirajte s telefonom in odpre se App Store ali Google Play", "sr": "Скенирајте телефоном и отвориће се App Store или Google Play", "mk": "Скенирајте со телефонот за да се отвори App Store или Google Play", "sq": "Skanoje me telefon për të hapur App Store ose Google Play", "tr": "App Store veya Google Play'i açmak için telefonunuzla tarayın", "uk": "Скануйте телефоном, щоб відкрити App Store або Google Play", "ka": "დაასკანერეთ ტელეფონით App Store-ის ან Google Play-ის გასახსნელად", "hy": "Սկանավորեք հեռախոսով՝ App Store-ը կամ Google Play-ը բացելու համար", "ca": "Escaneja amb el mòbil per obrir l'App Store o Google Play", "ar": "امسح الرمز بهاتفك لفتح App Store أو Google Play"}
 SIDA = "https://www.claraverba.com/tagresa/?hamta"
+VANTAR = {"sv": "Android-appen väntar på godkännande hos Google Play. Använd webbläsaren så länge.", "en": "The Android app is awaiting approval on Google Play. Use the browser version for now.", "de": "Die Android-App wartet noch auf die Freigabe bei Google Play. Nutze so lange die Browserversion.", "fr": "L'application Android attend son approbation sur Google Play. Utilisez la version navigateur en attendant.", "es": "La app para Android está pendiente de aprobación en Google Play. Mientras tanto, usa la versión del navegador.", "it": "L'app Android è in attesa di approvazione su Google Play. Nel frattempo usa la versione per browser.", "pt": "A app para Android aguarda aprovação no Google Play. Entretanto, use a versão no navegador.", "nl": "De Android-app wacht nog op goedkeuring in Google Play. Gebruik zolang de browserversie.", "da": "Android-appen venter på godkendelse i Google Play. Brug browserversionen så længe.", "no": "Android-appen venter på godkjenning i Google Play. Bruk nettleserversjonen så lenge.", "fi": "Android-sovellus odottaa hyväksyntää Google Playssa. Käytä sillä välin selainversiota.", "is": "Android-appið bíður samþykkis á Google Play. Notaðu vafraútgáfuna á meðan.", "et": "Androidi rakendus ootab Google Plays heakskiitu. Seni kasuta brauseriversiooni.", "lv": "Android lietotne gaida apstiprinājumu Google Play. Pagaidām izmantojiet pārlūka versiju.", "lt": "Android programėlė laukia patvirtinimo Google Play. Kol kas naudokite naršyklės versiją.", "pl": "Aplikacja na Androida czeka na zatwierdzenie w Google Play. Do tego czasu korzystaj z wersji w przeglądarce.", "cs": "Aplikace pro Android čeká na schválení v Google Play. Zatím používejte verzi v prohlížeči.", "sk": "Aplikácia pre Android čaká na schválenie v Google Play. Zatiaľ používajte verziu v prehliadači.", "hu": "Az Android-alkalmazás jóváhagyásra vár a Google Playen. Addig használd a böngészős változatot.", "ro": "Aplicația pentru Android așteaptă aprobarea în Google Play. Până atunci, folosește versiunea din browser.", "bg": "Приложението за Android очаква одобрение в Google Play. Дотогава използвайте версията в браузъра.", "el": "Η εφαρμογή Android περιμένει έγκριση στο Google Play. Μέχρι τότε χρησιμοποιήστε την έκδοση για πρόγραμμα περιήγησης.", "hr": "Aplikacija za Android čeka odobrenje na Google Playu. Dotad koristite verziju u pregledniku.", "sl": "Aplikacija za Android čaka na odobritev v Google Play. Do takrat uporabljajte različico v brskalniku.", "sr": "Апликација за Android чека одобрење на Google Play. Дотле користите верзију у прегледачу.", "mk": "Апликацијата за Android чека одобрување на Google Play. Дотогаш користете ја верзијата во прелистувачот.", "sq": "Aplikacioni për Android pret miratimin në Google Play. Deri atëherë përdorni versionin në shfletues.", "tr": "Android uygulaması Google Play'de onay bekliyor. Şimdilik tarayıcı sürümünü kullanın.", "uk": "Застосунок для Android чекає на схвалення в Google Play. Поки що користуйтеся версією в браузері.", "ka": "Android-ის აპი Google Play-ში დამტკიცებას ელოდება. მანამდე გამოიყენეთ ბრაუზერის ვერსია.", "hy": "Android հավելվածը սպասում է Google Play-ի հաստատմանը։ Մինչ այդ օգտագործեք բրաուզերի տարբերակը։", "ca": "L'app per a Android està pendent d'aprovació a Google Play. Mentrestant, fes servir la versió del navegador.", "ar": "تطبيق أندرويد بانتظار الموافقة على Google Play. استخدم نسخة المتصفح في الوقت الحالي."}
 PLAY_PUBLIK = False   # sätt True när appen syns publikt på Google Play
 
 def las(p):
@@ -104,7 +105,7 @@ def main():
         T[k] = {"name": namn, "title": las(os.path.join(d, "title.txt")),
                 "short": las(os.path.join(d, "short_description.txt")),
                 "full": las(os.path.join(d, "full_description.txt")),
-                "web": webb, "scan": SKANNA[k], "privacy": integritet_rubrik(app_lang), "app": app_lang}
+                "web": webb, "scan": SKANNA[k], "wait": VANTAR[k], "privacy": integritet_rubrik(app_lang), "app": app_lang}
 
     sidan = MALL.replace("__TEXTER__", json.dumps(T, ensure_ascii=False, separators=(",", ":")))
     sidan = sidan.replace("__BILDER__", "".join(
@@ -146,6 +147,7 @@ h1{font-size:28px;line-height:1.2;margin:0}
 .btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text)}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme:dark){.btn.main{color:#0d1a14}}
+.wait{margin:-10px 0 22px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:15px}
 .qr{display:none;align-items:center;gap:14px;margin:-8px 0 24px;color:var(--muted);font-size:15px}
 .qr svg{width:111px;height:111px;border-radius:8px;flex:none}
 @media (hover:hover) and (pointer:fine) and (min-width:700px){.qr{display:flex}}
@@ -156,6 +158,7 @@ h1{font-size:28px;line-height:1.2;margin:0}
 .full li{margin:4px 0}
 a{color:var(--accent)}
 footer{color:var(--muted);font-size:14px;margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 18px}
+[hidden]{display:none!important}
 [dir=rtl] .top{justify-content:flex-start}
 </style>
 </head>
@@ -166,8 +169,9 @@ footer{color:var(--muted);font-size:14px;margin-top:22px;display:flex;flex-wrap:
 <div class="btns">
  <a class="btn main" id="web" href="app/">Use in your browser</a>
  <a class="btn" href="__APP_STORE__" rel="noopener">App Store</a>
- <a class="btn" href="__GOOGLE_PLAY__" rel="noopener">Google Play</a>
+ <a class="btn" id="gplay" href="__GOOGLE_PLAY__" rel="noopener">Google Play</a>
 </div>
+<p class="wait" id="wait" hidden></p>
 <div class="qr">__QR__<span id="scan">Scan with your phone to get the app</span></div>
 <div class="shots">__BILDER__</div>
 <div class="full" id="full"></div>
@@ -198,6 +202,7 @@ function show(k){
   document.getElementById("short").textContent=v.short;
   document.getElementById("web").textContent=v.web;
   document.getElementById("scan").textContent=v.scan;
+  if(!__PLAY_PUBLIK__){ document.getElementById("gplay").hidden=true; const w=document.getElementById("wait"); w.textContent=v.wait; w.hidden=false; }
   document.getElementById("privacy").textContent=v.privacy;
   const full=document.getElementById("full"); full.textContent="";
   let ul=null;
