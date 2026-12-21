@@ -626,7 +626,7 @@ const disp = s => !s ? "" : LANG==="sv" ? s.name : (s.ln && s.ln[LANG]!=null ? s
 // Inga förvalda stationer: fälten är tomma när appen öppnas (ändrat 14 dec 2026; förut Bergen → Madrid).
 // Inne i Android- eller iOS-appen (sidan läses från appens egna filer): ingen prototyptext och inget exempel med påhittade priser,
 // eftersom butikerna inte godtar demoversioner. Webbprototypen visar dem som förut.
-const IN_APP = location.protocol==="file:" || location.hostname==="appassets.androidplatform.net";
+const IN_APP = location.protocol==="file:" || location.hostname==="appassets.androidplatform.net" || /(^|\.)claraverba\.com$/.test(location.hostname);
 // iOS-appen läser sidan som fil och har en dricksknapp via App Store (Apple tillåter inte länkar till egna donationer);
 // Android-appen och webben visar i stället länken till GitHub Sponsors.
 const IS_IOS = location.protocol==="file:" && !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tip);
