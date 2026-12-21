@@ -59,8 +59,9 @@ SPRAK = {
  "ar": ("ar", "ar", "العربية", "استخدمه في المتصفح"),
 }
 
-SKANNA = {"sv": "Skanna med mobilen för att hämta appen", "en": "Scan with your phone to get the app", "de": "Mit dem Handy scannen, um die App zu laden", "fr": "Scannez avec votre téléphone pour obtenir l'application", "es": "Escanea con el móvil para obtener la app", "it": "Scansiona con il telefono per scaricare l'app", "pt": "Leia com o telemóvel para obter a app", "nl": "Scan met je telefoon om de app te downloaden", "da": "Scan med mobilen for at hente appen", "no": "Skann med mobilen for å laste ned appen", "fi": "Skannaa puhelimella ja lataa sovellus", "is": "Skannaðu með símanum til að sækja appið", "et": "Skanni telefoniga, et rakendus alla laadida", "lv": "Noskenējiet ar tālruni, lai iegūtu lietotni", "lt": "Nuskenuokite telefonu ir atsisiųskite programėlę", "pl": "Zeskanuj telefonem, aby pobrać aplikację", "cs": "Naskenujte telefonem a stáhněte si aplikaci", "sk": "Naskenujte telefónom a stiahnite si aplikáciu", "hu": "Szkenneld be a telefonoddal az alkalmazás letöltéséhez", "ro": "Scanează cu telefonul pentru a descărca aplicația", "bg": "Сканирайте с телефона, за да изтеглите приложението", "el": "Σαρώστε με το κινητό για να κατεβάσετε την εφαρμογή", "hr": "Skenirajte mobitelom za preuzimanje aplikacije", "sl": "Skenirajte s telefonom in prenesite aplikacijo", "sr": "Скенирајте телефоном да преузмете апликацију", "mk": "Скенирајте со телефонот за да ја преземете апликацијата", "sq": "Skanoje me telefon për të marrë aplikacionin", "tr": "Uygulamayı indirmek için telefonunuzla tarayın", "uk": "Скануйте телефоном, щоб завантажити застосунок", "ka": "დაასკანერეთ ტელეფონით აპის ჩამოსატვირთად", "hy": "Սկանավորեք հեռախոսով՝ հավելվածը ներբեռնելու համար", "ca": "Escaneja amb el mòbil per obtenir l'app", "ar": "امسح الرمز بهاتفك للحصول على التطبيق"}
-SIDA = "https://www.claraverba.com/tagresa/"
+SKANNA = {"sv": "Skanna med mobilen så öppnas App Store eller Google Play", "en": "Scan with your phone to open the App Store or Google Play", "de": "Mit dem Handy scannen, um den App Store oder Google Play zu öffnen", "fr": "Scannez avec votre téléphone pour ouvrir l'App Store ou Google Play", "es": "Escanea con el móvil para abrir App Store o Google Play", "it": "Scansiona con il telefono per aprire l'App Store o Google Play", "pt": "Leia com o telemóvel para abrir a App Store ou o Google Play", "nl": "Scan met je telefoon om de App Store of Google Play te openen", "da": "Scan med mobilen for at åbne App Store eller Google Play", "no": "Skann med mobilen for å åpne App Store eller Google Play", "fi": "Skannaa puhelimella, niin App Store tai Google Play avautuu", "is": "Skannaðu með símanum til að opna App Store eða Google Play", "et": "Skanni telefoniga, et avada App Store või Google Play", "lv": "Noskenējiet ar tālruni, lai atvērtu App Store vai Google Play", "lt": "Nuskenuokite telefonu, kad atsidarytų App Store arba Google Play", "pl": "Zeskanuj telefonem, aby otworzyć App Store lub Google Play", "cs": "Naskenujte telefonem a otevře se App Store nebo Google Play", "sk": "Naskenujte telefónom a otvorí sa App Store alebo Google Play", "hu": "Szkenneld be a telefonoddal, és megnyílik az App Store vagy a Google Play", "ro": "Scanează cu telefonul pentru a deschide App Store sau Google Play", "bg": "Сканирайте с телефона, за да отворите App Store или Google Play", "el": "Σαρώστε με το κινητό για να ανοίξει το App Store ή το Google Play", "hr": "Skenirajte mobitelom i otvorit će se App Store ili Google Play", "sl": "Skenirajte s telefonom in odpre se App Store ali Google Play", "sr": "Скенирајте телефоном и отвориће се App Store или Google Play", "mk": "Скенирајте со телефонот за да се отвори App Store или Google Play", "sq": "Skanoje me telefon për të hapur App Store ose Google Play", "tr": "App Store veya Google Play'i açmak için telefonunuzla tarayın", "uk": "Скануйте телефоном, щоб відкрити App Store або Google Play", "ka": "დაასკანერეთ ტელეფონით App Store-ის ან Google Play-ის გასახსნელად", "hy": "Սկանավորեք հեռախոսով՝ App Store-ը կամ Google Play-ը բացելու համար", "ca": "Escaneja amb el mòbil per obrir l'App Store o Google Play", "ar": "امسح الرمز بهاتفك لفتح App Store أو Google Play"}
+SIDA = "https://www.claraverba.com/tagresa/?hamta"
+PLAY_PUBLIK = False   # sätt True när appen syns publikt på Google Play
 
 def las(p):
     with open(p, encoding="utf-8") as f:
@@ -108,7 +109,7 @@ def main():
     sidan = MALL.replace("__TEXTER__", json.dumps(T, ensure_ascii=False, separators=(",", ":")))
     sidan = sidan.replace("__BILDER__", "".join(
         f'<img src="bilder/{f}" width="{w}" height="{h}" alt="" loading="lazy">' for f, w, h in bilder))
-    sidan = sidan.replace("__QR__", qr.svg(SIDA, 3))
+    sidan = sidan.replace("__QR__", qr.svg(SIDA, 3)).replace("__PLAY_PUBLIK__", "true" if PLAY_PUBLIK else "false")
     for a, b in (("__APP_STORE__", APP_STORE), ("__GOOGLE_PLAY__", GOOGLE_PLAY), ("__INTEGRITET__", INTEGRITET)):
         sidan = sidan.replace(a, b)
     with open(os.path.join(UT, "index.html"), "w", encoding="utf-8") as f:
@@ -173,6 +174,12 @@ footer{color:var(--muted);font-size:14px;margin-top:22px;display:flex;flex-wrap:
 <footer><a id="privacy" href="__INTEGRITET__">Privacy</a><a href="https://github.com/stalbin/tagresa">GitHub</a><span>Clara Verba</span></footer>
 </main>
 <script>
+// QR-koden går hit med ?hamta: iPhone/iPad till App Store, Android till Google Play (när appen är publik där)
+if(new URLSearchParams(location.search).has("hamta")){
+  const ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)) location.replace("__APP_STORE__");
+  else if(__PLAY_PUBLIK__&&/Android/.test(ua)) location.replace("__GOOGLE_PLAY__");
+}
 const T=__TEXTER__;
 const sel=document.getElementById("lang");
 for(const [k,v] of Object.entries(T)){const o=document.createElement("option");o.value=k;o.textContent=v.name;sel.appendChild(o);}
