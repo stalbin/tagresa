@@ -1,0 +1,193 @@
+Nyheter i version 1.2 för App Store Connect (innehåller också allt från 1.1). Rubrik = språknamnet i menyn uppe till höger.
+
+=== Arabic ===
+الجديد في الإصدار 1.2:
+• مقدمة قصيرة بالصور. كل التعليمات تحت ⓘ.
+• عبّارات أكثر بكثير، منها في البحر المتوسط وبريطانيا وأيرلندا.
+• حافلات بين المحطة والميناء مع كل رحلات اليوم.
+• نصائح العبّارات عندما تمر الرحلة عبر نفق بحر المانش.
+• قلب ♡ في الأعلى يقود إلى إكرامية اختيارية ودعم Transitous.
+
+=== Catalan ===
+Novetats de la versió 1.2:
+• Una breu introducció amb imatges. Totes les instruccions són a ⓘ.
+• Molts més ferris, entre d'altres a la Mediterrània, la Gran Bretanya i Irlanda.
+• Autobusos entre estació i port, amb totes les sortides del dia.
+• Consells de ferri quan el viatge passa pel túnel del canal de la Mànega.
+• Un cor ♡ a dalt porta a una propina voluntària i al suport a Transitous.
+
+=== Croatian ===
+Novo u verziji 1.2:
+• Kratak uvod sa slikama. Sve upute su pod ⓘ.
+• Mnogo više trajekata, među ostalim na Sredozemlju, u Britaniji i Irskoj.
+• Autobusi između kolodvora i luke sa svim polascima dana.
+• Savjeti o trajektima kad putovanje ide kroz tunel ispod La Manchea.
+• Srce ♡ na vrhu vodi do dobrovoljne napojnice i podrške za Transitous.
+
+=== Czech ===
+Novinky ve verzi 1.2:
+• Krátký úvod s obrázky. Všechny návody najdete pod ⓘ.
+• Mnohem více trajektů, mimo jiné ve Středomoří, Británii a Irsku.
+• Autobusy mezi nádražím a přístavem se všemi odjezdy dne.
+• Tipy na trajekty, když cesta vede tunelem pod Lamanšským průlivem.
+• Srdce ♡ nahoře vede k dobrovolnému spropitnému a k podpoře Transitous.
+
+=== Danish ===
+Nyt i version 1.2:
+• En kort introduktion med billeder. Al vejledning findes under ⓘ.
+• Mange flere færger, bl.a. i Middelhavet, Storbritannien og Irland.
+• Busser mellem station og havn med alle dagens afgange.
+• Færgetips, når rejsen går gennem tunnelen under Den Engelske Kanal.
+• Et hjerte ♡ øverst fører til frivillige drikkepenge og støtte til Transitous.
+
+=== Dutch ===
+Nieuw in versie 1.2:
+• Een korte introductie met afbeeldingen. Alle uitleg staat onder ⓘ.
+• Veel meer veerboten, onder meer in de Middellandse Zee, Groot-Brittannië en Ierland.
+• Bussen tussen station en haven, met alle vertrekken van de dag.
+• Veerboottips als de reis door de Kanaaltunnel gaat.
+• Een hartje ♡ bovenaan leidt naar een vrijwillige fooi en steun voor Transitous.
+
+=== English (U.K.) ===
+New in version 1.2:
+• A short introduction with pictures. All instructions are under ⓘ.
+• Many more ferries, including the Mediterranean, Britain and Ireland.
+• Buses between station and port, with all departures of the day.
+• Ferry tips when the journey uses the Channel Tunnel.
+• A heart ♡ at the top leads to a voluntary tip and to supporting Transitous.
+
+=== English (U.S.) ===
+New in version 1.2:
+• A short introduction with pictures. All instructions are under ⓘ.
+• Many more ferries, including the Mediterranean, Britain and Ireland.
+• Buses between station and port, with all departures of the day.
+• Ferry tips when the journey uses the Channel Tunnel.
+• A heart ♡ at the top leads to a voluntary tip and to supporting Transitous.
+
+=== Finnish ===
+Uutta versiossa 1.2:
+• Lyhyt esittely kuvineen. Kaikki ohjeet löytyvät kohdasta ⓘ.
+• Paljon lisää lauttoja, muun muassa Välimerellä, Britanniassa ja Irlannissa.
+• Bussit aseman ja sataman välillä, päivän kaikki lähdöt.
+• Lauttavinkkejä, kun matka kulkee Englannin kanaalin tunnelin kautta.
+• Ylhäällä oleva sydän ♡ vie vapaaehtoiseen tippiin ja Transitousin tukemiseen.
+
+=== French ===
+Nouveautés de la version 1.2 :
+• Une courte introduction illustrée. Toutes les instructions sont sous ⓘ.
+• Beaucoup plus de ferries, notamment en Méditerranée, en Grande-Bretagne et en Irlande.
+• Bus entre gare et port, avec tous les départs de la journée.
+• Conseils ferry quand le trajet passe par le tunnel sous la Manche.
+• Un cœur ♡ en haut mène à un pourboire facultatif et au soutien de Transitous.
+
+=== German ===
+Neu in Version 1.2:
+• Eine kurze Einführung mit Bildern. Alle Anleitungen findest du unter ⓘ.
+• Viel mehr Fähren, unter anderem im Mittelmeer, in Großbritannien und Irland.
+• Busse zwischen Bahnhof und Hafen, mit allen Abfahrten des Tages.
+• Fährtipps, wenn die Reise durch den Ärmelkanaltunnel führt.
+• Ein Herz ♡ oben führt zu einem freiwilligen Trinkgeld und zur Unterstützung von Transitous.
+
+=== Greek ===
+Νέα στην έκδοση 1.2:
+• Μια σύντομη εισαγωγή με εικόνες. Όλες οι οδηγίες είναι κάτω από το ⓘ.
+• Πολύ περισσότερα πλοία, μεταξύ άλλων στη Μεσόγειο, τη Βρετανία και την Ιρλανδία.
+• Λεωφορεία μεταξύ σταθμού και λιμανιού, με όλα τα δρομολόγια της ημέρας.
+• Συμβουλές για πλοία όταν το ταξίδι περνά από τη σήραγγα της Μάγχης.
+• Μια καρδιά ♡ επάνω οδηγεί σε προαιρετικό φιλοδώρημα και στήριξη του Transitous.
+
+=== Hungarian ===
+Újdonságok az 1.2-es verzióban:
+• Rövid, képes bemutató. Minden útmutató az ⓘ alatt található.
+• Sokkal több komp, többek között a Földközi-tengeren, Nagy-Britanniában és Írországban.
+• Buszok az állomás és a kikötő között, a nap összes indulásával.
+• Komptippek, ha az út a La Manche-csatorna alatti alagúton vezet át.
+• A felső szív ♡ önkéntes borravalóhoz és a Transitous támogatásához vezet.
+
+=== Italian ===
+Novità della versione 1.2:
+• Una breve introduzione con immagini. Tutte le istruzioni sono sotto ⓘ.
+• Molti più traghetti, tra cui Mediterraneo, Gran Bretagna e Irlanda.
+• Autobus tra stazione e porto, con tutte le partenze del giorno.
+• Suggerimenti sui traghetti quando il viaggio passa per il tunnel della Manica.
+• Un cuore ♡ in alto porta a una mancia facoltativa e al sostegno di Transitous.
+
+=== Norwegian ===
+Nytt i versjon 1.2:
+• En kort introduksjon med bilder. All veiledning finnes under ⓘ.
+• Mange flere ferjer, blant annet i Middelhavet, Storbritannia og Irland.
+• Busser mellom stasjon og havn, med alle dagens avganger.
+• Ferjetips når reisen går gjennom tunnelen under Den engelske kanal.
+• Et hjerte ♡ øverst fører til frivillig tips og støtte til Transitous.
+
+=== Polish ===
+Nowości w wersji 1.2:
+• Krótkie wprowadzenie z obrazkami. Wszystkie instrukcje są pod ⓘ.
+• Znacznie więcej promów, m.in. na Morzu Śródziemnym, w Wielkiej Brytanii i Irlandii.
+• Autobusy między dworcem a portem, ze wszystkimi odjazdami w ciągu dnia.
+• Wskazówki promowe, gdy podróż prowadzi tunelem pod kanałem La Manche.
+• Serce ♡ u góry prowadzi do dobrowolnego napiwku i wsparcia Transitous.
+
+=== Portuguese (Portugal) ===
+Novidades da versão 1.2:
+• Uma breve introdução com imagens. Todas as instruções estão em ⓘ.
+• Muitos mais ferries, incluindo o Mediterrâneo, a Grã-Bretanha e a Irlanda.
+• Autocarros entre estação e porto, com todas as partidas do dia.
+• Sugestões de ferry quando a viagem passa pelo túnel do Canal da Mancha.
+• Um coração ♡ no topo leva a uma gorjeta voluntária e ao apoio ao Transitous.
+
+=== Romanian ===
+Noutăți în versiunea 1.2:
+• O scurtă introducere cu imagini. Toate instrucțiunile sunt sub ⓘ.
+• Mult mai multe feriboturi, printre altele în Mediterana, Marea Britanie și Irlanda.
+• Autobuze între gară și port, cu toate plecările zilei.
+• Sfaturi despre feriboturi când călătoria trece prin tunelul de sub Canalul Mânecii.
+• O inimă ♡ sus duce la un bacșiș voluntar și la sprijinirea Transitous.
+
+=== Slovak ===
+Novinky vo verzii 1.2:
+• Krátky úvod s obrázkami. Všetky návody nájdete pod ⓘ.
+• Oveľa viac trajektov, okrem iného v Stredomorí, Británii a Írsku.
+• Autobusy medzi stanicou a prístavom so všetkými odchodmi dňa.
+• Tipy na trajekty, keď cesta vedie tunelom pod Lamanšským prielivom.
+• Srdce ♡ hore vedie k dobrovoľnému prepitnému a k podpore Transitous.
+
+=== Slovenian ===
+Novosti v različici 1.2:
+• Kratek uvod s slikami. Vsa navodila so pod ⓘ.
+• Veliko več trajektov, med drugim v Sredozemlju, Britaniji in na Irskem.
+• Avtobusi med postajo in pristaniščem z vsemi odhodi dneva.
+• Nasveti za trajekte, ko pot vodi skozi predor pod Rokavskim prelivom.
+• Srce ♡ na vrhu vodi do prostovoljne napitnine in podpore za Transitous.
+
+=== Spanish (Spain) ===
+Novedades de la versión 1.2:
+• Una breve introducción con imágenes. Todas las instrucciones están en ⓘ.
+• Muchos más ferris, entre otros en el Mediterráneo, Gran Bretaña e Irlanda.
+• Autobuses entre estación y puerto, con todas las salidas del día.
+• Consejos de ferri cuando el viaje pasa por el túnel del Canal de la Mancha.
+• Un corazón ♡ arriba lleva a una propina voluntaria y a apoyar a Transitous.
+
+=== Swedish ===
+Nytt i version 1.2:
+• En kort introduktion med bilder. Alla instruktioner finns under ⓘ.
+• Många fler färjor, bland annat i Medelhavet, Storbritannien och Irland.
+• Bussar mellan station och hamn, med dagens alla avgångar.
+• Tips om färjor när resan går genom tunneln under Engelska kanalen.
+• Ett hjärta ♡ överst leder till en frivillig dricks och till stöd för Transitous.
+
+=== Turkish ===
+Sürüm 1.2'deki yenilikler:
+• Resimli kısa bir tanıtım. Tüm talimatlar ⓘ altında.
+• Akdeniz, Britanya ve İrlanda dahil çok daha fazla feribot.
+• İstasyon ile liman arasında, günün tüm kalkışlarıyla otobüsler.
+• Yolculuk Manş Tüneli'nden geçtiğinde feribot önerileri.
+• Üstteki kalp ♡ isteğe bağlı bahşişe ve Transitous'u desteklemeye götürür.
+
+=== Ukrainian ===
+Нове у версії 1.2:
+• Короткий вступ із малюнками. Усі інструкції під ⓘ.
+• Набагато більше поромів, зокрема в Середземномор'ї, Британії та Ірландії.
+• Автобуси між вокзалом і портом з усіма відправленнями дня.
+• Поради щодо поромів, коли подорож проходить тунелем під Ла-Маншем.
+• Сердечко ♡ угорі веде до добровільних чайових і підтримки Transitous.
