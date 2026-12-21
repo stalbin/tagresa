@@ -92,6 +92,12 @@ def main():
     ikon = Image.open(os.path.join(PLAY, "grafik", "ikon-512.png")).convert("RGBA")
     ikon.resize((192, 192), Image.LANCZOS).save(os.path.join(UT, "bilder", "ikon-192.png"), optimize=True)
     ikon.resize((32, 32), Image.LANCZOS).save(os.path.join(UT, "bilder", "ikon-32.png"), optimize=True)
+    # Delningsbild för Facebook m.fl. (1200x630) av Play-funktionsgrafiken
+    fg = Image.open(os.path.join(PLAY, "grafik", "funktionsgrafik-1024x500.png")).convert("RGB")
+    fg = fg.resize((1200, round(fg.height * 1200 / fg.width)), Image.LANCZOS)
+    og = Image.new("RGB", (1200, 630), fg.getpixel((5, 5)))
+    og.paste(fg, (0, (630 - fg.height) // 2))
+    og.save(os.path.join(UT, "bilder", "dela-1200x630.png"), optimize=True)
     bilder = []
     for f in ("1-sok", "2-resultat", "3-resplan", "4-interrail"):
         # skärmbilder 420x860 tagna i appen (butik/webb-bilder)
@@ -131,7 +137,13 @@ MALL = r"""<!DOCTYPE html>
 <link rel="apple-touch-icon" href="bilder/ikon-192.png">
 <meta property="og:title" content="Locomotion – European trains">
 <meta property="og:description" content="Find trains across Europe and the right tickets. Compare with Interrail.">
-<meta property="og:image" content="https://www.claraverba.com/tagresa/bilder/ikon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.claraverba.com/tagresa/">
+<meta property="og:image" content="https://www.claraverba.com/tagresa/bilder/dela-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Locomotion – European trains">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#f6f7f5;--card:#fff;--text:#1c2420;--muted:#5d6b64;--accent:#1f6b4f;--line:#dde3df}
 @media (prefers-color-scheme:dark){:root{--bg:#121614;--card:#1b211e;--text:#e8ede9;--muted:#9fb0a7;--accent:#5fc49a;--line:#2c3430}}
