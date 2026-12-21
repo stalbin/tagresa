@@ -1,0 +1,102 @@
+<ar>
+جديد: قلب ♡ في الأعلى يقود إلى طرق دعم التطبيق ودعم Transitous.
+</ar>
+<bg>
+Ново: сърце ♡ горе води до начини да подкрепите приложението и Transitous.
+</bg>
+<ca>
+Novetat: un cor ♡ a dalt porta a maneres de donar suport a l'aplicació i a Transitous.
+</ca>
+<cs-CZ>
+Novinka: srdce ♡ nahoře vede k možnostem, jak podpořit aplikaci a Transitous.
+</cs-CZ>
+<da-DK>
+Nyt: et hjerte ♡ øverst fører til måder at støtte appen og Transitous på.
+</da-DK>
+<de-DE>
+Neu: Ein Herz ♡ oben führt zu Möglichkeiten, die App und Transitous zu unterstützen.
+</de-DE>
+<el-GR>
+Νέο: μια καρδιά ♡ επάνω οδηγεί σε τρόπους στήριξης της εφαρμογής και του Transitous.
+</el-GR>
+<en-GB>
+New: a heart ♡ at the top leads to ways of supporting the app and Transitous.
+</en-GB>
+<en-US>
+New: a heart ♡ at the top leads to ways of supporting the app and Transitous.
+</en-US>
+<es-ES>
+Novedad: un corazón ♡ arriba lleva a formas de apoyar la app y Transitous.
+</es-ES>
+<et>
+Uus: ülal olev süda ♡ viib võimalusteni toetada rakendust ja Transitousi.
+</et>
+<fi-FI>
+Uutta: ylhäällä oleva sydän ♡ vie tapoihin tukea sovellusta ja Transitousia.
+</fi-FI>
+<fr-FR>
+Nouveau : un cœur ♡ en haut mène aux moyens de soutenir l'application et Transitous.
+</fr-FR>
+<hr>
+Novo: srce ♡ na vrhu vodi do načina podrške aplikaciji i Transitousu.
+</hr>
+<hu-HU>
+Új: a felső szív ♡ az alkalmazás és a Transitous támogatási lehetőségeihez vezet.
+</hu-HU>
+<hy-AM>
+Նոր՝ վերևի սիրտը ♡ տանում է հավելվածին և Transitous-ին աջակցելու եղանակներին։
+</hy-AM>
+<is-IS>
+Nýtt: hjarta ♡ efst leiðir að leiðum til að styðja appið og Transitous.
+</is-IS>
+<it-IT>
+Novità: un cuore ♡ in alto porta ai modi per sostenere l'app e Transitous.
+</it-IT>
+<ka-GE>
+ახალი: ზემოთ გული ♡ მიგიყვანთ აპისა და Transitous-ის მხარდაჭერის გზებთან.
+</ka-GE>
+<lt>
+Nauja: viršuje esanti širdelė ♡ veda į būdus paremti programėlę ir Transitous.
+</lt>
+<lv>
+Jaunums: sirds ♡ augšā ved pie veidiem, kā atbalstīt lietotni un Transitous.
+</lv>
+<mk-MK>
+Ново: срце ♡ горе води до начини за поддршка на апликацијата и Transitous.
+</mk-MK>
+<nl-NL>
+Nieuw: een hartje ♡ bovenaan leidt naar manieren om de app en Transitous te steunen.
+</nl-NL>
+<no-NO>
+Nytt: et hjerte ♡ øverst fører til måter å støtte appen og Transitous på.
+</no-NO>
+<pl-PL>
+Nowość: serce ♡ u góry prowadzi do sposobów wsparcia aplikacji i Transitous.
+</pl-PL>
+<pt-PT>
+Novo: um coração ♡ no topo leva a formas de apoiar a app e o Transitous.
+</pt-PT>
+<ro>
+Nou: o inimă ♡ sus duce la modalități de a sprijini aplicația și Transitous.
+</ro>
+<sk>
+Novinka: srdce ♡ hore vedie k možnostiam, ako podporiť aplikáciu a Transitous.
+</sk>
+<sl>
+Novo: srce ♡ na vrhu vodi do načinov podpore aplikaciji in Transitousu.
+</sl>
+<sq>
+E re: një zemër ♡ lart të çon te mënyrat për të mbështetur aplikacionin dhe Transitous.
+</sq>
+<sr>
+Ново: срце ♡ на врху води до начина да подржите апликацију и Transitous.
+</sr>
+<sv-SE>
+Nytt: ett hjärta ♡ överst leder till sätt att stödja appen och Transitous.
+</sv-SE>
+<tr-TR>
+Yeni: üstteki kalp ♡ uygulamayı ve Transitous'u desteklemenin yollarına götürür.
+</tr-TR>
+<uk>
+Нове: сердечко ♡ угорі веде до способів підтримати застосунок і Transitous.
+</uk>
