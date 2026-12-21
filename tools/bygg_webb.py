@@ -86,11 +86,9 @@ def main():
     ikon.resize((32, 32), Image.LANCZOS).save(os.path.join(UT, "bilder", "ikon-32.png"), optimize=True)
     bilder = []
     for f in ("1-sok", "2-resultat", "3-resplan", "4-interrail"):
-        im = Image.open(os.path.join(ROT, "butik", "appstore", "skarmbilder", "1206x2622", f + ".png")).convert("RGB")
-        im = im.crop((0, 0, im.width, int(im.height * 0.94)))
-        w = 420
-        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        im.save(os.path.join(UT, "bilder", f + ".jpg"), quality=78, optimize=True, progressive=True)
+        # skärmbilder 420x860 tagna i appen (butik/webb-bilder)
+        im = Image.open(os.path.join(ROT, "butik", "webb-bilder", f + ".jpg")).convert("RGB")
+        im.save(os.path.join(UT, "bilder", f + ".jpg"), quality=85, optimize=True, progressive=True)
         bilder.append((f + ".jpg", im.width, im.height))
 
     # Texter per språk
@@ -142,7 +140,7 @@ h1{font-size:28px;line-height:1.2;margin:0}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme:dark){.btn.main{color:#0d1a14}}
 .shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.shots img{height:440px;width:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
+.shots img{height:500px;width:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
 .full{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-top:22px}
 .full ul{padding-left:1.2em}
 .full li{margin:4px 0}
