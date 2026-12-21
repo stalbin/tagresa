@@ -10,6 +10,8 @@ Resultat:
 Mappen integritet/ på servern rörs inte.
 """
 import json, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qr
 from PIL import Image
 
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,6 +59,9 @@ SPRAK = {
  "ar": ("ar", "ar", "العربية", "استخدمه في المتصفح"),
 }
 
+SKANNA = {"sv": "Skanna med mobilen för att hämta appen", "en": "Scan with your phone to get the app", "de": "Mit dem Handy scannen, um die App zu laden", "fr": "Scannez avec votre téléphone pour obtenir l'application", "es": "Escanea con el móvil para obtener la app", "it": "Scansiona con il telefono per scaricare l'app", "pt": "Leia com o telemóvel para obter a app", "nl": "Scan met je telefoon om de app te downloaden", "da": "Scan med mobilen for at hente appen", "no": "Skann med mobilen for å laste ned appen", "fi": "Skannaa puhelimella ja lataa sovellus", "is": "Skannaðu með símanum til að sækja appið", "et": "Skanni telefoniga, et rakendus alla laadida", "lv": "Noskenējiet ar tālruni, lai iegūtu lietotni", "lt": "Nuskenuokite telefonu ir atsisiųskite programėlę", "pl": "Zeskanuj telefonem, aby pobrać aplikację", "cs": "Naskenujte telefonem a stáhněte si aplikaci", "sk": "Naskenujte telefónom a stiahnite si aplikáciu", "hu": "Szkenneld be a telefonoddal az alkalmazás letöltéséhez", "ro": "Scanează cu telefonul pentru a descărca aplicația", "bg": "Сканирайте с телефона, за да изтеглите приложението", "el": "Σαρώστε με το κινητό για να κατεβάσετε την εφαρμογή", "hr": "Skenirajte mobitelom za preuzimanje aplikacije", "sl": "Skenirajte s telefonom in prenesite aplikacijo", "sr": "Скенирајте телефоном да преузмете апликацију", "mk": "Скенирајте со телефонот за да ја преземете апликацијата", "sq": "Skanoje me telefon për të marrë aplikacionin", "tr": "Uygulamayı indirmek için telefonunuzla tarayın", "uk": "Скануйте телефоном, щоб завантажити застосунок", "ka": "დაასკანერეთ ტელეფონით აპის ჩამოსატვირთად", "hy": "Սկանավորեք հեռախոսով՝ հավելվածը ներբեռնելու համար", "ca": "Escaneja amb el mòbil per obtenir l'app", "ar": "امسح الرمز بهاتفك للحصول على التطبيق"}
+SIDA = "https://www.claraverba.com/tagresa/"
+
 def las(p):
     with open(p, encoding="utf-8") as f:
         return f.read().strip()
@@ -98,11 +103,12 @@ def main():
         T[k] = {"name": namn, "title": las(os.path.join(d, "title.txt")),
                 "short": las(os.path.join(d, "short_description.txt")),
                 "full": las(os.path.join(d, "full_description.txt")),
-                "web": webb, "privacy": integritet_rubrik(app_lang), "app": app_lang}
+                "web": webb, "scan": SKANNA[k], "privacy": integritet_rubrik(app_lang), "app": app_lang}
 
     sidan = MALL.replace("__TEXTER__", json.dumps(T, ensure_ascii=False, separators=(",", ":")))
     sidan = sidan.replace("__BILDER__", "".join(
         f'<img src="bilder/{f}" width="{w}" height="{h}" alt="" loading="lazy">' for f, w, h in bilder))
+    sidan = sidan.replace("__QR__", qr.svg(SIDA, 3))
     for a, b in (("__APP_STORE__", APP_STORE), ("__GOOGLE_PLAY__", GOOGLE_PLAY), ("__INTEGRITET__", INTEGRITET)):
         sidan = sidan.replace(a, b)
     with open(os.path.join(UT, "index.html"), "w", encoding="utf-8") as f:
@@ -139,6 +145,9 @@ h1{font-size:28px;line-height:1.2;margin:0}
 .btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text)}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme:dark){.btn.main{color:#0d1a14}}
+.qr{display:none;align-items:center;gap:14px;margin:-8px 0 24px;color:var(--muted);font-size:15px}
+.qr svg{width:111px;height:111px;border-radius:8px;flex:none}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){.qr{display:flex}}
 .shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
 .shots img{height:500px;width:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
 .full{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-top:22px}
@@ -158,6 +167,7 @@ footer{color:var(--muted);font-size:14px;margin-top:22px;display:flex;flex-wrap:
  <a class="btn" href="__APP_STORE__" rel="noopener">App Store</a>
  <a class="btn" href="__GOOGLE_PLAY__" rel="noopener">Google Play</a>
 </div>
+<div class="qr">__QR__<span id="scan">Scan with your phone to get the app</span></div>
 <div class="shots">__BILDER__</div>
 <div class="full" id="full"></div>
 <footer><a id="privacy" href="__INTEGRITET__">Privacy</a><a href="https://github.com/stalbin/tagresa">GitHub</a><span>Clara Verba</span></footer>
@@ -180,6 +190,7 @@ function show(k){
   document.getElementById("title").textContent=v.title;
   document.getElementById("short").textContent=v.short;
   document.getElementById("web").textContent=v.web;
+  document.getElementById("scan").textContent=v.scan;
   document.getElementById("privacy").textContent=v.privacy;
   const full=document.getElementById("full"); full.textContent="";
   let ul=null;
