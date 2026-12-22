@@ -1,0 +1,102 @@
+<ar>
+تحسين: يتم جلب أسعار الصرف بشكل أكثر موثوقية، لذا يمكن جمع الأسعار بعملات مختلفة.
+</ar>
+<bg>
+Подобрено: валутните курсове се изтеглят по-надеждно, така че цени в различни валути могат да се събират.
+</bg>
+<ca>
+Millora: els tipus de canvi es baixen de manera més fiable, així que es poden sumar preus en monedes diferents.
+</ca>
+<cs-CZ>
+Vylepšení: směnné kurzy se stahují spolehlivěji, takže lze sečíst ceny v různých měnách.
+</cs-CZ>
+<da-DK>
+Forbedret: valutakurserne hentes mere pålideligt, så priser i forskellige valutaer kan lægges sammen.
+</da-DK>
+<de-DE>
+Verbessert: Wechselkurse werden zuverlässiger geladen, sodass Preise in verschiedenen Währungen addiert werden können.
+</de-DE>
+<el-GR>
+Βελτίωση: οι συναλλαγματικές ισοτιμίες λαμβάνονται πιο αξιόπιστα, ώστε να αθροίζονται τιμές σε διαφορετικά νομίσματα.
+</el-GR>
+<en-GB>
+Improved: exchange rates are fetched more reliably, so prices in different currencies can be added up.
+</en-GB>
+<en-US>
+Improved: exchange rates are fetched more reliably, so prices in different currencies can be added up.
+</en-US>
+<es-ES>
+Mejora: los tipos de cambio se descargan de forma más fiable, para poder sumar precios en distintas monedas.
+</es-ES>
+<et>
+Parandatud: vahetuskursid laaditakse usaldusväärsemalt, nii et eri valuutades hindu saab kokku liita.
+</et>
+<fi-FI>
+Parannettu: valuuttakurssit haetaan luotettavammin, joten eri valuuttojen hinnat voidaan laskea yhteen.
+</fi-FI>
+<fr-FR>
+Amélioré : les taux de change sont récupérés de façon plus fiable, pour additionner des prix dans différentes devises.
+</fr-FR>
+<hr>
+Poboljšano: tečajevi se preuzimaju pouzdanije, pa se cijene u različitim valutama mogu zbrojiti.
+</hr>
+<hu-HU>
+Javítás: az árfolyamok letöltése megbízhatóbb, így a különböző pénznemű árak összeadhatók.
+</hu-HU>
+<hy-AM>
+Բարելավված է՝ փոխարժեքները բեռնվում են ավելի հուսալի, ուստի տարբեր արժույթներով գները կարելի է գումարել։
+</hy-AM>
+<is-IS>
+Endurbætt: gengi er sótt á áreiðanlegri hátt svo hægt er að leggja saman verð í ólíkum gjaldmiðlum.
+</is-IS>
+<it-IT>
+Migliorato: i tassi di cambio vengono scaricati in modo più affidabile, così si possono sommare prezzi in valute diverse.
+</it-IT>
+<ka-GE>
+გაუმჯობესდა: გაცვლითი კურსები უფრო საიმედოდ იტვირთება, ამიტომ სხვადასხვა ვალუტის ფასების შეკრება შესაძლებელია.
+</ka-GE>
+<lt>
+Patobulinta: valiutų kursai gaunami patikimiau, todėl galima sudėti kainas skirtingomis valiutomis.
+</lt>
+<lv>
+Uzlabots: valūtu kursi tiek iegūti uzticamāk, tāpēc cenas dažādās valūtās var saskaitīt.
+</lv>
+<mk-MK>
+Подобрено: девизните курсеви се преземаат посигурно, па цените во различни валути може да се соберат.
+</mk-MK>
+<nl-NL>
+Verbeterd: wisselkoersen worden betrouwbaarder opgehaald, zodat prijzen in verschillende valuta's opgeteld kunnen worden.
+</nl-NL>
+<no-NO>
+Forbedret: valutakursene hentes mer pålitelig, slik at priser i ulike valutaer kan legges sammen.
+</no-NO>
+<pl-PL>
+Ulepszenie: kursy walut są pobierane niezawodniej, więc można sumować ceny w różnych walutach.
+</pl-PL>
+<pt-PT>
+Melhorado: as taxas de câmbio são obtidas de forma mais fiável, para somar preços em moedas diferentes.
+</pt-PT>
+<ro>
+Îmbunătățire: cursurile de schimb sunt preluate mai sigur, astfel încât prețurile în monede diferite pot fi adunate.
+</ro>
+<sk>
+Vylepšenie: výmenné kurzy sa sťahujú spoľahlivejšie, takže ceny v rôznych menách sa dajú sčítať.
+</sk>
+<sl>
+Izboljšano: menjalni tečaji se prenašajo zanesljiveje, zato je mogoče sešteti cene v različnih valutah.
+</sl>
+<sq>
+Përmirësim: kurset e këmbimit merren më me siguri, kështu që çmimet në monedha të ndryshme mund të mblidhen.
+</sq>
+<sr>
+Побољшано: курсеви се преузимају поузданије, па се цене у различитим валутама могу сабрати.
+</sr>
+<sv-SE>
+Förbättrat: växelkurserna hämtas säkrare, så att priser i olika valutor kan räknas ihop.
+</sv-SE>
+<tr-TR>
+İyileştirme: döviz kurları daha güvenilir şekilde alınıyor, böylece farklı para birimlerindeki fiyatlar toplanabiliyor.
+</tr-TR>
+<uk>
+Покращено: курси валют завантажуються надійніше, тож ціни в різних валютах можна додавати.
+</uk>
