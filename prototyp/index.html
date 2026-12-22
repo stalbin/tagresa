@@ -277,8 +277,8 @@ if(RTL){
 
 // ---------- Valuta: ECB:s referenskurser per 1 EUR (inbakade vid bygget, uppdateras i appen om det går) ----------
 // ECB-KURSER-START (skrivs av tools/kurser.py; ändra inte för hand)
-const ECB = {date:"2026-12-11", rates:{"USD":1.082,"JPY":174.42,"CZK":24.495,"DKK":7.4751,"GBP":0.83505,"HUF":368.43,"PLN":4.4675,"RON":5.3491,"SEK":11.2785,"CHF":0.9297,"ISK":136.8,"NOK":10.726,"TRY":55.4064,"AUD":1.6561,"BRL":6.2078,"CAD":1.5524,"CNY":7.2284,"HKD":8.4751,"IDR":19898.95,"ILS":3.5935,"INR":100.004,"KRW":1434.19,"MXN":21.5423,"MYR":4.5152,"NZD":2.0065,"PHP":69.292,"SGD":1.4024,"THB":36.745,"ZAR":18.9058}};
-const CB_RATES = {"BAM":{"rate":1.95583,"date":"fast","src":"fast kurs mot euro (Bosnien och Hercegovinas centralbank)"},"UAH":{"rate":48.9931,"date":"2026-12-14","src":"Nationalbanken i Ukraina (NBU)"},"GEL":{"rate":2.8029,"date":"2026-12-12","src":"Georgiens nationalbank (NBG)"},"AMD":{"rate":389.12,"date":"2026-12-11","src":"Armeniens centralbank (CBA)"},"MDL":{"rate":20.1876,"date":"2026-12-13","src":"Moldaviens nationalbank (BNM)"},"AZN":{"rate":1.8315,"date":"2026-12-11","src":"Azerbajdzjans centralbank (CBAR)"},"RSD":{"rate":117.7042,"date":"2026-12-11","src":"Serbiens nationalbank (NBS), via kurs.resenje.org"},"ALL":{"rate":89.43,"date":"2026-12-11","src":"Albaniens centralbank (BoA)"}};
+const ECB = {date:"2026-12-21", rates:{"USD":1.0707,"JPY":173.05,"CZK":24.491,"DKK":7.4757,"GBP":0.83743,"HUF":365.4,"PLN":4.4253,"RON":5.3488,"SEK":11.2465,"CHF":0.9277,"ISK":136.3,"NOK":10.6535,"TRY":55.0748,"AUD":1.6517,"BRL":6.0768,"CAD":1.5431,"CNY":7.1782,"HKD":8.384,"IDR":19679.73,"ILS":3.5601,"INR":98.906,"KRW":1427.52,"MXN":21.3899,"MYR":4.483,"NZD":1.9953,"PHP":68.824,"SGD":1.3934,"THB":36.586,"ZAR":18.9817}};
+const CB_RATES = {"BAM":{"rate":1.95583,"date":"fast","src":"fast kurs mot euro (Bosnien och Hercegovinas centralbank)"},"UAH":{"rate":48.3986,"date":"2026-12-22","src":"Nationalbanken i Ukraina (NBU)"},"GEL":{"rate":2.766,"date":"2026-12-22","src":"Georgiens nationalbank (NBG)"},"AMD":{"rate":382.92,"date":"2026-12-21","src":"Armeniens centralbank (CBA)"},"MDL":{"rate":20.0782,"date":"2026-12-22","src":"Moldaviens nationalbank (BNM)"},"AZN":{"rate":1.8153,"date":"2026-12-21","src":"Azerbajdzjans centralbank (CBAR)"},"RSD":{"rate":117.7875,"date":"2026-12-21","src":"Serbiens nationalbank (NBS), via kurs.resenje.org"},"ALL":{"rate":89.5,"date":"2026-12-21","src":"Albaniens centralbank (BoA)"}};
 // ECB-KURSER-SLUT
 // Valutor ECB saknar (lari, dram, hryvnja m.fl.) har centralbankernas officiella kurser i CB_RATES, med eget datum och källa.
 const RATES = {EUR:1, ...ECB.rates, ...Object.fromEntries(Object.entries(CB_RATES).map(([c,v])=>[c,v.rate]))};
@@ -292,9 +292,28 @@ const curFresh = cur => { const d=rateDate(cur); return !!RATES[cur] && (d==="fa
 const ratesFresh = () => curFresh(state.currency);
 // Nyare kurser: Frankfurter (frankfurter.dev, öppen källkod) återger ECB:s referenskurser och tillåter anrop från webbläsaren.
 // Inga personuppgifter skickas. Misslyckas anropet gäller de inbakade kurserna.
-fetch("https://api.frankfurter.dev/v1/latest?base=EUR").then(r=>r.ok?r.json():null).then(j=>{
-  if(j && j.rates && j.date && j.date > RATE_DATE){ Object.assign(RATES, j.rates); RATE_DATE = j.date; if(state.screen==="live") render(); }
-}).catch(()=>{});
+// v1 är markerad som föråldrad; då prövas v2 med bara ECB som källa. Hämtningen görs om när appen visas igen
+// om kurserna fortfarande är gamla, och sidan ritas om (utom sökformuläret) när nyare kurser kommit.
+const getJSON = u => fetch(u, {cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status));
+const useRates = (date, rates) => {
+  if(!date || !rates || date <= RATE_DATE) return;
+  Object.assign(RATES, rates); RATE_DATE = date;
+  if(state.screen!=="search") render();
+};
+let ratesBusy = false;
+const fetchRates = () => {
+  if(ratesBusy || curFresh("SEK")) return;
+  ratesBusy = true;
+  getJSON("https://api.frankfurter.dev/v1/latest?base=EUR").then(j=>useRates(j.date, j.rates))
+    .catch(()=>getJSON("https://api.frankfurter.dev/v2/rates?base=EUR&providers=ECB").then(a=>{
+      if(!Array.isArray(a) || !a.length) return;
+      const date = a.reduce((d,x)=>x.date>d?x.date:d, "");
+      useRates(date, Object.fromEntries(a.filter(x=>x.date===date).map(x=>[x.quote, x.rate])));
+    }))
+    .catch(()=>{}).finally(()=>{ ratesBusy = false; });
+};
+fetchRates();
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") fetchRates(); });
 // Namn på valutor utan ECB-kurs. De som saknar kurs helt (MKD: centralbankens sajt har robotkontroll) räknas inte om.
 const NO_RATE = {GEL:"georgiska lari", AMD:"armeniska dram", UAH:"ukrainska hryvnja", RSD:"serbiska dinarer", MKD:"makedonska denarer", BAM:"bosniska mark", MDL:"moldaviska lei", AZN:"azerbajdzjanska manat", ALL:"albanska lek"};
 const SEEN_CURS = ["EUR","SEK","NOK","DKK","GBP","CHF","PLN","CZK","HUF","RON","TRY","ISK", ...Object.keys(NO_RATE)];
