@@ -29,7 +29,7 @@ daysN:{one:"{n} Tag", other:"{n} Tage"}, seePrices:"Preise ansehen", buysN:{one:
 best:"Am besten für deine Wünsche", fewest:"Am wenigsten Aufwand", changesN:{one:"{n} Umstieg", other:"{n} Umstiege"}, direct:"Direkt",
 nightTrain:"Nachtzug", stationNight:"Nacht im Bahnhof", shortX:"Kurzer Umstieg zwischen Unternehmen",
 resultsHint:"Die Zeiten sind Ortszeiten. „Preise ansehen“ öffnet die Suche des Bahnunternehmens. Reisen mit mehreren Käufen zeigen einen Link pro Fahrkarte.",
-failed:"Suche fehlgeschlagen", checkNet:"Prüfe die Verbindung und versuche es erneut.", retry:"Erneut versuchen", errApi:"Transitous antwortete {s}",
+failed:"Suche fehlgeschlagen", checkNet:"Prüfe die Verbindung und versuche es erneut.", retry:"Erneut versuchen", errApi:"Transitous antwortete {s}", errWindow:"Transitous hat Fahrpläne nur vom {from} bis {to}. Bitte wähle ein Datum dazwischen.",
 srcTimetables:"Fahrpläne", srcSources:"Datenquellen", srcMap:"Kartendaten", srcOsm:"OpenStreetMap-Mitwirkende",
 irNotValid:"Der Pass gilt nicht in {list}", travelDaysN:{one:"{n} Reisetag", other:"{n} Reisetage"},
 resReqOn:{one:"Reservierung nötig in {n} Zug ({why})", other:"Reservierung nötig in {n} Zügen ({why})"},

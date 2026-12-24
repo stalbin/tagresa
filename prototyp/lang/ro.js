@@ -29,7 +29,7 @@ daysN:{one:"{n} zi", few:"{n} zile", other:"{n} de zile"}, seePrices:"Vezi preț
 best:"Cea mai bună după preferințe", fewest:"Cele mai puține bătăi de cap", changesN:{one:"{n} schimbare", few:"{n} schimbări", other:"{n} de schimbări"}, direct:"Direct",
 nightTrain:"Tren de noapte", stationNight:"Noapte în gară", shortX:"Schimbare scurtă între operatori",
 resultsHint:"Orele sunt locale. „Vezi prețurile” deschide căutarea operatorului. La călătoriile cu mai multe cumpărări există câte un link pentru fiecare bilet.",
-failed:"Căutarea a eșuat", checkNet:"Verifică conexiunea și încearcă din nou.", retry:"Încearcă din nou", errApi:"Transitous a răspuns {s}",
+failed:"Căutarea a eșuat", checkNet:"Verifică conexiunea și încearcă din nou.", retry:"Încearcă din nou", errApi:"Transitous a răspuns {s}", errWindow:"Transitous are orare doar între {from} și {to}. Alege o dată din acest interval.",
 srcTimetables:"Mersuri", srcSources:"surse de date", srcMap:"Date de hartă", srcOsm:"contribuitorii OpenStreetMap",
 irNotValid:"Permisul nu e valabil: {list}", travelDaysN:{one:"{n} zi de călătorie", few:"{n} zile de călătorie", other:"{n} de zile de călătorie"},
 resReqOn:{one:"rezervare obligatorie în {n} tren ({why})", few:"rezervare obligatorie în {n} trenuri ({why})", other:"rezervare obligatorie în {n} de trenuri ({why})"},

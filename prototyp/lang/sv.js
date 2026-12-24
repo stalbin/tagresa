@@ -31,7 +31,7 @@ daysN:{one:"{n} dag", other:"{n} dagar"}, seePrices:"Se priser", buysN:{one:"{n}
 best:"Bäst enligt dina önskemål", fewest:"Minst krångel", changesN:{one:"{n} byte", other:"{n} byten"}, direct:"Direkt",
 nightTrain:"Nattåg", stationNight:"Natt på station", shortX:"Kort byte mellan bolag",
 resultsHint:"Tiderna är lokala. ”Se priser” öppnar tågbolagets egen sökning. Resor med flera köp visar en länk per biljettdel.",
-failed:"Kunde inte söka", checkNet:"Kontrollera nätet och försök igen.", retry:"Försök igen", errApi:"Transitous svarade {s}",
+failed:"Kunde inte söka", checkNet:"Kontrollera nätet och försök igen.", retry:"Försök igen", errApi:"Transitous svarade {s}", errWindow:"Transitous har tidtabeller bara från {from} till {to}. Välj ett datum däremellan.",
 srcTimetables:"Tidtabeller", srcSources:"datakällor", srcMap:"Kartdata", srcOsm:"OpenStreetMap-bidragsgivare",
 irNotValid:"Passet gäller inte i {list}", travelDaysN:{one:"{n} resdag", other:"{n} resdagar"},
 resReqOn:{one:"platsbiljett krävs på {n} tåg ({why})", other:"platsbiljett krävs på {n} tåg ({why})"},

@@ -29,7 +29,7 @@ daysN:{one:"{n} diena", few:"{n} dienos", other:"{n} dienų"}, seePrices:"Žiūr
 best:"Geriausia pagal jūsų pageidavimus", fewest:"Mažiausiai rūpesčių", changesN:{one:"{n} persėdimas", few:"{n} persėdimai", other:"{n} persėdimų"}, direct:"Tiesioginis",
 nightTrain:"Naktinis traukinys", stationNight:"Naktis stotyje", shortX:"Trumpas persėdimas tarp bendrovių",
 resultsHint:"Laikas vietinis. „Žiūrėti kainas“ atveria pačios geležinkelio bendrovės paiešką. Kelionėse su keliais pirkimais rodoma po vieną nuorodą kiekvienam bilietui.",
-failed:"Nepavyko ieškoti", checkNet:"Patikrinkite ryšį ir bandykite dar kartą.", retry:"Bandyti dar kartą", errApi:"Transitous atsakė {s}",
+failed:"Nepavyko ieškoti", checkNet:"Patikrinkite ryšį ir bandykite dar kartą.", retry:"Bandyti dar kartą", errApi:"Transitous atsakė {s}", errWindow:"Transitous turi tvarkaraščius tik nuo {from} iki {to}. Pasirinkite datą šiame intervale.",
 srcTimetables:"Tvarkaraščiai", srcSources:"duomenų šaltiniai", srcMap:"Žemėlapio duomenys", srcOsm:"OpenStreetMap bendradarbiai",
 irNotValid:"Bilietas negalioja: {list}", travelDaysN:{one:"{n} kelionės diena", few:"{n} kelionės dienos", other:"{n} kelionės dienų"},
 resReqOn:{one:"vietos rezervacija privaloma {n} traukinyje ({why})", few:"vietos rezervacija privaloma {n} traukiniuose ({why})", other:"vietos rezervacija privaloma {n} traukinių ({why})"},

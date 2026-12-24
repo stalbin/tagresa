@@ -29,7 +29,7 @@ daysN:{one:"{n} dagur", other:"{n} dagar"}, seePrices:"Sjá verð", buysN:{one:"
 best:"Best miðað við óskir þínar", fewest:"Minnst vesen", changesN:{one:"{n} skipti", other:"{n} skipti"}, direct:"Bein ferð",
 nightTrain:"Næturlest", stationNight:"Nótt á stöð", shortX:"Stutt skipti milli félaga",
 resultsHint:"Tímar eru staðartímar. „Sjá verð“ opnar leit lestarfélagsins sjálfs. Ferðir með fleiri kaupum sýna einn tengil á hvern miða.",
-failed:"Ekki tókst að leita", checkNet:"Athugaðu tenginguna og reyndu aftur.", retry:"Reyna aftur", errApi:"Transitous svaraði {s}",
+failed:"Ekki tókst að leita", checkNet:"Athugaðu tenginguna og reyndu aftur.", retry:"Reyna aftur", errApi:"Transitous svaraði {s}", errWindow:"Transitous er aðeins með tímatöflur frá {from} til {to}. Veldu dagsetningu þar á milli.",
 srcTimetables:"Tímatöflur", srcSources:"gagnaveitur", srcMap:"Kortagögn", srcOsm:"framlagsaðilar OpenStreetMap",
 irNotValid:"Passinn gildir ekki: {list}", travelDaysN:{one:"{n} ferðadagur", other:"{n} ferðadagar"},
 resReqOn:{one:"sætisbókun skylda í {n} lest ({why})", other:"sætisbókun skylda í {n} lestum ({why})"},

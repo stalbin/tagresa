@@ -29,7 +29,7 @@ daysN:{one:"{n} ditë", other:"{n} ditë"}, seePrices:"Shiko çmimet", buysN:{on
 best:"Më i miri sipas dëshirave", fewest:"Më pak telashe", changesN:{one:"{n} ndërrim", other:"{n} ndërrime"}, direct:"Direkt",
 nightTrain:"Tren nate", stationNight:"Natë në stacion", shortX:"Ndërrim i shkurtër mes kompanive",
 resultsHint:"Oraret janë lokale. „Shiko çmimet” hap kërkimin e vetë kompanisë. Në udhëtimet me disa blerje ka një lidhje për çdo biletë.",
-failed:"Kërkimi dështoi", checkNet:"Kontrollo lidhjen dhe provo përsëri.", retry:"Provo përsëri", errApi:"Transitous u përgjigj {s}",
+failed:"Kërkimi dështoi", checkNet:"Kontrollo lidhjen dhe provo përsëri.", retry:"Provo përsëri", errApi:"Transitous u përgjigj {s}", errWindow:"Transitous ka orare vetëm nga {from} deri më {to}. Zgjidhni një datë në këtë interval.",
 srcTimetables:"Oraret", srcSources:"burimet e të dhënave", srcMap:"Të dhënat e hartës", srcOsm:"kontribuesit e OpenStreetMap",
 irNotValid:"Pasi nuk vlen: {list}", travelDaysN:{one:"{n} ditë udhëtimi", other:"{n} ditë udhëtimi"},
 resReqOn:{one:"rezervim i detyrueshëm në {n} tren ({why})", other:"rezervim i detyrueshëm në {n} trena ({why})"},

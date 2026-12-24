@@ -29,7 +29,7 @@ daysN:{one:"{n} day", other:"{n} days"}, seePrices:"See prices", buysN:{one:"{n}
 best:"Best for your preferences", fewest:"Least hassle", changesN:{one:"{n} change", other:"{n} changes"}, direct:"Direct",
 nightTrain:"Night train", stationNight:"Night at a station", shortX:"Short change between companies",
 resultsHint:"Times are local. “See prices” opens the train company's own search. Trips with several purchases show one link per ticket.",
-failed:"Search failed", checkNet:"Check your connection and try again.", retry:"Try again", errApi:"Transitous responded {s}",
+failed:"Search failed", checkNet:"Check your connection and try again.", retry:"Try again", errApi:"Transitous responded {s}", errWindow:"Transitous only has timetables from {from} to {to}. Please choose a date in between.",
 srcTimetables:"Timetables", srcSources:"data sources", srcMap:"Map data", srcOsm:"OpenStreetMap contributors",
 irNotValid:"The pass is not valid in {list}", travelDaysN:{one:"{n} travel day", other:"{n} travel days"},
 resReqOn:{one:"reservation required on {n} train ({why})", other:"reservation required on {n} trains ({why})"},

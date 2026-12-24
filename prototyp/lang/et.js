@@ -29,7 +29,7 @@ daysN:{one:"{n} päev", other:"{n} päeva"}, seePrices:"Vaata hindu", buysN:{one
 best:"Parim sinu soovide järgi", fewest:"Kõige lihtsam", changesN:{one:"{n} ümberistumine", other:"{n} ümberistumist"}, direct:"Otse",
 nightTrain:"Öörong", stationNight:"Öö jaamas", shortX:"Lühike ümberistumine firmade vahel",
 resultsHint:"Ajad on kohalikud. „Vaata hindu” avab raudteefirma enda otsingu. Mitme ostuga reisidel on üks link pileti kohta.",
-failed:"Otsing ebaõnnestus", checkNet:"Kontrolli ühendust ja proovi uuesti.", retry:"Proovi uuesti", errApi:"Transitous vastas {s}",
+failed:"Otsing ebaõnnestus", checkNet:"Kontrolli ühendust ja proovi uuesti.", retry:"Proovi uuesti", errApi:"Transitous vastas {s}", errWindow:"Transitousil on sõiduplaanid ainult {from} kuni {to}. Vali kuupäev selle vahemiku seest.",
 srcTimetables:"Sõiduplaanid", srcSources:"andmeallikad", srcMap:"Kaardiandmed", srcOsm:"OpenStreetMapi kaastöötajad",
 irNotValid:"Pass ei kehti: {list}", travelDaysN:{one:"{n} reisipäev", other:"{n} reisipäeva"},
 resReqOn:{one:"kohatasu kohustuslik {n} rongis ({why})", other:"kohatasu kohustuslik {n} rongis ({why})"},

@@ -29,7 +29,7 @@ daysN:{one:"{n} päivä", other:"{n} päivää"}, seePrices:"Katso hinnat", buys
 best:"Paras toiveidesi mukaan", fewest:"Vähiten vaivaa", changesN:{one:"{n} vaihto", other:"{n} vaihtoa"}, direct:"Suora",
 nightTrain:"Yöjuna", stationNight:"Yö asemalla", shortX:"Lyhyt vaihto yhtiöiden välillä",
 resultsHint:"Ajat ovat paikallisia. ”Katso hinnat” avaa rautatieyhtiön oman haun. Useamman oston matkoilla näkyy yksi linkki lippua kohden.",
-failed:"Haku epäonnistui", checkNet:"Tarkista yhteys ja yritä uudelleen.", retry:"Yritä uudelleen", errApi:"Transitous vastasi {s}",
+failed:"Haku epäonnistui", checkNet:"Tarkista yhteys ja yritä uudelleen.", retry:"Yritä uudelleen", errApi:"Transitous vastasi {s}", errWindow:"Transitousilla on aikatauluja vain {from}–{to}. Valitse päivä siltä väliltä.",
 srcTimetables:"Aikataulut", srcSources:"tietolähteet", srcMap:"Karttatiedot", srcOsm:"OpenStreetMapin tekijät",
 irNotValid:"Passi ei kelpaa: {list}", travelDaysN:{one:"{n} matkapäivä", other:"{n} matkapäivää"},
 resReqOn:{one:"paikkavaraus pakollinen {n} junassa ({why})", other:"paikkavaraus pakollinen {n} junassa ({why})"},

@@ -29,7 +29,7 @@ daysN:{one:"{n} dan", two:"{n} dneva", few:"{n} dnevi", other:"{n} dni"}, seePri
 best:"Najboljše glede na želje", fewest:"Najmanj sitnosti", changesN:{one:"{n} prestop", two:"{n} prestopa", few:"{n} prestopi", other:"{n} prestopov"}, direct:"Neposredno",
 nightTrain:"Nočni vlak", stationNight:"Noč na postaji", shortX:"Kratek prestop med prevozniki",
 resultsHint:"Časi so lokalni. »Poglej cene« odpre iskalnik prevoznika. Pri potovanjih z več nakupi je ena povezava za vsako vozovnico.",
-failed:"Iskanje ni uspelo", checkNet:"Preverite povezavo in poskusite znova.", retry:"Poskusi znova", errApi:"Transitous je odgovoril {s}",
+failed:"Iskanje ni uspelo", checkNet:"Preverite povezavo in poskusite znova.", retry:"Poskusi znova", errApi:"Transitous je odgovoril {s}", errWindow:"Transitous ima vozne rede samo od {from} do {to}. Izberite datum v tem obdobju.",
 srcTimetables:"Vozni redi", srcSources:"viri podatkov", srcMap:"Podatki zemljevida", srcOsm:"sodelavci OpenStreetMap",
 irNotValid:"Vozovnica ne velja: {list}", travelDaysN:{one:"{n} potovalni dan", two:"{n} potovalna dneva", few:"{n} potovalni dnevi", other:"{n} potovalnih dni"},
 resReqOn:{one:"obvezna rezervacija v {n} vlaku ({why})", two:"obvezna rezervacija v {n} vlakih ({why})", few:"obvezna rezervacija v {n} vlakih ({why})", other:"obvezna rezervacija v {n} vlakih ({why})"},

@@ -669,7 +669,7 @@ function renderSearch(){
     <div style="display:flex;justify-content:flex-end;margin:-8px 4px -4px"><button class="iconbtn" id="swap" aria-label="${t("swap")}" title="${t("swap")}">⇅</button></div>
     <div class="field"><small>${t("to")}</small><input id="to" value="${disp(state.to)}" placeholder="${t("placeholder")}" autocomplete="off" spellcheck="false"><div class="sugg" id="sto" hidden></div></div>
     <div class="row">
-      <div class="field"><small>${t("date")}</small><input type="date" id="date" value="${state.date}"></div>
+      <div class="field"><small>${t("date")}</small><input type="date" id="date" value="${state.date}" min="${dateMin()}"${dateMax()?` max="${dateMax()}"`:""}></div>
       <div class="field"><small>${t("cls")}</small><div class="seg" id="cls"><button data-c="2" class="${state.cls===2?'on':''}">${t("cls2")}</button><button data-c="1" class="${state.cls===1?'on':''}">${t("cls1")}</button></div></div>
     </div>
     <div class="field" id="travField" style="cursor:pointer"><small>${t("travellers")}</small><div>${travSummary()} <span style="color:var(--accent)">›</span></div></div>
@@ -679,7 +679,7 @@ function renderSearch(){
     <div class="field"><small>${t("xfer")}</small><select id="xfer">${[10,30,45,60].map(m=>`<option value="${m}" ${(state.xfer||10)===m?"selected":""}>${m===10?t("xferShort"):t("xferMin",{m})}</option>`).join("")}</select></div>
     <button class="btn" id="go">${t("search")}</button>
     <p class="hint">${(h=>IN_APP?h.replace(/\s*[^.!?。]*Bergen[^.!?。]*[.!?。]?\s*$/,""):h)(t("searchHint",{n:ST.length.toLocaleString(LOCALE), link:'<a href="https://transitous.org/" target="_blank" rel="noopener" style="color:var(--accent)">Transitous</a>'}))}</p>`;
-  $("date").onchange=e=>{ state.date=e.target.value; };
+  $("date").onchange=e=>{ if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)) state.date=e.target.value; else e.target.value=state.date; };   // "Rensa" i Androids datumväljare ger tomt värde
   $("wish").onchange=e=>{ state.wish=e.target.value; };
   $("xfer").onchange=e=>{ state.xfer=+e.target.value; save(); };
   $("tkind").onchange=e=>{ state.irPass=e.target.value==="1"; $("tkhint").hidden=!state.irPass; save(); };   // samma val som Interrail under Inställningar
@@ -782,9 +782,31 @@ const tcache = new Map();
 let liveToken = 0;
 function tget(path){
   if(tcache.has(path)) return tcache.get(path);
-  const p = fetch(TRANSITOUS+path).then(r=>{ if(!r.ok) throw new Error(t("errApi",{s:r.status})); return r.json(); });
+  const p = fetch(TRANSITOUS+path).then(r=>r.ok ? r.json() : apiError(r));
   tcache.set(path,p); p.catch(()=>tcache.delete(path));
   return p;
+}
+// Transitous svarar 400 när datumet ligger utanför de inlästa tidtabellerna, t.ex.
+// {"error":"query time 2027-04-23 04:00 is outside of loaded timetable window [2026-11-23 00:00, 2027-03-14 00:00["} (24 dec 2026).
+// Fönstret (ungefär en månad bakåt och knappt tre framåt) flyttas varje dag. Det sparas några dagar och begränsar datumväljaren.
+const ymdAdd = (ymd,n) => new Date(Date.parse(ymd+"T12:00:00Z")+n*864e5).toISOString().slice(0,10);
+const todayYMD = () => new Date().toISOString().slice(0,10);
+let TT_WIN = null;
+try{ TT_WIN = JSON.parse(localStorage.getItem("tagresa-ttwin")||"null"); if(!TT_WIN || TT_WIN.at < ymdAdd(todayYMD(),-3)) TT_WIN = null; }catch(e){}
+const dateMin = () => TT_WIN && TT_WIN.from > todayYMD() ? TT_WIN.from : todayYMD();
+const dateMax = () => TT_WIN ? TT_WIN.to : "";
+const dateTxt = ymd => tfmt(ymd+"T12:00:00Z","UTC",{day:"numeric",month:"long",year:"numeric"},LOCALE);
+function apiError(r){
+  return r.text().catch(()=>"").then(txt=>{
+    let msg = ""; try{ msg = JSON.parse(txt).error||""; }catch(e){}
+    const m = msg.match(/window \[(\d{4}-\d\d-\d\d)[^,]*,\s*(\d{4}-\d\d-\d\d)/);
+    if(m){
+      TT_WIN = {from:m[1], to:ymdAdd(m[2],-1), at:todayYMD()};   // slutet är exklusivt (00:00)
+      try{ localStorage.setItem("tagresa-ttwin", JSON.stringify(TT_WIN)); }catch(e){}
+      const e = new Error(t("errWindow",{from:dateTxt(TT_WIN.from), to:dateTxt(TT_WIN.to)})); e.noNet = true; throw e;
+    }
+    throw new Error(t("errApi",{s:r.status}));
+  });
 }
 const km=(a,b,c,d)=>{ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371*Math.hypot(x,y); };
 
@@ -1139,7 +1161,7 @@ async function renderLiveResults(demo){
     document.querySelectorAll(".card[data-i]").forEach(c=>c.onclick=()=>{ state.liveIt=state.liveList[+c.dataset.i]; state.screen="live"; render(); });
   }catch(e){
     if(token!==liveToken) return;
-    $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("failed")}</h3><p class="hint">${e.message||e}. ${t("checkNet")}</p><button class="btn secondary" id="retry">${t("retry")}</button></div>` + SRC;
+    $("main").innerHTML = head + `<div class="card" style="cursor:default"><h3>${t("failed")}</h3><p class="hint">${e.noNet ? e.message : `${e.message||e}. ${t("checkNet")}`}</p><button class="btn secondary" id="retry">${t("retry")}</button></div>` + SRC;
     bindView(); $("retry").onclick=()=>render();
   }
 }

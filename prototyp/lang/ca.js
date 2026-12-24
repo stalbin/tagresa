@@ -29,7 +29,7 @@ daysN:{one:"{n} dia", other:"{n} dies"}, seePrices:"Mostra preus", buysN:{one:"{
 best:"El millor segons les teves preferències", fewest:"El més senzill", changesN:{one:"{n} transbord", other:"{n} transbords"}, direct:"Directe",
 nightTrain:"Tren nocturn", stationNight:"Nit a l’estació", shortX:"Transbord curt entre companyies",
 resultsHint:"Les hores són locals. «Mostra preus» obre la cerca de la companyia ferroviària. Els viatges amb diverses compres mostren un enllaç per bitllet.",
-failed:"No s’ha pogut cercar", checkNet:"Comprova la connexió i torna-ho a provar.", retry:"Torna-ho a provar", errApi:"Transitous ha respost {s}",
+failed:"No s’ha pogut cercar", checkNet:"Comprova la connexió i torna-ho a provar.", retry:"Torna-ho a provar", errApi:"Transitous ha respost {s}", errWindow:"Transitous només té horaris del {from} al {to}. Tria una data entre aquestes dues.",
 srcTimetables:"Horaris", srcSources:"fonts de dades", srcMap:"Dades del mapa", srcOsm:"col·laboradors d’OpenStreetMap",
 irNotValid:"El passi no és vàlid a: {list}", travelDaysN:{one:"{n} dia de viatge", other:"{n} dies de viatge"},
 resReqOn:{one:"reserva obligatòria en {n} tren ({why})", other:"reserva obligatòria en {n} trens ({why})"},

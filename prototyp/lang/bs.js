@@ -29,7 +29,7 @@ daysN:{one:"{n} dan", few:"{n} dana", other:"{n} dana"}, seePrices:"Pogledaj cij
 best:"Najbolje prema vašim željama", fewest:"Najmanje muke", changesN:{one:"{n} presjedanje", few:"{n} presjedanja", other:"{n} presjedanja"}, direct:"Direktno",
 nightTrain:"Noćni voz", stationNight:"Noć na stanici", shortX:"Kratko presjedanje između prevoznika",
 resultsHint:"Vremena su lokalna. „Pogledaj cijene“ otvara pretragu samog prevoznika. Kod putovanja s više kupovina postoji po jedan link za svaku kartu.",
-failed:"Pretraga nije uspjela", checkNet:"Provjerite vezu i pokušajte ponovo.", retry:"Pokušaj ponovo", errApi:"Transitous je odgovorio {s}",
+failed:"Pretraga nije uspjela", checkNet:"Provjerite vezu i pokušajte ponovo.", retry:"Pokušaj ponovo", errApi:"Transitous je odgovorio {s}", errWindow:"Transitous ima redove vožnje samo od {from} do {to}. Odaberite datum u tom periodu.",
 srcTimetables:"Redovi vožnje", srcSources:"izvori podataka", srcMap:"Podaci mape", srcOsm:"saradnici OpenStreetMapa",
 irNotValid:"Propusnica ne važi: {list}", travelDaysN:{one:"{n} dan putovanja", few:"{n} dana putovanja", other:"{n} dana putovanja"},
 resReqOn:{one:"obavezna rezervacija u {n} vozu ({why})", few:"obavezna rezervacija u {n} voza ({why})", other:"obavezna rezervacija u {n} vozova ({why})"},

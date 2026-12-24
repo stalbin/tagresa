@@ -29,7 +29,7 @@ daysN:{one:"{n} deň", few:"{n} dni", many:"{n} dňa", other:"{n} dní"}, seePri
 best:"Najlepšie podľa vašich želaní", fewest:"Najmenej starostí", changesN:{one:"{n} prestup", few:"{n} prestupy", many:"{n} prestupu", other:"{n} prestupov"}, direct:"Priamy",
 nightTrain:"Nočný vlak", stationNight:"Noc na stanici", shortX:"Krátky prestup medzi dopravcami",
 resultsHint:"Časy sú miestne. „Zobraziť ceny“ otvorí vyhľadávanie dopravcu. Pri cestách s viacerými nákupmi je jeden odkaz na každý lístok.",
-failed:"Vyhľadávanie zlyhalo", checkNet:"Skontrolujte pripojenie a skúste znova.", retry:"Skúsiť znova", errApi:"Transitous odpovedal {s}",
+failed:"Vyhľadávanie zlyhalo", checkNet:"Skontrolujte pripojenie a skúste znova.", retry:"Skúsiť znova", errApi:"Transitous odpovedal {s}", errWindow:"Transitous má cestovné poriadky len od {from} do {to}. Vyberte dátum v tomto rozmedzí.",
 srcTimetables:"Cestovné poriadky", srcSources:"zdroje údajov", srcMap:"Mapové údaje", srcOsm:"prispievatelia OpenStreetMap",
 irNotValid:"Pas neplatí: {list}", travelDaysN:{one:"{n} cestovný deň", few:"{n} cestovné dni", many:"{n} cestovného dňa", other:"{n} cestovných dní"},
 resReqOn:{one:"miestenka povinná v {n} vlaku ({why})", few:"miestenka povinná v {n} vlakoch ({why})", many:"miestenka povinná v {n} vlaku ({why})", other:"miestenka povinná v {n} vlakoch ({why})"},

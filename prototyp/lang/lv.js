@@ -29,7 +29,7 @@ daysN:{zero:"{n} dienu", one:"{n} diena", other:"{n} dienas"}, seePrices:"Skatī
 best:"Labākais pēc tavām vēlmēm", fewest:"Vismazāk raižu", changesN:{zero:"{n} pārsēšanos", one:"{n} pārsēšanās", other:"{n} pārsēšanās"}, direct:"Tiešais",
 nightTrain:"Nakts vilciens", stationNight:"Nakts stacijā", shortX:"Īsa pārsēšanās starp uzņēmumiem",
 resultsHint:"Laiki ir vietējie. “Skatīt cenas” atver paša dzelzceļa uzņēmuma meklēšanu. Braucieniem ar vairākiem pirkumiem ir viena saite uz katru biļeti.",
-failed:"Meklēšana neizdevās", checkNet:"Pārbaudi savienojumu un mēģini vēlreiz.", retry:"Mēģināt vēlreiz", errApi:"Transitous atbildēja {s}",
+failed:"Meklēšana neizdevās", checkNet:"Pārbaudi savienojumu un mēģini vēlreiz.", retry:"Mēģināt vēlreiz", errApi:"Transitous atbildēja {s}", errWindow:"Transitous ir saraksti tikai no {from} līdz {to}. Lūdzu, izvēlies datumu šajā periodā.",
 srcTimetables:"Saraksti", srcSources:"datu avoti", srcMap:"Kartes dati", srcOsm:"OpenStreetMap līdzautori",
 irNotValid:"Biļete nav derīga: {list}", travelDaysN:{zero:"{n} ceļošanas dienu", one:"{n} ceļošanas diena", other:"{n} ceļošanas dienas"},
 resReqOn:{zero:"vietas rezervācija obligāta {n} vilcienos ({why})", one:"vietas rezervācija obligāta {n} vilcienā ({why})", other:"vietas rezervācija obligāta {n} vilcienos ({why})"},

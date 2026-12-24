@@ -29,7 +29,7 @@ daysN:{one:"{n} nap", other:"{n} nap"}, seePrices:"Árak megtekintése", buysN:{
 best:"Legjobb a kívánságaid szerint", fewest:"Legkevesebb macera", changesN:{one:"{n} átszállás", other:"{n} átszállás"}, direct:"Közvetlen",
 nightTrain:"Éjszakai vonat", stationNight:"Éjszaka az állomáson", shortX:"Rövid átszállás társaságok között",
 resultsHint:"Az idők helyi idők. Az „Árak megtekintése” a vasúttársaság saját keresőjét nyitja meg. Több vásárlásos utaknál jegyenként egy link van.",
-failed:"A keresés sikertelen", checkNet:"Ellenőrizd a kapcsolatot, és próbáld újra.", retry:"Újra", errApi:"A Transitous válasza: {s}",
+failed:"A keresés sikertelen", checkNet:"Ellenőrizd a kapcsolatot, és próbáld újra.", retry:"Újra", errApi:"A Transitous válasza: {s}", errWindow:"A Transitous csak {from} és {to} között rendelkezik menetrenddel. Válassz egy dátumot ezen belül.",
 srcTimetables:"Menetrendek", srcSources:"adatforrások", srcMap:"Térképadatok", srcOsm:"OpenStreetMap közreműködők",
 irNotValid:"A bérlet nem érvényes: {list}", travelDaysN:{one:"{n} utazási nap", other:"{n} utazási nap"},
 resReqOn:{one:"helyjegy kötelező {n} vonaton ({why})", other:"helyjegy kötelező {n} vonaton ({why})"},

@@ -29,7 +29,7 @@ daysN:{one:"{n} gün", other:"{n} gün"}, seePrices:"Fiyatları gör", buysN:{on
 best:"Tercihlerinize göre en iyisi", fewest:"En az zahmet", changesN:{one:"{n} aktarma", other:"{n} aktarma"}, direct:"Aktarmasız",
 nightTrain:"Gece treni", stationNight:"İstasyonda gece", shortX:"Şirketler arası kısa aktarma",
 resultsHint:"Saatler yereldir. “Fiyatları gör” demiryolu şirketinin kendi aramasını açar. Birden çok satın almalı yolculuklarda her bilet için bir bağlantı vardır.",
-failed:"Arama başarısız", checkNet:"Bağlantınızı kontrol edip tekrar deneyin.", retry:"Tekrar dene", errApi:"Transitous yanıtı: {s}",
+failed:"Arama başarısız", checkNet:"Bağlantınızı kontrol edip tekrar deneyin.", retry:"Tekrar dene", errApi:"Transitous yanıtı: {s}", errWindow:"Transitous’ta yalnızca {from} ile {to} arasındaki tarifeler var. Lütfen bu aralıkta bir tarih seçin.",
 srcTimetables:"Tarifeler", srcSources:"veri kaynakları", srcMap:"Harita verileri", srcOsm:"OpenStreetMap katkıcıları",
 irNotValid:"Paso geçerli değil: {list}", travelDaysN:{one:"{n} seyahat günü", other:"{n} seyahat günü"},
 resReqOn:{one:"{n} trende rezervasyon zorunlu ({why})", other:"{n} trende rezervasyon zorunlu ({why})"},

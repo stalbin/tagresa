@@ -29,7 +29,7 @@ daysN:{one:"{n} dzień", few:"{n} dni", many:"{n} dni", other:"{n} dnia"}, seePr
 best:"Najlepsze według preferencji", fewest:"Najmniej kłopotu", changesN:{one:"{n} przesiadka", few:"{n} przesiadki", many:"{n} przesiadek", other:"{n} przesiadki"}, direct:"Bezpośrednio",
 nightTrain:"Pociąg nocny", stationNight:"Noc na stacji", shortX:"Krótka przesiadka między przewoźnikami",
 resultsHint:"Godziny są lokalne. „Zobacz ceny” otwiera wyszukiwarkę przewoźnika. Przy podróżach z kilkoma zakupami jest jeden link na bilet.",
-failed:"Wyszukiwanie nie powiodło się", checkNet:"Sprawdź połączenie i spróbuj ponownie.", retry:"Spróbuj ponownie", errApi:"Transitous odpowiedział {s}",
+failed:"Wyszukiwanie nie powiodło się", checkNet:"Sprawdź połączenie i spróbuj ponownie.", retry:"Spróbuj ponownie", errApi:"Transitous odpowiedział {s}", errWindow:"Transitous ma rozkłady jazdy tylko od {from} do {to}. Wybierz datę z tego zakresu.",
 srcTimetables:"Rozkłady", srcSources:"źródła danych", srcMap:"Dane mapy", srcOsm:"współtwórcy OpenStreetMap",
 irNotValid:"Bilet nieważny: {list}", travelDaysN:{one:"{n} dzień podróży", few:"{n} dni podróży", many:"{n} dni podróży", other:"{n} dnia podróży"},
 resReqOn:{one:"rezerwacja obowiązkowa w {n} pociągu ({why})", few:"rezerwacja obowiązkowa w {n} pociągach ({why})", many:"rezerwacja obowiązkowa w {n} pociągach ({why})", other:"rezerwacja obowiązkowa w {n} pociągu ({why})"},

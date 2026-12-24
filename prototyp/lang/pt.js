@@ -29,7 +29,7 @@ daysN:{one:"{n} dia", other:"{n} dias"}, seePrices:"Ver preços", buysN:{one:"{n
 best:"O melhor para as suas preferências", fewest:"O mais simples", changesN:{one:"{n} mudança", other:"{n} mudanças"}, direct:"Direto",
 nightTrain:"Comboio noturno", stationNight:"Noite na estação", shortX:"Mudança curta entre empresas",
 resultsHint:"As horas são locais. «Ver preços» abre a pesquisa da própria empresa ferroviária. Viagens com várias compras mostram um link por bilhete.",
-failed:"Não foi possível pesquisar", checkNet:"Verifique a ligação e tente novamente.", retry:"Tentar novamente", errApi:"O Transitous respondeu {s}",
+failed:"Não foi possível pesquisar", checkNet:"Verifique a ligação e tente novamente.", retry:"Tentar novamente", errApi:"O Transitous respondeu {s}", errWindow:"O Transitous só tem horários de {from} a {to}. Escolha uma data nesse intervalo.",
 srcTimetables:"Horários", srcSources:"fontes de dados", srcMap:"Dados do mapa", srcOsm:"contribuidores do OpenStreetMap",
 irNotValid:"O passe não é válido em: {list}", travelDaysN:{one:"{n} dia de viagem", other:"{n} dias de viagem"},
 resReqOn:{one:"reserva obrigatória em {n} comboio ({why})", other:"reserva obrigatória em {n} comboios ({why})"},

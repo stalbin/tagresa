@@ -29,7 +29,7 @@ daysN:{one:"{n} jum", two:"{n} jumejn", few:"{n} ijiem", many:"{n}-il jum", othe
 best:"L-aħjar skont il-preferenzi tiegħek", fewest:"L-inqas inkwiet", changesN:{one:"{n} bidla", two:"{n} bidliet", few:"{n} bidliet", many:"{n}-il bidla", other:"{n} bidla"}, direct:"Dirett",
 nightTrain:"Ferrovija tal-lejl", stationNight:"Lejl fl-istazzjon", shortX:"Bidla qasira bejn kumpaniji",
 resultsHint:"Il-ħinijiet huma lokali. “Ara l-prezzijiet” jiftaħ it-tfittxija tal-kumpanija stess. Għal vjaġġi b’aktar minn xiri wieħed hemm link wieħed għal kull biljett.",
-failed:"It-tfittxija falliet", checkNet:"Iċċekkja l-konnessjoni u erġa’ pprova.", retry:"Erġa’ pprova", errApi:"Transitous wieġeb {s}",
+failed:"It-tfittxija falliet", checkNet:"Iċċekkja l-konnessjoni u erġa’ pprova.", retry:"Erġa’ pprova", errApi:"Transitous wieġeb {s}", errWindow:"Transitous għandu skedi biss minn {from} sa {to}. Agħżel data f’dan il-perjodu.",
 srcTimetables:"Skedi", srcSources:"sorsi tad-data", srcMap:"Data tal-mappa", srcOsm:"il-kontributuri ta’ OpenStreetMap",
 irNotValid:"Il-pass mhuwiex validu: {list}", travelDaysN:{one:"{n} jum ta’ vjaġġ", two:"{n} jumejn ta’ vjaġġ", few:"{n} ijiem ta’ vjaġġ", many:"{n}-il jum ta’ vjaġġ", other:"{n} jum ta’ vjaġġ"},
 resReqOn:{one:"riżervazzjoni obbligatorja f’{n} ferrovija ({why})", two:"riżervazzjoni obbligatorja f’{n} ferroviji ({why})", few:"riżervazzjoni obbligatorja f’{n} ferroviji ({why})", many:"riżervazzjoni obbligatorja f’{n}-il ferrovija ({why})", other:"riżervazzjoni obbligatorja f’{n} ferrovija ({why})"},

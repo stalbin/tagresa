@@ -29,7 +29,7 @@ daysN:{one:"{n} jour", other:"{n} jours"}, seePrices:"Voir les prix", buysN:{one
 best:"Le meilleur selon vos préférences", fewest:"Le plus simple", changesN:{one:"{n} correspondance", other:"{n} correspondances"}, direct:"Direct",
 nightTrain:"Train de nuit", stationNight:"Nuit en gare", shortX:"Correspondance courte entre compagnies",
 resultsHint:"Les heures sont locales. « Voir les prix » ouvre la recherche de la compagnie ferroviaire. Les trajets avec plusieurs achats affichent un lien par billet.",
-failed:"Recherche impossible", checkNet:"Vérifiez la connexion et réessayez.", retry:"Réessayer", errApi:"Transitous a répondu {s}",
+failed:"Recherche impossible", checkNet:"Vérifiez la connexion et réessayez.", retry:"Réessayer", errApi:"Transitous a répondu {s}", errWindow:"Transitous n’a des horaires que du {from} au {to}. Choisissez une date dans cet intervalle.",
 srcTimetables:"Horaires", srcSources:"sources de données", srcMap:"Données cartographiques", srcOsm:"contributeurs d’OpenStreetMap",
 irNotValid:"Pass non valable ici : {list}", travelDaysN:{one:"{n} jour de voyage", other:"{n} jours de voyage"},
 resReqOn:{one:"réservation obligatoire dans {n} train ({why})", other:"réservation obligatoire dans {n} trains ({why})"},

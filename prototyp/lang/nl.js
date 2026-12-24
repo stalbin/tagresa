@@ -29,7 +29,7 @@ daysN:{one:"{n} dag", other:"{n} dagen"}, seePrices:"Prijzen bekijken", buysN:{o
 best:"Beste volgens je wensen", fewest:"Minste gedoe", changesN:{one:"{n} overstap", other:"{n} overstappen"}, direct:"Rechtstreeks",
 nightTrain:"Nachttrein", stationNight:"Nacht op het station", shortX:"Korte overstap tussen bedrijven",
 resultsHint:"De tijden zijn lokaal. ‘Prijzen bekijken’ opent de zoekfunctie van het spoorbedrijf zelf. Reizen met meerdere aankopen tonen één link per kaartje.",
-failed:"Zoeken mislukt", checkNet:"Controleer je verbinding en probeer het opnieuw.", retry:"Opnieuw proberen", errApi:"Transitous antwoordde {s}",
+failed:"Zoeken mislukt", checkNet:"Controleer je verbinding en probeer het opnieuw.", retry:"Opnieuw proberen", errApi:"Transitous antwoordde {s}", errWindow:"Transitous heeft alleen dienstregelingen van {from} tot {to}. Kies een datum daartussen.",
 srcTimetables:"Dienstregelingen", srcSources:"gegevensbronnen", srcMap:"Kaartgegevens", srcOsm:"OpenStreetMap-bijdragers",
 irNotValid:"De pass is niet geldig in {list}", travelDaysN:{one:"{n} reisdag", other:"{n} reisdagen"},
 resReqOn:{one:"reservering verplicht in {n} trein ({why})", other:"reservering verplicht in {n} treinen ({why})"},

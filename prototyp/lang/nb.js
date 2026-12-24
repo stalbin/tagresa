@@ -29,7 +29,7 @@ daysN:{one:"{n} dag", other:"{n} dager"}, seePrices:"Se priser", buysN:{one:"{n}
 best:"Best etter dine ønsker", fewest:"Minst styr", changesN:{one:"{n} bytte", other:"{n} bytter"}, direct:"Direkte",
 nightTrain:"Nattog", stationNight:"Natt på stasjon", shortX:"Kort bytte mellom selskaper",
 resultsHint:"Tidene er lokale. «Se priser» åpner togselskapets eget søk. Reiser med flere kjøp viser én lenke per billett.",
-failed:"Kunne ikke søke", checkNet:"Sjekk nettet og prøv igjen.", retry:"Prøv igjen", errApi:"Transitous svarte {s}",
+failed:"Kunne ikke søke", checkNet:"Sjekk nettet og prøv igjen.", retry:"Prøv igjen", errApi:"Transitous svarte {s}", errWindow:"Transitous har bare rutetider fra {from} til {to}. Velg en dato innimellom.",
 srcTimetables:"Rutetider", srcSources:"datakilder", srcMap:"Kartdata", srcOsm:"OpenStreetMap-bidragsytere",
 irNotValid:"Passet gjelder ikke i {list}", travelDaysN:{one:"{n} reisedag", other:"{n} reisedager"},
 resReqOn:{one:"plassbillett kreves på {n} tog ({why})", other:"plassbillett kreves på {n} tog ({why})"},
