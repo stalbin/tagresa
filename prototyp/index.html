@@ -34,12 +34,16 @@ header{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1
 header h1{font-size:17px;margin:0;flex:1}
 .iconbtn{background:none;border:0;color:var(--text);font-size:20px;width:36px;height:36px;border-radius:10px;cursor:pointer}
 .iconbtn:hover{background:var(--surface)}
-#heart{color:#c2410c}
+.tipline{text-align:center;margin:14px 0 4px}
 main{flex:1;overflow-y:auto;padding:16px}
 .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
 .field{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;position:relative}
 .field small{display:block;color:var(--muted);font-size:12px}
 .field input,.field select{border:0;background:none;color:var(--text);font:inherit;font-size:16px;width:100%;padding:2px 0;outline:none}
+/* Datumfältet visar datumet i appens språk; telefonens datumväljare ligger osynlig ovanpå (annars följer formatet telefonens språk, t.ex. 01/05/2027 i tyskt läge) */
+.datef .dateval{font-size:16px;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datef input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}
+.datef input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;cursor:pointer}
 .sugg{position:absolute;left:0;right:0;top:100%;background:var(--phone);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:5;margin-top:4px;overflow:hidden}
 .sugg div{padding:10px 12px;cursor:pointer}.sugg div:hover{background:var(--surface)}
 .sugg span{color:var(--muted);font-size:13px}
@@ -138,7 +142,6 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
 .spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
-.dummy{font-size:11px;text-align:center;color:var(--muted);padding:6px;border-top:1px solid var(--line)}
 .seenask{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:13px}
 </style>
 </head>
@@ -146,11 +149,10 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
 <div class="phone">
   <header>
     <button class="iconbtn" id="back" data-ta="back" aria-label="Tillbaka" style="visibility:hidden">←</button>
-    <h1 id="title">Ny resa</h1>
-    <span><button class="iconbtn" id="heart" data-ta="tipTitle" aria-label="Ge en dricks">♡</button><button class="iconbtn" id="info" data-ta="about" aria-label="Om appen">ⓘ</button><button class="iconbtn" id="gear" data-ta="settings" aria-label="Inställningar">⚙</button></span>
+    <h1 id="title"></h1>
+    <span><button class="iconbtn" id="info" data-ta="about" aria-label="Om appen">ⓘ</button><button class="iconbtn" id="gear" data-ta="settings" aria-label="Inställningar">⚙</button></span>
   </header>
   <main id="main"></main>
-  <div class="dummy" data-t="dummy">Prototyp. Riktiga tidtabeller via Transitous; priser finns bara i exemplet Bergen → Madrid. Inga riktiga köp.</div>
 
   <div class="sheet" id="sheet">
     <div class="panel">
@@ -363,7 +365,7 @@ function irCategory(age){ if(age<4) return "infant"; if(age<12) return "child"; 
 const IR_NAMES = new Proxy({}, {get:(o,k)=>t("ir_"+String(k))});
 const IR_BOOKING_FEE = 2; // EUR per tåg som bokas via Interrail
 
-// Länder (ISO 3166) med svenska namn. "XX" = bor utanför Europa och behöver Eurail i stället.
+// Länder (ISO 3166) med svenska namn. "XX" = bor utanför Europa (ingen hemlandsregel; köper i Interrails internationella butik).
 // Interrails 33 länder plus övriga europeiska länder vars invånare kan köpa Interrail. Namnen på appens språk (Intl.DisplayNames).
 const COUNTRIES = Object.fromEntries(["SE","NO","DK","FI","IS","DE","NL","BE","LU","FR","ES","PT","IT","MT","CH","LI","AT","PL","CZ","SK","HU","SI","HR","BA","RS","ME","MK","AL","RO","BG","GR","CY","TR","IE","GB","EE","LV","LT","UA","MD","XX"].map(c=>[c, regionName(c)]));
 // Standard: regionen i telefonens språkinställning (t.ex. hu-HU → Ungern), annars Sverige
@@ -649,7 +651,6 @@ const IN_APP = location.protocol==="file:" || location.hostname==="appassets.and
 // iOS-appen läser sidan som fil och har en dricksknapp via App Store (Apple tillåter inte länkar till egna donationer);
 // Android-appen och webben visar i stället länken till GitHub Sponsors.
 const IS_IOS = location.protocol==="file:" && !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tip);
-if(IN_APP) document.querySelectorAll(".dummy").forEach(e=>e.style.display="none");
 const isDemoTrip = () => !IN_APP && LANG==="sv" && state.from && state.to && state.from.c==="NO" && norm(state.from.name).startsWith("bergen") && state.to.c==="ES" && norm(state.to.name).startsWith("madrid");
 
 function render(){
@@ -669,7 +670,7 @@ function renderSearch(){
     <div style="display:flex;justify-content:flex-end;margin:-8px 4px -4px"><button class="iconbtn" id="swap" aria-label="${t("swap")}" title="${t("swap")}">⇅</button></div>
     <div class="field"><small>${t("to")}</small><input id="to" value="${disp(state.to)}" placeholder="${t("placeholder")}" autocomplete="off" spellcheck="false"><div class="sugg" id="sto" hidden></div></div>
     <div class="row">
-      <div class="field"><small>${t("date")}</small><input type="date" id="date" value="${state.date}" min="${dateMin()}"${dateMax()?` max="${dateMax()}"`:""}></div>
+      <div class="field datef"><small>${t("date")}</small><div class="dateval" id="dateval" aria-hidden="true">${dateShort(state.date)}</div><input type="date" id="date" aria-label="${t("date")}" value="${state.date}" min="${dateMin()}"${dateMax()?` max="${dateMax()}"`:""}></div>
       <div class="field"><small>${t("cls")}</small><div class="seg" id="cls"><button data-c="2" class="${state.cls===2?'on':''}">${t("cls2")}</button><button data-c="1" class="${state.cls===1?'on':''}">${t("cls1")}</button></div></div>
     </div>
     <div class="field" id="travField" style="cursor:pointer"><small>${t("travellers")}</small><div>${travSummary()} <span style="color:var(--accent)">›</span></div></div>
@@ -679,7 +680,7 @@ function renderSearch(){
     <div class="field"><small>${t("xfer")}</small><select id="xfer">${[10,30,45,60].map(m=>`<option value="${m}" ${(state.xfer||10)===m?"selected":""}>${m===10?t("xferShort"):t("xferMin",{m})}</option>`).join("")}</select></div>
     <button class="btn" id="go">${t("search")}</button>
     <p class="hint">${(h=>IN_APP?h.replace(/\s*[^.!?。]*Bergen[^.!?。]*[.!?。]?\s*$/,""):h)(t("searchHint",{n:ST.length.toLocaleString(LOCALE), link:'<a href="https://transitous.org/" target="_blank" rel="noopener" style="color:var(--accent)">Transitous</a>'}))}</p>`;
-  $("date").onchange=e=>{ if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)) state.date=e.target.value; else e.target.value=state.date; };   // "Rensa" i Androids datumväljare ger tomt värde
+  $("date").onchange=e=>{ if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)) state.date=e.target.value; else e.target.value=state.date; $("dateval").textContent=dateShort(state.date); };   // "Rensa" i Androids datumväljare ger tomt värde
   $("wish").onchange=e=>{ state.wish=e.target.value; };
   $("xfer").onchange=e=>{ state.xfer=+e.target.value; save(); };
   $("tkind").onchange=e=>{ state.irPass=e.target.value==="1"; $("tkhint").hidden=!state.irPass; save(); };   // samma val som Interrail under Inställningar
@@ -778,11 +779,11 @@ const MODES = [...RAIL,"SUBURBAN","SUBWAY","TRAM","FERRY"].join(",");   // tunne
 // Åland och Norges kustfärjor (Hurtigruten, Bodø–Lofoten). De stora internationella linjerna saknas; de visas som tips (FERRIES nedan).
 const isFerry = l => l.mode==="FERRY";
 const LONG = ["HIGHSPEED_RAIL","LONG_DISTANCE","NIGHT_RAIL"];
-const tcache = new Map();
+const tcache = new Map(), tdone = new Map();   // tdone: färdiga svar, som följer med vid språkbyte
 let liveToken = 0;
 function tget(path){
   if(tcache.has(path)) return tcache.get(path);
-  const p = fetch(TRANSITOUS+path).then(r=>r.ok ? r.json() : apiError(r));
+  const p = fetch(TRANSITOUS+path).then(r=>r.ok ? r.json() : apiError(r)).then(j=>(tdone.set(path,j), j));
   tcache.set(path,p); p.catch(()=>tcache.delete(path));
   return p;
 }
@@ -795,6 +796,7 @@ let TT_WIN = null;
 try{ TT_WIN = JSON.parse(localStorage.getItem("tagresa-ttwin")||"null"); if(!TT_WIN || TT_WIN.at < ymdAdd(todayYMD(),-3)) TT_WIN = null; }catch(e){}
 const dateMin = () => TT_WIN && TT_WIN.from > todayYMD() ? TT_WIN.from : todayYMD();
 const dateMax = () => TT_WIN ? TT_WIN.to : "";
+const dateShort = ymd => safeIntl(()=>tfmt(ymd+"T12:00:00Z","UTC",{weekday:"short",day:"numeric",month:"short",year:"numeric"},LOCALE), ymd);
 const dateTxt = ymd => tfmt(ymd+"T12:00:00Z","UTC",{day:"numeric",month:"long",year:"numeric"},LOCALE);
 function apiError(r){
   return r.text().catch(()=>"").then(txt=>{
@@ -1066,6 +1068,7 @@ function rankLive(list){
   list.forEach(a=>a.best = a===best);
   return list.sort((a,b)=>new Date(a.first.startTime)-new Date(b.first.startTime));
 }
+const tipLine = () => `<p class="hint tipline"><a href="#" data-tipline style="color:var(--accent)">☕ ${t("tipAsk")} ${t("tipTitle")} ›</a></p>`;
 const SRC = `<p class="src">${t("srcTimetables")}: <a href="https://transitous.org/" target="_blank" rel="noopener">Transitous</a> (<a href="https://transitous.org/sources/" target="_blank" rel="noopener">${t("srcSources")}</a>) · ${t("srcMap")} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${t("srcOsm")}</a></p>`;
 
 function viewToggle(){
@@ -1124,6 +1127,10 @@ async function renderLiveResults(demo){
       bindView(); return;
     }
     state.liveList = list;
+    if(state.reopen!=null){   // efter språkbyte: öppna samma resa igen
+      const a = list.find(x=>x.key===state.reopen); state.reopen = null;
+      if(a){ state.liveIt = a; state.screen = "live"; render(); return; }
+    }
     // Genvägar högst upp till rutorna under resultaten (färjor och vackrare vägar)
     const shownSc = new Set(list.flatMap(a=>scenicOf(a).map(s=>s.n)));
     const tops = [ferryTips(state.from, state.to).length ? `<a href="#ferries" data-jump="ferries" style="color:var(--accent)">⛴️ ${t("ferryTitle")} ↓</a>` : "",
@@ -1150,7 +1157,7 @@ async function renderLiveResults(demo){
         <div class="ops">${a.ops.join(" · ")}</div>
         ${state.irPass?`<div class="irline" data-ir="${i}">${irCardLine(a)}</div>`:''}
       </div>`;}).join("") +
-      ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(shownSc) + `<p class="hint">${t("resultsHint")} ${qBtn(3)}</p>` + SRC;
+      ferryTipsHTML(state.from, state.to) + scenicDetoursHTML(shownSc) + `<p class="hint">${t("resultsHint")} ${qBtn(3)}</p>` + tipLine() + SRC;
     bindView();
     document.querySelectorAll("[data-jump]").forEach(l=>l.onclick=e=>{ e.preventDefault(); const b=$(l.dataset.jump); if(b) b.scrollIntoView({block:"start", behavior:"smooth"}); });
     document.querySelectorAll(".seeprice").forEach(l=>l.onclick=e=>{
@@ -1192,7 +1199,7 @@ function stationAt0(stop){
   const par = best && best.p ? ST_BY_ID.get(best.p) : null;
   const city = par ? par.local : null, cityFr = par ? (par.fr||par.local) : null;
   const mav = (/(?:^|[_:-])(?:00)?(55\d{5})(?:_\d+)?$/.exec(stop.stopId||"")||[])[1];
-  return {c, mav: mav ? "00"+mav : null, uic: (best&&best.u) || 0, eva: m ? +m[1] : (best&&(best.eva||best.u)) || 0, crs: (best&&best.crs) || null, name: best?best.name:stop.name, local: best?best.local:stop.name, city: city || (best?best.local:stop.name), cityFr: cityFr || city || (best?best.local:stop.name)};
+  return {c, at: best ? `${best.lat},${best.lon}` : null, mav: mav ? "00"+mav : null, uic: (best&&best.u) || 0, eva: m ? +m[1] : (best&&(best.eva||best.u)) || 0, crs: (best&&best.crs) || null, name: best?best.name:stop.name, local: best?best.local:stop.name, city: city || (best?best.local:stop.name), cityFr: cityFr || city || (best?best.local:stop.name)};
 }
 // sj.se godtar bara SJ:s exakta stationsnamn (annars töms båda fälten): "Umeå Central", "Kiruna station", "Boden C/Resecentrum",
 // "Abisko Östra station". Transitous skriver "Umeå Centralstation", "Kiruna station", "Abisko östra station" (kontrollerat 14 dec 2026).
@@ -1780,6 +1787,10 @@ function priceParts(a){
 // Passpriser: ordinarie 2026 från interrail.com (PASSES ovan). Resdagar och platskrav räknas ur resplanen.
 // Platsavgifter per tåg finns inte i appen, så de visas som "tillkommer" – aldrig som påhittade belopp.
 const IR_URL = "https://www.interrail.com/en/interrail-passes/global-pass";
+// Eurail heter Interrail sedan september 2026. Den som bor utanför Europa köper passet i Interrails internationella butik
+// (eurail.com skickar dit, kontrollerat 29 dec 2026).
+const IR_URL_INT = "https://www.interrail.com/en-int/interrail-passes/global-pass";
+const passURL = () => state.home==="XX" ? IR_URL_INT : IR_URL;
 const IR_RES_URL = "https://www.interrail.com/en/plan-your-trip/reservations";
 // Länder med tåg i appen där Interrail inte gäller (Interrails 33 länder, kontrollerat 13 dec 2026).
 const IR_OUT = {UA:"Ukraina", MD:"Moldavien", GE:"Georgien", AM:"Armenien", AZ:"Azerbajdzjan", BY:"Belarus", RU:"Ryssland"};
@@ -1955,7 +1966,7 @@ function irBoxHTML(a, parts){
       <p>${t("passNote")}</p>
     </details>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-      <a class="btn" style="flex:1;text-align:center;text-decoration:none" href="${IR_URL}" target="_blank" rel="noopener">${t("buyPass")} ›</a>
+      <a class="btn" style="flex:1;text-align:center;text-decoration:none" href="${passURL()}" target="_blank" rel="noopener">${t("buyPass")} ›</a>
       ${ir.res.length?`<a class="btn secondary" style="flex:1;text-align:center;text-decoration:none" href="${IR_RES_URL}" target="_blank" rel="noopener">${t("resLink")} ›</a>`:''}
     </div>`;
 }
@@ -1976,21 +1987,27 @@ window.addEventListener("focus", backFromSeller);
 // 2) en ny sökning där resor med just det tåget tas bort.
 const trainNum = l => ((l.displayName||l.tripShortName||l.routeShortName||"").match(/\d+/)||[""])[0];
 const sameTrain = (x, l) => x.tripId===l.tripId || (x.startTime===l.startTime && (trainNum(x)===trainNum(l) || x.endTime===l.endTime));
-const legPlace = s => s.stopId || `${s.lat},${s.lon}`;
+// Alternativen söks från stationens läge, inte från just den hållplatsen: Transitous har ofta flera hållplatser för samma station från olika
+// tidtabeller ("Berlin Hauptbahnhof" och "S+U Berlin Hauptbahnhof"), och ett tåg från den andra hittades inte (Testerbee, 29 dec 2026).
+// Sökningen utgår från stationens läge i Trainlines data, och tåg i resultatlistan mellan samma stationer tas också med
+// (Transitous hittar inte alltid den andra tidtabellens hållplats vid målet, t.ex. "Wien Hbf" och "Wien Hauptbahnhof").
+const legStation = s => stationAt(s).at || `${s.lat},${s.lon}`;
+const stKey = s => { const st = stationAt(s); return st.uic || st.at || s.name; };
 async function legAlternatives(a, i){
   const l = a.legs[i], prev = a.legs[i-1], next = a.legs[i+1], xfer = (state.xfer||10)*60000;
   const ms = x => new Date(x).getTime();
   const t0 = prev ? ms(prev.endTime)+xfer : ms(l.startTime)-6*3600e3;     // första tåget: även tidigare avgångar samma dag
-  const q = new URLSearchParams({fromPlace:legPlace(l.from), toPlace:legPlace(l.to), time:new Date(t0).toISOString(), transitModes:MODES,
-    maxTransfers:"0", numItineraries:"10", maxPreTransitTime:"600", maxPostTransitTime:"600"});
+  const q = new URLSearchParams({fromPlace:legStation(l.from), toPlace:legStation(l.to), time:new Date(t0).toISOString(), transitModes:MODES,
+    maxTransfers:"0", numItineraries:"10", maxPreTransitTime:"600", maxPostTransitTime:"600", maxDirectTime:"0"});
   const j = latinizePlan(await tget("/api/v5/plan?"+q));
   const seen = new Set(), out = [];
-  for(const it of j.itineraries||[]){
-    const tl = it.legs.filter(x=>x.mode!=="WALK"); if(tl.length!==1) continue;
-    const x = tl[0];
+  const fromApi = (j.itineraries||[]).map(it=>it.legs.filter(x=>x.mode!=="WALK")).filter(tl=>tl.length===1).map(tl=>tl[0]);
+  const fk = stKey(l.from), tk = stKey(l.to);
+  const fromList = (state.liveList||[]).flatMap(b=>b.legs).filter(x=>stKey(x.from)===fk && stKey(x.to)===tk);
+  for(const x of [...fromApi, ...fromList]){
     if(sameTrain(x,l) || ms(x.startTime)<t0 || dayKey(x.startTime,x.from.tz)!==dayKey(l.startTime,l.from.tz)) continue;
     const k = x.startTime.slice(0,16); if(seen.has(k)) continue; seen.add(k);
-    out.push({x, fits: !next || ms(x.endTime)+xfer <= ms(next.startTime)});
+    out.push({x, fits: next ? ms(x.endTime)+xfer <= ms(next.startTime) : null});   // null: inget nästa tåg att hinna till
   }
   return out.sort((u,v)=>ms(u.x.startTime)-ms(v.x.startTime)).slice(0,8);
 }
@@ -2004,7 +2021,7 @@ async function fillFull(det, a){
     const alts = await legAlternatives(a, i);
     box.innerHTML = `<p style="margin:6px 0">${t("fullNote")}</p>
       <p style="margin:8px 0 4px;color:var(--text)"><strong>${t("fullOther")}</strong></p>
-      ${alts.length ? `<ul class="irlist">${alts.map(({x,fits})=>`<li><span>${hm(x.startTime,x.from.tz)} → ${hm(x.endTime,x.to.tz)} <span class="orig">${trainLabel(x)}</span></span><span class="orig" style="text-align:end">${fits?"✅ "+t("fullFits"):"⚠️ "+t("fullNoFit")}</span></li>`).join("")}</ul>` : `<p style="margin:4px 0">${t("fullNone")}</p>`}
+      ${alts.length ? `<ul class="irlist">${alts.map(({x,fits})=>`<li><span>${hm(x.startTime,x.from.tz)} → ${hm(x.endTime,x.to.tz)} <span class="orig">${trainLabel(x)}</span></span>${fits==null ? "" : `<span class="orig" style="text-align:end">${fits?"✅ "+t("fullFits"):"⚠️ "+t("fullNoFit")}</span>`}</li>`).join("")}</ul>` : `<p style="margin:4px 0">${t("fullNone")}</p>`}
       <button class="btn secondary" style="margin-top:8px;width:100%" data-avoid="${i}">${t("fullAvoid")} ›</button>`;
     box.querySelector("[data-avoid]").onclick = ()=>{
       state.avoid = {tripId:l.tripId, start:l.startTime, end:l.endTime, num:trainNum(l), label:`${hm(l.startTime,l.from.tz)} ${l.displayName||l.routeShortName||trainLabel(l)}`};
@@ -2052,7 +2069,7 @@ function renderLiveDetail(){
         ${seenInput(a,x,idx+"-"+j)}<div class="seenask" id="ask${idx}-${j}" hidden>${t("askPrice",{seller:x.seller||latinTxt(x.op)})}</div></div>`).join("")}</div>`:''}
       ${seenInput(a,p,idx)}<div class="seenask" id="ask${idx}" hidden>${t("askPrice",{seller:p.seller||latinTxt(p.op)})}</div></div>`).join("")}
     ${parts.some(p=>p.local)?`<p class="why">${t("localNotIncl")}</p>`:""}
-  </div>` + `<div class="ir" id="plist">${priceListHTML(a,parts)}</div>` + `<div class="ir" id="irbox">${irBoxHTML(a,parts)}</div>` + SRC;
+  </div>` + `<div class="ir" id="plist">${priceListHTML(a,parts)}</div>` + `<div class="ir" id="irbox">${irBoxHTML(a,parts)}</div>` + tipLine() + SRC;
   $("main").innerHTML = html;
   const bindList = ()=>document.querySelectorAll("#plist [data-goto]").forEach(li=>li.onclick=()=>focusSeen(li.dataset.goto));
   const upd = ()=>{ const det=$("irDetails"); state.openIR = det ? det.open : false; $("plist").innerHTML = priceListHTML(a,parts); bindList(); $("irbox").innerHTML = irBoxHTML(a,parts); bindIr(); };
@@ -2150,7 +2167,27 @@ function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("sho
 $("back").onclick=()=>{ state.screen = (state.screen==="detail"||state.screen==="live") ? "results" : "search"; render(); };
 $("cur").innerHTML = DISPLAY_CURS.map(c=>`<option value="${c}">${curName(c)} (${c})</option>`).join("");
 $("lang").innerHTML = Object.keys(LANG_NAMES).filter(l=>I18N[l]).map(l=>`<option value="${l}" ${l===LANG?"selected":""}>${LANG_NAMES[l]}</option>`).join("");
-$("lang").onchange=e=>{ try{ localStorage.setItem("tagresa-lang", e.target.value); }catch(err){} location.reload(); };
+// Språkbyte laddar om sidan, eftersom alla texter byggs med det valda språket. Formuläret, den öppna resan, inskrivna priser
+// och Transitous svar sparas i sessionStorage, så att resenären kommer tillbaka till samma ställe (Testerbee, 29 dec 2026).
+const RELANG = "tagresa-relang";
+$("lang").onchange=e=>{
+  try{ localStorage.setItem("tagresa-lang", e.target.value); }catch(err){}
+  const keep = {from:state.from&&state.from.id, to:state.to&&state.to.id, wish:state.wish, date:state.date, via:state.via, avoid:state.avoid,
+    screen:state.screen, live:state.screen==="live"&&state.liveIt ? state.liveIt.key : null, seen:state.seen||null, cache:[...tdone]};
+  try{ sessionStorage.setItem(RELANG, JSON.stringify(keep)); }
+  catch(err){ try{ keep.cache=[]; sessionStorage.setItem(RELANG, JSON.stringify(keep)); }catch(e2){} }   // för stort: sök igen i stället
+  location.reload();
+};
+try{
+  const k = JSON.parse(sessionStorage.getItem(RELANG)||"null"); sessionStorage.removeItem(RELANG);
+  if(k){
+    for(const [path,j] of k.cache||[]){ tdone.set(path,j); tcache.set(path,Promise.resolve(j)); }
+    state.from = ST_BY_ID.get(k.from)||null; state.to = ST_BY_ID.get(k.to)||null;
+    if(k.wish) state.wish = k.wish; if(k.date) state.date = k.date; if(k.seen) state.seen = k.seen;
+    state.via = k.via||null; state.avoid = k.avoid||null;
+    if(state.from && state.to && (k.screen==="results" || k.screen==="live")){ state.view = "live"; state.screen = "results"; state.reopen = k.live; }
+  }
+}catch(e){}
 document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
 document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.ta)));
 if(LANG!=="sv") $("prefField").style.display="none";            // föredragen biljettsajt gäller bara exemplet med priser (svenska)
@@ -2295,7 +2332,8 @@ function openInfo(sec){
   if(sec){ const h=$("ih"+sec); if(h) pn.scrollTop = h.offsetTop - pn.offsetTop - 8; }   // ?-knapparna öppnar rätt avsnitt
 }
 $("info").onclick=()=>openInfo();
-$("heart").onclick=()=>openInfo(12);
+// Dricksen ligger som en rad under resultaten och i en öppen resa, inte i sidhuvudet: där lästes ♡ som "spara" (Testerbee, 29 dec 2026).
+document.addEventListener("click", e=>{ const a = e.target.closest && e.target.closest("[data-tipline]"); if(a){ e.preventDefault(); openInfo(12); } });
 document.addEventListener("click", e=>{ const q=e.target.closest("[data-help]"); if(q){ e.preventDefault(); openInfo(+q.dataset.help); } });
 function qBtn(sec){ return `<a href="#" class="qbtn" data-help="${sec}" aria-label="${t("about")}">?</a>`; }
 $("iclose").onclick=()=>$("isheet").classList.remove("open");
