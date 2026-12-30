@@ -2,11 +2,13 @@
 # Båda startas för hand i Codemagic (Start new build → välj arbetsflöde). GitHub Actions finns kvar och påverkas inte.
 #
 # Att ställa in en gång i Codemagic (Team settings):
-#  1. Integrations → Developer Portal / App Store Connect → Connect: lägg in App Store Connect API-nyckeln
-#     (.p8, Key ID, Issuer ID) och döp den till  locomotion_asc
-#  2. Code signing identities → iOS certificates → Generate (Apple Distribution) via nyckeln ovan,
-#     sedan iOS provisioning profiles → Fetch profiles → välj App Store-profilen för com.claraverba.tagresa
-#  3. Code signing identities → Android keystores → ladda upp uppladdningsnyckeln (.jks) med lösenord och alias,
+#  1. Appen → Environment variables, gruppen  app_store  (alla som Secret):
+#       APP_STORE_CONNECT_KEY_IDENTIFIER  Key ID för App Store Connect API-nyckeln
+#       APP_STORE_CONNECT_ISSUER_ID       Issuer ID
+#       APP_STORE_CONNECT_PRIVATE_KEY     hela innehållet i AuthKey_….p8
+#       CERTIFICATE_PRIVATE_KEY           en RSA-nyckel (PEM) som distributionscertifikatet skapas med
+#     Certifikat och App Store-profil hämtas eller skapas automatiskt vid bygget.
+#  2. Code signing identities → Android keystores → ladda upp uppladdningsnyckeln (.jks) med lösenord och alias,
 #     reference name  locomotion_upload
 #
 # Inget laddas upp till Play härifrån: .aab-filen hämtas under byggets "Artifacts" och laddas upp för hand.
@@ -16,21 +18,22 @@ workflows:
     name: iOS → TestFlight
     max_build_duration: 60
     instance_type: mac_mini_m2
-    integrations:
-      app_store_connect: locomotion_asc
     environment:
       xcode: latest
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.claraverba.tagresa
+      groups:
+        - app_store
     scripts:
       - name: Xcode-projektet (xcodegen)
         working_directory: ios
         script: |
           brew install xcodegen
           xcodegen generate
-      - name: Signeringsprofilerna
-        script: xcode-project use-profiles --project ios/Locomotion.xcodeproj
+      - name: Certifikat och profil
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "com.claraverba.tagresa" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles --project ios/Locomotion.xcodeproj
       - name: Kontrollera webbfilerna
         script: test -f prototyp/index.html && test -f prototyp/stations.js && test -f prototyp/lang/sv.js
       - name: Bygg .ipa
@@ -47,7 +50,9 @@ workflows:
       - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
-        auth: integration
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
         submit_to_testflight: true
 
   android-play:
