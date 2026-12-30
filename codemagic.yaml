@@ -1,0 +1,76 @@
+# Codemagic: bygger Locomotion för iOS (TestFlight) och Android (signerad .aab för Play).
+# Båda startas för hand i Codemagic (Start new build → välj arbetsflöde). GitHub Actions finns kvar och påverkas inte.
+#
+# Att ställa in en gång i Codemagic (Team settings):
+#  1. Integrations → Developer Portal / App Store Connect → Connect: lägg in App Store Connect API-nyckeln
+#     (.p8, Key ID, Issuer ID) och döp den till  locomotion_asc
+#  2. Code signing identities → iOS certificates → Generate (Apple Distribution) via nyckeln ovan,
+#     sedan iOS provisioning profiles → Fetch profiles → välj App Store-profilen för com.claraverba.tagresa
+#  3. Code signing identities → Android keystores → ladda upp uppladdningsnyckeln (.jks) med lösenord och alias,
+#     reference name  locomotion_upload
+#
+# Inget laddas upp till Play härifrån: .aab-filen hämtas under byggets "Artifacts" och laddas upp för hand.
+
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: locomotion_asc
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.claraverba.tagresa
+    scripts:
+      - name: Xcode-projektet (xcodegen)
+        working_directory: ios
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Signeringsprofilerna
+        script: xcode-project use-profiles --project ios/Locomotion.xcodeproj
+      - name: Kontrollera webbfilerna
+        script: test -f prototyp/index.html && test -f prototyp/stations.js && test -f prototyp/lang/sv.js
+      - name: Bygg .ipa
+        script: |
+          # byggnummer = datum och klockslag (UTC), alltid högre än tidigare byggen från GitHub Actions
+          NR=$(date -u +%Y%m%d%H%M)
+          echo "Byggnummer: $NR"
+          xcode-project build-ipa \
+            --project ios/Locomotion.xcodeproj \
+            --scheme Locomotion \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$NR"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android-play:
+    name: Android → .aab för Play
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      java: 17
+      android_signing:
+        - locomotion_upload
+    scripts:
+      - name: Bygg signerad .aab
+        working_directory: android
+        script: |
+          # Play har redan versionsnummer från GitHub Actions: lägg på 1000 så att Codemagics nummer alltid är högre
+          export VERSION_CODE=$((BUILD_NUMBER + 1000))
+          export KEYSTORE_FILE="$CM_KEYSTORE_PATH"
+          export KEYSTORE_PASSWORD="$CM_KEYSTORE_PASSWORD"
+          export KEY_ALIAS="$CM_KEY_ALIAS"
+          export KEY_PASSWORD="$CM_KEY_PASSWORD"
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:bundleRelease
+          mkdir -p "$CM_BUILD_DIR/ut"
+          cp app/build/outputs/bundle/release/*.aab "$CM_BUILD_DIR/ut/locomotion-$VERSION_CODE.aab"
+    artifacts:
+      - ut/*.aab
